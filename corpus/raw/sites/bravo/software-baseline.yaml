@@ -1,0 +1,25 @@
+document_id: SITE-BRAVO-SOFTWARE-BASELINE
+title: Site Bravo Software Baseline
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: BRAVO
+
+data:
+  site_id: BRAVO
+  ocm:
+    version: "4.2.4"
+    nodes:
+      - OCM-B-01
+  gx500:
+    firmware: "4.2"
+    units:
+      - GX-B-044
+  ep9200:
+    firmware: "2.7.2"
+    scope: EP9200 fleet

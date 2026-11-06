@@ -1,0 +1,134 @@
+# Architecture
+
+Target architecture for the Orion support assistant. The guiding rule
+(spec §45): optimize for *"can we prove why this answer was produced?"*, not
+for the chatbot demo. Every stage must let an engineer answer: was the correct
+document present → eligible → retrieved → ranked highly enough → supplied to
+the model → used by the model → validated as a citation?
+
+## Query path
+
+```text
+Technician / User
+      |
+      v
+   Web/API (Go)
+      |
+      v
+Authorization scope        site + role resolved BEFORE retrieval; scope fields
+      |                    are SQL filters, never LLM metadata
+      v
+Query normalization
+      |
+   +--+---------------------+
+   |                        |
+   v                        v
+PostgreSQL FTS         pgvector search
+   |                        |
+   +--+---------------------+
+      |
+      v
+Reciprocal Rank Fusion     score(d) = SUM 1/(k + rank), k = 60; top 40
+      |
+      v
+   Reranker (Phase 4; added only if it beats the baseline)
+      |
+      v
+Evidence selection          top 8; authority + status gates (superseded and
+      |                     unapproved documents are ineligible as evidence)
+      v
+Context construction
+      |
+      v
+   Local LLM (Ollama now, vLLM-swappable)
+      |
+      v
+Structured response         answer + citations JSON
+      |
+      v
+Citation validation         document exists, was provided as evidence, section
+      |                     exists, user/site authorized, applicable, not superseded
+   +--+----+
+   |       |
+   v       v
+Answer   Abstain
+```
+
+## Ingestion path
+
+```text
+Source artifact -> validate -> SHA-256 -> parse -> canonical document model
+   -> semantic chunking -> { full-text index, embeddings } -> PostgreSQL
+```
+
+Corpus activation is atomic per corpus version; regression evals run before an
+updated corpus goes live, and rollback restores the prior version (Phase 8).
+
+## Technology baseline
+
+- **Go** — API and retrieval orchestration (`apps/api`).
+- **PostgreSQL + pgvector** — one store for FTS, vectors, metadata, audit.
+- **Python** — parsing, embeddings, reranking, evaluation (`apps/ai-worker`).
+- **Ollama** first for local serving; the application depends only on
+  vendor-neutral interfaces so vLLM can replace it without architectural change:
+
+```go
+type Generator interface {
+    Generate(ctx context.Context, req GenerationRequest) (*GenerationResponse, error)
+}
+type Embedder interface {
+    Embed(ctx context.Context, texts []string) ([][]float32, error)
+}
+type Reranker interface {
+    Rerank(ctx context.Context, query string, chunks []Chunk) ([]ScoredChunk, error)
+}
+```
+
+## Canonical schemas
+
+Document (also the corpus front-matter contract — see
+[corpus-authoring.md](corpus-authoring.md)):
+
+```json
+{
+  "document_id": "TSB-2026-014",
+  "title": "Intermittent Endpoint Registration Failure",
+  "document_type": "technical_support_bulletin",
+  "product": "OCM",
+  "applicable_versions": ["4.2.3"],
+  "revision": "1",
+  "effective_date": "2026-04-12",
+  "status": "current",
+  "supersedes": ["TSB-2025-022"],
+  "superseded_by": null,
+  "authority_level": 90,
+  "site_scope": "COMMON",
+  "source_sha256": "...",
+  "sections": []
+}
+```
+
+Section: `section_id` = `<document_id>#<heading-slug>`, heading, level,
+page range, typed blocks (`paragraph` | `warning` | `note` | `procedure` |
+`table`). Chunk: `chunk_id` = `<section_id>#<n>`, carries document_id,
+section_id, product, versions, document_status, authority, site_scope, page
+range, content, embedding. Authorization fields on chunks are enforced in the
+retrieval query — they are never merely passed to the LLM.
+
+## Authority model
+
+From `ground_truth/authority.yaml` (mirrored into document metadata): PCN 100,
+TSB 90, current manual / approved site config 80, release notes 70, archived
+manual 20, field note 10, unapproved note 0. Authority is not a sort key —
+semantic relevance still ranks — but it gates evidence eligibility and settles
+conflicts (an unapproved note never overrides a TSB). Superseded documents are
+ineligible as authoritative evidence regardless of authority.
+
+## Audit trail
+
+Every query records: query_id, timestamp, user/site, question, retrieval
+filters, lexical / vector / RRF / reranked result ID lists, embedding model +
+version, reranker + version, generation model + version, prompt version, final
+response, citations, and a latency breakdown. Reproducibility requirement:
+every answer is attributable to corpus version + embedding model + reranker +
+generation model + prompt version.

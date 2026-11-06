@@ -1,0 +1,153 @@
+# Known issues / defect registry. Issue IDs are the lexical anchors the
+# retrieval evals use. Every detail here is canonical.
+
+known_issues:
+  REG-104:
+    title: Intermittent endpoint registration failure
+    symptom: >
+      Endpoints intermittently fail to register after a controller restart.
+      Affected endpoints repeatedly reconnect after maintenance windows.
+    affected:
+      ocm_versions: ["4.2.3"]
+      endpoint:
+        model: EP9200
+        firmware: ["2.7.1"]
+    permanent_resolution:
+      upgrade_ocm_to: "4.2.4"
+    temporary_workaround:
+      retry_interval_seconds: 60   # raise endpoint registration retry interval from default 30 to 60 seconds
+      note: Temporary only. Must never be presented as the preferred permanent resolution.
+    forbidden_guidance:
+      - "Restart the Orion Registration Service"   # old TSB-2025-022 advice, explicitly withdrawn
+    authoritative_source:
+      document: TSB-2026-014
+    supersedes:
+      - TSB-2025-022
+
+  SYNC-201:
+    title: OCM cluster synchronization delay
+    symptom: >
+      Configuration changes take minutes to propagate between cluster nodes;
+      OMC shows nodes as "sync pending".
+    affected:
+      ocm_versions: ["4.2", "4.2.3", "4.2.4"]
+      condition: "inter-node network latency exceeds 80 ms"
+    permanent_resolution:
+      action: "Remediate inter-node network path to below 80 ms latency (dedicated replication VLAN recommended)"
+    temporary_workaround:
+      action: "Increase cluster synchronization timeout from 5 to 15 seconds"
+    authoritative_source:
+      document: TSB-2026-019
+
+  TLS-NEG-GX:
+    title: GX500 TLS negotiation failure with OCM secure SIP
+    symptom: >
+      GX500 fails TLS handshake on secure SIP port 5481 when the OCM security
+      profile enforces TLS 1.3-only.
+    affected:
+      gx500_firmware: ["3.8", "4.0"]   # all firmware before 4.1 (no TLS 1.3)
+      condition: "OCM 4.2.4 security profile set to TLS 1.3-only"
+    permanent_resolution:
+      upgrade_gx500_to: "4.1"   # or later
+    temporary_workaround:
+      action: "Permit TLS 1.2 in the OCM security profile"
+    forbidden_guidance:
+      - "Disable secure SIP and fall back to port 5092"   # old TSB-2025-031 advice, withdrawn
+    authoritative_source:
+      document: TSB-2026-017
+    supersedes:
+      - TSB-2025-031
+
+  DISC-330:
+    title: EP9200 DHCP discovery failure
+    symptom: >
+      EP9200 endpoints fail automatic OCM discovery when DHCP option 188 is
+      missing or malformed; fallback discovery on UDP 6621 works only on the
+      local subnet.
+    affected:
+      endpoint:
+        model: EP9200
+        firmware: ["2.6", "2.7.1", "2.7.2"]   # configuration issue, all firmware
+    permanent_resolution:
+      action: "Configure DHCP option 188 with the OCM address on the voice VLAN scope"
+    temporary_workaround:
+      action: "Provision a static OCM address on the endpoint"
+    authoritative_source:
+      document: TSB-2026-021
+
+  AUD-512:
+    title: OMC audit log storage exhaustion
+    symptom: >
+      OMC audit partition /var/orion/audit fills when retention is raised above
+      the 90-day default without expanding storage. When audit writes fail, OMC
+      blocks new administrative logins until space is recovered.
+    affected:
+      omc_versions: ["4.2"]
+    permanent_resolution:
+      action: "Size the audit partition at 1 GB per 30 days of configured retention before raising retention"
+    authoritative_source:
+      document: TSB-2026-024
+
+  BKP-311:
+    title: OCM scheduled backup failure on NFSv4.2 targets
+    symptom: "Scheduled backups to NFSv4.2 targets fail with error BKP-311"
+    affected:
+      ocm_versions: ["4.2.3", "4.2.4"]
+    permanent_resolution:
+      action: "Use an NFSv4.1 or SMB backup target"
+    authoritative_source:
+      document: TSB-2026-011
+
+  AUDIO-118:
+    title: GX500 one-way audio on external trunks
+    symptom: "One-way audio on external trunk calls when the RTP port range is configured asymmetrically"
+    affected:
+      gx500_firmware: ["4.2"]
+    permanent_resolution:
+      action: "Configure the RTP port range symmetrically as 16384-32767"
+    authoritative_source:
+      document: TSB-2026-026
+
+  GHOST-207:
+    title: EP9200 display ghosting after extended idle
+    symptom: "Display ghosting after more than 72 hours idle on EP9200 firmware 2.7.1"
+    affected:
+      endpoint:
+        model: EP9200
+        firmware: ["2.7.1"]
+    permanent_resolution:
+      upgrade_firmware_to: "2.7.2"
+    authoritative_source:
+      document: TSB-2026-008
+
+  FAN-02:
+    title: GX500 false fan alarm at low ambient temperature
+    symptom: "GX500 firmware 4.2 raises a FAN-02 minor alarm at ambient temperatures below 10 C; cosmetic"
+    affected:
+      gx500_firmware: ["4.2"]
+    permanent_resolution:
+      action: "Adjust the fan alarm threshold per TSB-2026-005; no hardware action required"
+    authoritative_source:
+      document: TSB-2026-005
+
+  SESS-410:
+    title: OMC orphaned admin sessions reach the session limit
+    symptom: >
+      OMC 4.2 does not reap orphaned administrative sessions until the idle
+      timeout expires, so the 25-session limit can be reached and block logins.
+    affected:
+      omc_versions: ["4.2"]
+    temporary_workaround:
+      action: "Reduce the admin session idle timeout from 30 to 15 minutes"
+    authoritative_source:
+      document: TSB-2026-028
+
+  LIC-CERT-2027:
+    title: OCM licensing CA certificate expiry
+    symptom: "The licensing CA certificate bundled with OCM 4.1 through 4.2.4 expires on 2027-03-01"
+    affected:
+      ocm_versions: ["4.1", "4.2", "4.2.3", "4.2.4"]
+    permanent_resolution:
+      action: "Apply license certificate update package LIC-2027-A before 2027-03-01"
+    authoritative_source:
+      document: TSB-2026-002

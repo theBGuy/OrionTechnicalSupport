@@ -1,0 +1,19 @@
+# Document authority model. Authority influences evidence eligibility and
+# conflict resolution; it is NOT a sort key that overrides semantic relevance.
+
+authority:
+  product_correction_notice: 100
+  technical_support_bulletin: 90
+  current_product_manual: 80
+  approved_site_configuration: 80
+  release_notes: 70
+  archived_manual: 20
+  field_note: 10
+  unapproved_note: 0
+
+# Superseded documents keep their type's authority number but are INELIGIBLE
+# as authoritative evidence; they may be retrieved only to explain history.
+rules:
+  superseded_documents_eligible: false
+  lab_only_release_docs_apply_to_production: false
+  unapproved_notes_may_override_bulletins: false

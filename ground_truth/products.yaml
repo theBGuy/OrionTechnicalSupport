@@ -1,0 +1,58 @@
+# Canonical product registry for the fictional Orion Communications Platform.
+# This directory is the EVALUATION ground truth. The RAG system must never
+# read it. Every fact in corpus/ must agree with this registry.
+
+products:
+  OCM:
+    name: Orion Call Manager
+    abbreviation: OCM
+    role: Central call-control platform
+    facts:
+      default_sip_signaling_port: 5092
+      secure_sip_signaling_port: 5481
+      management_interface_port: 7419
+      default_health_check_interval_seconds: 30   # 4.x through 4.2.4; 4.2.5 (LAB ONLY) changes default to 20
+      cluster_aware_endpoint_registration_since: "4.2"
+      max_cluster_nodes_4_1: 2    # 4.1 supports 2-node active/standby only
+      max_cluster_nodes_4_2: 4    # 4.2 introduced up to 4-node clusters
+      scheduled_backup_service: Orion Backup Service
+      registration_service_name: Orion Registration Service
+
+  GX500:
+    name: Orion GX500 Media Gateway
+    abbreviation: GX500
+    role: Media gateway connecting endpoint traffic and external interfaces to OCM
+    facts:
+      management_port_tcp: 7419
+      diagnostic_service_port_tcp: 8527
+      max_supported_endpoints: 250
+      default_heartbeat_interval_seconds: 15
+      recommended_production_heartbeat_seconds: 10
+      diagnostic_mode_command: "orion-diag --mode amber"
+      tls_1_3_support_since_firmware: "4.1"
+      rtp_port_range_recommended: "16384-32767 (symmetric)"
+
+  EP9200:
+    name: Orion EP9200 Endpoint
+    abbreviation: EP9200
+    role: Desk communications endpoint
+    facts:
+      supported_ocm_major: "4.x"
+      dhcp_discovery_option: 188
+      fallback_discovery_port_udp: 6621
+      max_registration_retry_count: 5
+      default_registration_retry_interval_seconds: 30
+      # TSB-2026-014 temporary workaround raises the retry interval to 60 seconds.
+
+  OMC:
+    name: Orion Management Console
+    abbreviation: OMC
+    role: Administrative and monitoring interface
+    # OMC must NEVER be described as the call-control service (that is OCM).
+    facts:
+      default_https_port: 9447
+      audit_log_retention_default_days: 90
+      max_simultaneous_admin_sessions: 25
+      admin_session_idle_timeout_default_minutes: 30
+      audit_partition_path: /var/orion/audit
+      audit_storage_sizing_rule: "allocate 1 GB per 30 days of configured retention"

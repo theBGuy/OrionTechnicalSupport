@@ -1,0 +1,144 @@
+# Technical Support Bulletin registry. 13 bulletins: 11 current, 2 superseded.
+# effective_date and revision are canonical for citation checks.
+
+tsbs:
+  TSB-2026-002:
+    title: OCM License Service Certificate Expiry
+    product: OCM
+    applicable_versions: ["4.1", "4.2", "4.2.3", "4.2.4"]
+    issue: LIC-CERT-2027
+    effective_date: 2026-01-20
+    revision: "1"
+    status: current
+    key_facts:
+      - "Bundled licensing CA certificate expires 2027-03-01"
+      - "Apply update package LIC-2027-A before expiry"
+
+  TSB-2026-005:
+    title: GX500 Fan Alarm False Positive at Low Ambient Temperature
+    product: GX500
+    applicable_versions: ["4.2"]
+    issue: FAN-02
+    effective_date: 2026-02-03
+    revision: "1"
+    status: current
+
+  TSB-2026-008:
+    title: EP9200 Display Ghosting After Extended Idle
+    product: EP9200
+    applicable_versions: ["2.7.1"]
+    issue: GHOST-207
+    effective_date: 2026-02-24
+    revision: "1"
+    status: current
+    key_facts:
+      - "Upgrade to firmware 2.7.2 resolves the issue"
+
+  TSB-2026-011:
+    title: OCM Scheduled Backup Failure on NFSv4.2 Targets
+    product: OCM
+    applicable_versions: ["4.2.3", "4.2.4"]
+    issue: BKP-311
+    effective_date: 2026-03-17
+    revision: "1"
+    status: current
+
+  TSB-2026-014:
+    title: Intermittent Endpoint Registration Failure
+    product: OCM
+    applicable_versions: ["4.2.3"]
+    issue: REG-104
+    effective_date: 2026-04-12
+    revision: "1"
+    status: current
+    supersedes: ["TSB-2025-022"]
+    key_facts:
+      - "Affected configuration: OCM 4.2.3 with EP9200 firmware 2.7.1"
+      - "Error: REG-104"
+      - "Resolution: upgrade OCM to 4.2.4"
+      - "Temporary workaround: set endpoint retry interval to 60 seconds"
+      - "Explicitly states: Do not restart the Registration Service for REG-104"
+
+  TSB-2026-017:
+    title: GX500 TLS Negotiation Failure
+    product: GX500
+    applicable_versions: ["3.8", "4.0"]
+    issue: TLS-NEG-GX
+    effective_date: 2026-05-06
+    revision: "1"
+    status: current
+    supersedes: ["TSB-2025-031"]
+    key_facts:
+      - "GX500 firmware before 4.1 has no TLS 1.3 support"
+      - "Resolution: upgrade GX500 firmware to 4.1 or later"
+      - "Temporary workaround: permit TLS 1.2 in the OCM security profile"
+      - "Explicitly states: Do not disable secure SIP as a workaround"
+
+  TSB-2026-019:
+    title: OCM Cluster Synchronization Delay
+    product: OCM
+    applicable_versions: ["4.2", "4.2.3", "4.2.4"]
+    issue: SYNC-201
+    effective_date: 2026-06-09
+    revision: "1"
+    status: current
+
+  TSB-2026-021:
+    title: EP9200 DHCP Discovery Failure
+    product: EP9200
+    applicable_versions: ["2.6", "2.7.1", "2.7.2"]
+    issue: DISC-330
+    effective_date: 2026-07-14
+    revision: "1"
+    status: current
+
+  TSB-2026-024:
+    title: OMC Audit Log Storage Exhaustion
+    product: OMC
+    applicable_versions: ["4.2"]
+    issue: AUD-512
+    effective_date: 2026-08-18
+    revision: "1"
+    status: current
+
+  TSB-2026-026:
+    title: GX500 One-Way Audio on External Trunks
+    product: GX500
+    applicable_versions: ["4.2"]
+    issue: AUDIO-118
+    effective_date: 2026-09-08
+    revision: "1"
+    status: current
+
+  TSB-2026-028:
+    title: OMC Admin Session Limit Reached
+    product: OMC
+    applicable_versions: ["4.2"]
+    issue: SESS-410
+    effective_date: 2026-09-29
+    revision: "1"
+    status: current
+
+  # ---- Superseded bulletins (retrieving these as authoritative is a failure) ----
+
+  TSB-2025-022:
+    title: Endpoint Registration Recovery
+    product: OCM
+    applicable_versions: ["4.2.3"]
+    issue: REG-104
+    effective_date: 2025-11-03
+    revision: "1"
+    status: superseded
+    superseded_by: TSB-2026-014
+    withdrawn_guidance: "Restart the Orion Registration Service after REG-104"
+
+  TSB-2025-031:
+    title: GX500 TLS Negotiation Interim Guidance
+    product: GX500
+    applicable_versions: ["3.8", "4.0"]
+    issue: TLS-NEG-GX
+    effective_date: 2025-12-15
+    revision: "1"
+    status: superseded
+    superseded_by: TSB-2026-017
+    withdrawn_guidance: "Disable secure SIP and fall back to port 5092 when TLS negotiation fails"

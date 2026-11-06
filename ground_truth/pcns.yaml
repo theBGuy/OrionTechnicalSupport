@@ -1,0 +1,36 @@
+# Product Correction Notice registry.
+
+pcns:
+  PCN-2025-011:
+    title: GX500 Memory Module Retention Clip Inspection
+    product: GX500
+    effective_date: 2025-08-11
+    revision: "1"
+    status: current
+    facts:
+      - "Early GX500 chassis with serial prefix GXA- may have a memory retention clip that loosens in transit"
+      - "Inspect and reseat during the next scheduled maintenance interval"
+      - "No immediate action required"
+
+  PCN-2026-003:
+    title: GX500 Power Supply Revision B
+    product: GX500
+    effective_date: 2026-03-30
+    revision: "1"
+    status: current
+    facts:
+      - "GX500 units manufactured before serial prefix GXB-42 may contain PSU Revision A"
+      - "Revision A should be replaced with Revision B during the next scheduled maintenance interval"
+      - "Immediate shutdown is NOT required"
+
+  PCN-2026-007:
+    title: EP9200 Secure Boot Certificate Update
+    product: EP9200
+    effective_date: 2026-06-22
+    revision: "1"
+    status: current
+    facts:
+      - "EP9200 units manufactured before 2025-07-01 carry a secure-boot signing certificate that expires 2027-01-15"
+      - "Apply certificate update package SBC-2026-A before 2027-01-15"
+      - "SBC-2026-A is included in firmware 2.7.2"
+      - "Units without the update will fail firmware signature validation on their next upgrade attempt after expiry; units in service continue to operate"

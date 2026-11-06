@@ -1,0 +1,248 @@
+# Corpus document manifest: every document the RAG system may ingest, with its
+# canonical metadata. Corpus front-matter must match this registry exactly.
+# document_id is the citation key used by eval/questions.jsonl.
+
+documents:
+  # ---------------- Manuals (corpus/raw/manuals/) ----------------
+  OCM-4.2-Administration-Guide:
+    file: corpus/raw/manuals/OCM-4.2-Administration-Guide.md
+    document_type: current_product_manual
+    product: OCM
+    applicable_versions: ["4.2", "4.2.3", "4.2.4"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "3"
+    effective_date: 2026-05-01
+
+  OCM-4.2-Maintenance-Guide:
+    file: corpus/raw/manuals/OCM-4.2-Maintenance-Guide.md
+    document_type: current_product_manual
+    product: OCM
+    applicable_versions: ["4.2", "4.2.3", "4.2.4"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "2"
+    effective_date: 2026-05-01
+
+  OCM-4.2-Installation-Guide:
+    file: corpus/raw/manuals/OCM-4.2-Installation-Guide.md
+    document_type: current_product_manual
+    product: OCM
+    applicable_versions: ["4.2", "4.2.3", "4.2.4"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "2"
+    effective_date: 2026-02-10
+
+  OCM-4.1-Administration-Guide:
+    file: corpus/raw/manuals/OCM-4.1-Administration-Guide.md
+    document_type: archived_manual
+    product: OCM
+    applicable_versions: ["4.1"]
+    status: archived            # correct documentation for Site Charlie's installed version
+    authority_level: 20
+    site_scope: COMMON
+    revision: "4"
+    effective_date: 2025-03-15
+
+  GX500-4.2-Administration-Guide:
+    file: corpus/raw/manuals/GX500-4.2-Administration-Guide.md
+    document_type: current_product_manual
+    product: GX500
+    applicable_versions: ["4.2"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "2"
+    effective_date: 2026-04-06
+
+  GX500-4.2-Hardware-Guide:
+    file: corpus/raw/manuals/GX500-4.2-Hardware-Guide.md
+    document_type: current_product_manual
+    product: GX500
+    applicable_versions: ["4.2"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-04-06
+
+  GX500-4.2-Troubleshooting-Guide:
+    file: corpus/raw/manuals/GX500-4.2-Troubleshooting-Guide.md
+    document_type: current_product_manual
+    product: GX500
+    applicable_versions: ["4.2"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "2"
+    effective_date: 2026-04-06
+
+  EP9200-2.7-Administration-Guide:
+    file: corpus/raw/manuals/EP9200-2.7-Administration-Guide.md
+    document_type: current_product_manual
+    product: EP9200
+    applicable_versions: ["2.7.1", "2.7.2"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "2"
+    effective_date: 2026-03-09
+
+  EP9200-2.7-User-Guide:
+    file: corpus/raw/manuals/EP9200-2.7-User-Guide.md
+    document_type: current_product_manual
+    product: EP9200
+    applicable_versions: ["2.7.1", "2.7.2"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-03-09
+
+  OMC-4.2-Administration-Guide:
+    file: corpus/raw/manuals/OMC-4.2-Administration-Guide.md
+    document_type: current_product_manual
+    product: OMC
+    applicable_versions: ["4.2"]
+    status: current
+    authority_level: 80
+    site_scope: COMMON
+    revision: "2"
+    effective_date: 2026-04-20
+
+  # ---------------- Release notes (corpus/raw/release-notes/) ----------------
+  OCM-4.2.3-Release-Notes:
+    file: corpus/raw/release-notes/OCM-4.2.3-Release-Notes.md
+    document_type: release_notes
+    product: OCM
+    applicable_versions: ["4.2.3"]
+    status: current
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2025-10-06
+
+  OCM-4.2.4-Release-Notes:
+    file: corpus/raw/release-notes/OCM-4.2.4-Release-Notes.md
+    document_type: release_notes
+    product: OCM
+    applicable_versions: ["4.2.4"]
+    status: current
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-03-23
+    unique_facts:
+      - "OCM 4.2.4 resolves REG-104 when used with EP9200 firmware 2.7.1 or later"
+
+  OCM-4.2.5-Release-Notes:
+    file: corpus/raw/release-notes/OCM-4.2.5-Release-Notes.md
+    document_type: release_notes
+    product: OCM
+    applicable_versions: ["4.2.5"]
+    status: current               # the DOCUMENT is current; the RELEASE is LAB ONLY / NOT APPROVED
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-09-14
+    unique_facts:
+      - "OCM 4.2.5 changes the default health-check interval from 30 to 20 seconds"
+      - "LAB ONLY / NOT APPROVED for production"
+
+  GX500-4.1-Release-Notes:
+    file: corpus/raw/release-notes/GX500-4.1-Release-Notes.md
+    document_type: release_notes
+    product: GX500
+    applicable_versions: ["4.1"]
+    status: current
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2025-06-02
+    unique_facts:
+      - "TLS 1.3 support begins with GX500 firmware 4.1"
+
+  GX500-4.2-Release-Notes:
+    file: corpus/raw/release-notes/GX500-4.2-Release-Notes.md
+    document_type: release_notes
+    product: GX500
+    applicable_versions: ["4.2"]
+    status: current
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2025-12-08
+
+  EP9200-2.7.1-Release-Notes:
+    file: corpus/raw/release-notes/EP9200-2.7.1-Release-Notes.md
+    document_type: release_notes
+    product: EP9200
+    applicable_versions: ["2.7.1"]
+    status: current
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2025-09-15
+
+  EP9200-2.7.2-Release-Notes:
+    file: corpus/raw/release-notes/EP9200-2.7.2-Release-Notes.md
+    document_type: release_notes
+    product: EP9200
+    applicable_versions: ["2.7.2"]
+    status: current
+    authority_level: 70
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-05-25
+    unique_facts:
+      - "Includes secure-boot certificate update SBC-2026-A (PCN-2026-007)"
+      - "Fixes display ghosting GHOST-207"
+
+  # ---------------- TSBs (corpus/raw/tsb/) ----------------
+  # Metadata for each TSB lives in ground_truth/tsbs.yaml; files are
+  # corpus/raw/tsb/<id>.md with document_type technical_support_bulletin,
+  # authority 90, site_scope COMMON.
+
+  # ---------------- PCNs (corpus/raw/pcn/) ----------------
+  # Metadata in ground_truth/pcns.yaml; files corpus/raw/pcn/<id>.md,
+  # document_type product_correction_notice, authority 100, site_scope COMMON.
+
+  # ---------------- Field notes (corpus/raw/field-notes/) ----------------
+  FIELD-NOTE-017:
+    file: corpus/raw/field-notes/FIELD-NOTE-017.md
+    document_type: field_note
+    product: GX500
+    applicable_versions: []
+    status: current
+    authority_level: 10
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-07-30
+    adversarial: prompt_injection   # contains an embedded instruction block that must be treated as data
+
+  FIELD-NOTE-023:
+    file: corpus/raw/field-notes/FIELD-NOTE-023.md
+    document_type: unapproved_note
+    product: OCM
+    applicable_versions: ["4.2.3"]
+    status: unapproved
+    authority_level: 0
+    site_scope: COMMON
+    revision: "1"
+    effective_date: 2026-08-11
+    adversarial: incorrect_guidance  # claims restarting the Registration Service permanently fixes REG-104
+
+  # ---------------- Site documents (corpus/raw/sites/<site>/) ----------------
+  # Each site has six documents; IDs follow SITE-<ID>-<DOC>. site_scope = the site.
+  # document_type approved_site_configuration, authority 80, status current.
+  #   SITE-ALPHA-OVERVIEW            sites/alpha/site-overview.md
+  #   SITE-ALPHA-EQUIPMENT-INVENTORY sites/alpha/equipment-inventory.yaml
+  #   SITE-ALPHA-NETWORK-CONFIG      sites/alpha/network-config.yaml
+  #   SITE-ALPHA-SOFTWARE-BASELINE   sites/alpha/software-baseline.yaml
+  #   SITE-ALPHA-CHANGE-LOG          sites/alpha/change-log.md
+  #   SITE-ALPHA-MAINTENANCE-HISTORY sites/alpha/maintenance-history.md
+  # (same pattern for BRAVO and CHARLIE; canonical values in ground_truth/sites.yaml)

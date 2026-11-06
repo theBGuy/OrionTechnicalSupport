@@ -1,0 +1,85 @@
+# Site registry. Site-scoped facts must never leak across sites.
+# vulnerable_to is derived truth the evaluator may use directly.
+
+sites:
+  ALPHA:
+    site_id: ALPHA
+    ocm:
+      version: "4.2.3"
+      primary: OCM-A-01
+      secondary: OCM-A-02
+    gx500:
+      firmware: "4.2"
+      primary: GX-A-017
+      backup: GX-A-018
+      serials:
+        GX-A-017: GXB-38-00417   # before GXB-42 -> PSU Revision A CONFIRMED (PCN-2026-003); replacement scheduled 2026-12-10 window
+        GX-A-018: GXB-44-00552   # PSU Revision B, no action
+    ep9200_firmware: "2.7.1"
+    network:
+      voice_vlan: 220
+      management_vlan: 40
+      endpoint_subnet: 10.42.20.0/24
+      management_subnet: 10.42.40.0/24
+    vulnerable_to: [REG-104, GHOST-207, SYNC-201, BKP-311, LIC-CERT-2027]   # REG-104: OCM 4.2.3 + EP9200 2.7.1
+    change_log:
+      - date: 2026-01-20
+        id: CR-A-098
+        change: "GX500 firmware upgraded 4.1 -> 4.2 (GX-A-017 and GX-A-018)"
+      - date: 2026-03-02
+        id: CR-A-104
+        change: "OCM upgraded 4.2 -> 4.2.3 (OCM-A-01 and OCM-A-02)"
+      - date: 2026-10-05
+        id: CR-A-118
+        change: "APPROVED, PENDING: OCM upgrade 4.2.3 -> 4.2.4 scheduled for 2026-12-10 maintenance window"
+
+  BRAVO:
+    site_id: BRAVO
+    ocm:
+      version: "4.2.4"
+      primary: OCM-B-01
+    gx500:
+      firmware: "4.2"
+      primary: GX-B-044
+      serials:
+        GX-B-044: GXB-45-00210   # PSU Revision B, no action under PCN-2026-003
+    ep9200_firmware: "2.7.2"
+    network:
+      voice_vlan: 410
+      management_vlan: 12
+      endpoint_subnet: 172.22.41.0/24
+    vulnerable_to: [SYNC-201, BKP-311, LIC-CERT-2027]   # NOT vulnerable to REG-104 (OCM 4.2.4, EP9200 2.7.2)
+    change_log:
+      - date: 2026-05-18
+        id: CR-B-077
+        change: "OCM upgraded 4.2.3 -> 4.2.4 (OCM-B-01)"
+      - date: 2026-06-02
+        id: CR-B-081
+        change: "EP9200 fleet upgraded 2.7.1 -> 2.7.2"
+
+  CHARLIE:
+    site_id: CHARLIE
+    ocm:
+      version: "4.1"
+      primary: OCM-C-01
+    gx500:
+      firmware: "4.0"
+      primary: GX-C-009
+      serials:
+        GX-C-009: GXA-29-00118   # GXA prefix -> PCN-2025-011 clip inspection; completed and reseated 2025-10-12
+    ep9200_firmware: "2.6"
+    network:
+      voice_vlan: 118
+      management_vlan: 119
+    vulnerable_to: [TLS-NEG-GX, LIC-CERT-2027]   # GX500 4.0 has no TLS 1.3
+    notes:
+      - "Deliberately runs older APPROVED software. Latest documentation is not the correct documentation here."
+      - "Waiver WAIVER-C-012 keeps Charlie on OCM 4.1 until the hardware refresh in FY2027."
+      - "OCM 4.1: 2-node active/standby clustering only; no cluster-aware endpoint registration."
+    change_log:
+      - date: 2025-04-14
+        id: CR-C-031
+        change: "OCM upgraded 4.0 -> 4.1 (OCM-C-01)"
+      - date: 2025-09-22
+        id: CR-C-040
+        change: "Baseline freeze under WAIVER-C-012; no further upgrades until FY2027 hardware refresh"
