@@ -142,6 +142,21 @@ known_issues:
     authoritative_source:
       document: TSB-2026-028
 
+  HC-220:
+    title: Health-check flapping on high-latency cluster links under the 4.2.5 default
+    symptom: >
+      Clustered OCM 4.2.5 nodes connected over links with inter-node latency
+      above 80 ms may flap between healthy and unreachable under the new
+      20-second default health-check interval.
+    affected:
+      ocm_versions: ["4.2.5"]
+      condition: "clustered deployment with inter-node latency above 80 ms"
+    permanent_resolution:
+      action: "Explicitly configure a 30-second health-check interval on clusters with inter-node latency above 80 ms"
+    authoritative_source:
+      document: TSB-2026-029
+    introduced_by: phase-8 update scenario (docs/update-scenario.md)
+
   LIC-CERT-2027:
     title: OCM licensing CA certificate expiry
     symptom: "The licensing CA certificate bundled with OCM 4.1 through 4.2.4 expires on 2027-03-01"

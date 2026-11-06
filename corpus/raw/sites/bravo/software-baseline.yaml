@@ -3,8 +3,8 @@ title: Site Bravo Software Baseline
 document_type: approved_site_configuration
 product: null
 applicable_versions: []
-revision: "1"
-effective_date: 2026-10-01
+revision: "2"
+effective_date: 2026-11-06
 status: current
 superseded_by: null
 authority_level: 80
@@ -13,7 +13,7 @@ site_scope: BRAVO
 data:
   site_id: BRAVO
   ocm:
-    version: "4.2.4"
+    version: "4.2.5"
     nodes:
       - OCM-B-01
   gx500:

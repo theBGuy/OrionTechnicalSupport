@@ -36,7 +36,7 @@ sites:
   BRAVO:
     site_id: BRAVO
     ocm:
-      version: "4.2.4"
+      version: "4.2.5"    # Phase 8 update scenario; was 4.2.4
       primary: OCM-B-01
     gx500:
       firmware: "4.2"
@@ -56,6 +56,9 @@ sites:
       - date: 2026-06-02
         id: CR-B-081
         change: "EP9200 fleet upgraded 2.7.1 -> 2.7.2"
+      - date: 2026-11-06
+        id: CR-B-089
+        change: "OCM upgraded 4.2.4 -> 4.2.5 (OCM-B-01), following production approval of 4.2.5"
 
   CHARLIE:
     site_id: CHARLIE

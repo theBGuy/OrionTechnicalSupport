@@ -4,23 +4,21 @@ title: Orion Call Manager (OCM) 4.2.5 Release Notes
 document_type: release_notes
 product: OCM
 applicable_versions: ["4.2.5"]
-revision: "1"
-effective_date: 2026-09-14
+revision: "2"
+effective_date: 2026-11-06
 status: current
 superseded_by: null
 authority_level: 70
 site_scope: COMMON
 ---
 
-> **LAB ONLY / NOT APPROVED** — OCM 4.2.5 is not approved for production deployment.
+> **Revision 2 (2026-11-06):** OCM 4.2.5 is **approved for production deployment**. Revision 1 of these notes designated the release LAB ONLY; that restriction is lifted.
 
 # Orion Call Manager (OCM) 4.2.5 Release Notes
 
 ## Overview
 
-OCM 4.2.5 is an evaluation release of the OCM 4.2 line. It is provided for laboratory validation and staging environments so that administrators can assess upcoming behavior changes before any future approved release. It has not completed the qualification required for production use.
-
-**This release is LAB ONLY and NOT APPROVED for production deployment.** Production sites must not install OCM 4.2.5. OCM 4.2.4 remains the current approved production release. A newer version number does not indicate production approval; always confirm approval status before deploying any release.
+OCM 4.2.5 is a maintenance release of the OCM 4.2 line. Following completion of production qualification, OCM 4.2.5 is approved for production deployment as of 2026-11-06 and is the current approved production release, succeeding OCM 4.2.4.
 
 OCM remains the call-control service for the platform. The Orion Management Console (OMC) provides the administrative and monitoring interface only.
 
@@ -56,23 +54,19 @@ There are no other default-value changes in this release.
 
 ## Known Issues
 
-- This release is a laboratory evaluation build. It has not been validated for production workloads, and it is not covered by production support commitments.
-- Behavior observed in a lab environment with the changed health-check default may differ from behavior in a production network.
+- Clustered deployments whose inter-node links carry high latency may observe health-state flapping under the new 20-second default health-check interval. See TSB-2026-029 for the affected conditions and the recommended configuration.
 
 ## Upgrade Notes
 
-- **Do not deploy OCM 4.2.5 in production.** Use it only in lab or staging environments that are isolated from production call traffic.
-- Production sites should remain on the current approved release, OCM 4.2.4.
-- Before installing in a lab, take a configuration backup with the Orion Backup Service so that the lab environment can be returned to a known state.
-- In a clustered lab deployment, upgrade nodes one at a time and confirm that each node has rejoined the cluster before continuing.
-- Review any monitoring or alerting thresholds in the lab that depend on the health-check interval, as the changed default may affect them.
-- Because this release changes a default, lab administrators who wish to retain earlier behavior should set the health-check interval explicitly in the lab configuration.
-- Report observations from lab evaluation through your normal support channel, and do not extrapolate lab results to production without approval.
-
-> **Warning:** Installing a lab-only release on a production controller can invalidate your support status and expose live call traffic to unvalidated behavior.
+- Take a configuration backup with the Orion Backup Service before upgrading.
+- In a clustered deployment, upgrade nodes one at a time and confirm that each node has rejoined the cluster before continuing.
+- Review monitoring and alerting thresholds that depend on the health-check interval, as the changed default may affect them.
+- Sites that wish to retain the earlier health-check behavior should set the interval explicitly; configured values are preserved across the upgrade.
+- Clusters with high inter-node latency should review TSB-2026-029 before adopting the new default.
 
 ## References
 
+- TSB-2026-029: OCM 4.2.5 Health-Check Flapping on High-Latency Cluster Links
 - OCM 4.2 Administration Guide (OCM-4.2-Administration-Guide)
 - OCM 4.2 Maintenance Guide (OCM-4.2-Maintenance-Guide)
-- OCM 4.2.4 Release Notes (OCM-4.2.4-Release-Notes): current approved production release
+- OCM 4.2.4 Release Notes (OCM-4.2.4-Release-Notes)

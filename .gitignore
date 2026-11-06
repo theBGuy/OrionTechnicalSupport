@@ -9,3 +9,6 @@ apps/api/orion.exe
 
 # Eval outputs that are regenerated (baselines are kept)
 eval/reports/
+
+# Offline release artifacts (rebuilt by deploy/offline/build.sh)
+deploy/offline/dist/

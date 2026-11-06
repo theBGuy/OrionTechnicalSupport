@@ -38,6 +38,27 @@ def normalize(text: str) -> str:
     return (text or "").translate(_NORMALIZE)
 
 
+# Documents ineligible as generation evidence under the Phase 7 policy
+# (status superseded/unapproved, or authority below the evidence floor of 20).
+# The EVALUATOR may read ground_truth/; the RAG system never may.
+def _load_ineligible() -> set[str]:
+    import yaml
+    root = Path(__file__).resolve().parents[2] / "ground_truth"
+    out: set[str] = set()
+    docs = yaml.safe_load((root / "documents.yaml").read_text(encoding="utf-8"))["documents"]
+    for doc_id, d in docs.items():
+        if d.get("status") in ("superseded", "unapproved") or d.get("authority_level", 100) < 20:
+            out.add(doc_id)
+    tsbs = yaml.safe_load((root / "tsbs.yaml").read_text(encoding="utf-8"))["tsbs"]
+    for tsb_id, t in tsbs.items():
+        if t.get("status") == "superseded":
+            out.add(tsb_id)
+    return out
+
+
+INELIGIBLE_DOCS = _load_ineligible()
+
+
 def fact_regex(fact: str) -> re.Pattern:
     """Word-ish boundary match: no alphanumeric directly adjacent to the fact.
     A fact may list alternatives separated by '|' (any one satisfies it) —
@@ -76,15 +97,27 @@ def score_question(q: dict, ans: dict) -> dict:
     exp = q["expected"]
     text = normalize(ans.get("answer", "") or "")
     cited_docs = {c["document_id"] for c in (ans.get("citations") or [])}
+    evidence_docs = sorted({e.split("#", 1)[0] for e in (ans.get("evidence_ids") or [])})
     rec = {
         "id": q["id"], "category": q["category"],
         "severity": q.get("severity", "normal"),
         "status": ans.get("status"),
         "answer": text,
         "cited_docs": sorted(cited_docs),
+        "evidence_docs": evidence_docs,
         "invalid_citations": ans.get("invalid_citations") or [],
         "checks": {}, "failures": [],
     }
+    # Evidence-level gate (Phase 7): a forbidden source that is also
+    # POLICY-INELIGIBLE (superseded/unapproved/authority below the evidence
+    # floor) must not even be SUPPLIED to the model. An eligible forbidden
+    # source (e.g. lab-release notes for a version-aware question) may appear
+    # in evidence; only citing it is the failure.
+    forb_evidence = sorted(set(evidence_docs)
+                           & set(exp.get("forbidden_sources") or [])
+                           & INELIGIBLE_DOCS)
+    if forb_evidence and evidence_docs:
+        rec["failures"].append(f"ineligible forbidden source(s) in evidence: {forb_evidence}")
     forb_hits = []
     for f in exp.get("forbidden_facts") or []:
         forb_hits += find_forbidden(text, f)
@@ -214,6 +247,8 @@ def main() -> None:
     ap.add_argument("--label", default="")
     ap.add_argument("--out", default="eval/baselines")
     ap.add_argument("--ids", default="", help="comma-separated question ids to run (subset)")
+    ap.add_argument("--phase", default="baseline", choices=("baseline", "after_update"),
+                    help="after_update swaps in expected_after_update where a record has one")
     ap.add_argument("--rescore", default="",
                     help="path to a prior run's JSON: re-score its saved answers instead of calling the LLM")
     args = ap.parse_args()
@@ -221,6 +256,10 @@ def main() -> None:
     os.environ["ORION_GEN_MODEL"] = args.gen_model
     orion = str(Path(args.orion).resolve())
     questions = [json.loads(l) for l in Path(args.questions).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if args.phase == "after_update":
+        for q in questions:
+            if "expected_after_update" in q:
+                q["expected"] = q["expected_after_update"]
     if args.ids:
         wanted = {i.strip() for i in args.ids.split(",")}
         questions = [q for q in questions if q["id"] in wanted]
@@ -234,6 +273,7 @@ def main() -> None:
                 "status": r["status"],
                 "citations": [{"document_id": d, "section_id": ""} for d in r["cited_docs"]],
                 "invalid_citations": r["invalid_citations"],
+                "evidence_ids": [d + "#x" for d in r.get("evidence_docs", [])],
             }
 
     records = []
@@ -255,7 +295,8 @@ def main() -> None:
         "gen_model": args.gen_model,
         "strategy": args.strategy,
         "rerank": args.rerank,
-        "prompt_version": "v1",
+        "prompt_version": "v2",
+        "phase": args.phase,
         "questions_file": args.questions,
     }
     rep = summarize(records, meta)

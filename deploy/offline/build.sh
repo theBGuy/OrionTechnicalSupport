@@ -1,0 +1,83 @@
+#!/bin/sh
+# Build the offline release artifact (spec §43 Phase 9 / §44): everything an
+# air-gapped site needs to install and run the Orion support assistant.
+# Build-time needs network (wheel download, docker pull); install time none.
+#
+# Usage (from repo root, Git Bash):  sh deploy/offline/build.sh [--no-images]
+set -eu
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+STAMP="$(date +%Y-%m-%d)"
+DIST="$ROOT/deploy/offline/dist/orion-support-offline-$STAMP"
+PGIMAGE="pgvector/pgvector:0.8.7-pg18"
+WITH_IMAGES=1
+[ "${1:-}" = "--no-images" ] && WITH_IMAGES=0
+
+rm -rf "$DIST"
+mkdir -p "$DIST/bin" "$DIST/wheels" "$DIST/sbom" "$DIST/images"
+
+echo "== application binary =="
+(cd "$ROOT/apps/api" && go build -o "$DIST/bin/orion.exe" ./cmd/orion)
+
+echo "== application sources, migrations, corpus, compose =="
+mkdir -p "$DIST/ai-worker"
+cp -r "$ROOT/apps/ai-worker/orion_worker" "$DIST/ai-worker/orion_worker"
+cp "$ROOT/apps/ai-worker/requirements.txt" "$DIST/ai-worker-requirements.txt"
+cp -r "$ROOT/migrations" "$DIST/migrations"
+cp -r "$ROOT/corpus" "$DIST/corpus"
+cp -r "$ROOT/eval" "$DIST/eval"
+cp "$ROOT/deploy/compose/docker-compose.yml" "$DIST/docker-compose.yml"
+cp "$ROOT/deploy/offline/INSTALL.md" "$DIST/INSTALL.md"
+
+echo "== python wheels (installed offline with --no-index) =="
+python -m pip download -q -r "$ROOT/apps/ai-worker/requirements.txt" -d "$DIST/wheels"
+
+echo "== SBOM =="
+(cd "$ROOT/apps/api" && go version -m "$DIST/bin/orion.exe" > "$DIST/sbom/go-modules.txt")
+ls "$DIST/wheels" > "$DIST/sbom/python-wheels.txt"
+echo "$PGIMAGE" > "$DIST/sbom/container-images.txt"
+
+echo "== model manifest =="
+cat > "$DIST/model-manifest.json" <<EOF
+{
+  "serving": "any OpenAI-compatible endpoint (Ollama or vLLM); set ORION_AI_BASE_URL",
+  "models": [
+    {"role": "embedding", "name": "nomic-embed-text", "dimensions": 768,
+     "prefixes": {"document": "search_document: ", "query": "search_query: "},
+     "note": "dimension is baked into migrations (vector(768)); changing models means re-embedding"},
+    {"role": "generation", "name": "gpt-oss:latest", "env": "ORION_GEN_MODEL"},
+    {"role": "rerank", "name": "gpt-oss:latest", "env": "ORION_RERANK_MODEL", "optional": true}
+  ]
+}
+EOF
+
+if [ "$WITH_IMAGES" = "1" ]; then
+  echo "== docker image export ($PGIMAGE) =="
+  docker image inspect "$PGIMAGE" >/dev/null 2>&1 || docker pull "$PGIMAGE"
+  docker save -o "$DIST/images/pgvector-0.8.7-pg18.tar" "$PGIMAGE"
+else
+  echo "(images skipped: --no-images)"
+  rmdir "$DIST/images"
+fi
+
+echo "== release manifest =="
+GIT_COMMIT="$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+CORPUS_FILES="$(find "$DIST/corpus" -type f | wc -l | tr -d ' ')"
+cat > "$DIST/manifest.json" <<EOF
+{
+  "name": "orion-support-offline",
+  "built": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "git_commit": "$GIT_COMMIT",
+  "corpus_files": $CORPUS_FILES,
+  "components": ["bin/orion.exe", "ai-worker", "migrations", "corpus", "eval",
+                 "wheels", "docker-compose.yml", "sbom", "model-manifest.json"]
+}
+EOF
+
+echo "== checksums =="
+(cd "$DIST" && find . -type f ! -name SHA256SUMS -print0 | sort -z \
+  | xargs -0 sha256sum > SHA256SUMS)
+(cd "$DIST" && sha256sum -c SHA256SUMS --quiet) && echo "checksums verified"
+
+echo "artifact: $DIST"
+du -sh "$DIST"

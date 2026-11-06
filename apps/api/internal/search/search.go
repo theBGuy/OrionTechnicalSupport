@@ -36,6 +36,11 @@ type Result struct {
 // plain words are excluded.
 var identPattern = regexp.MustCompile(`[A-Za-z0-9]+(?:-[A-Za-z0-9.]+)+`)
 
+// ExtractIdentifiers exposes the identifier-arm tokenization: the answerer
+// uses it to decide when a superseded/unapproved document was explicitly
+// requested and may therefore appear (labeled) in evidence.
+func ExtractIdentifiers(query string) []string { return extractIdentifiers(query) }
+
 func extractIdentifiers(query string) []string {
 	var out []string
 	seen := map[string]bool{}

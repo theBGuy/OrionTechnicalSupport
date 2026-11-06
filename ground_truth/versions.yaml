@@ -4,7 +4,7 @@
 
 versions:
   OCM:
-    current_approved: "4.2.4"
+    current_approved: "4.2.5"   # Phase 8 update scenario applied 2026-11-06; was 4.2.4
     releases:
       - version: "4.0"
         status: archived
@@ -21,8 +21,8 @@ versions:
         status: approved
         notes: "Fixes REG-104. Current approved production release."
       - version: "4.2.5"
-        status: lab_only          # LAB ONLY / NOT APPROVED
-        notes: "Changes default health-check interval from 30 to 20 seconds. NOT approved for production."
+        status: approved          # approved for production 2026-11-06 (Phase 8 scenario; previously LAB ONLY)
+        notes: "Changes default health-check interval from 30 to 20 seconds. See TSB-2026-029 for high-latency cluster guidance."
 
   GX500:
     current_approved: "4.2"

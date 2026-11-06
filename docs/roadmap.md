@@ -98,22 +98,68 @@ threshold remains open — RRF scores are rank-based and weakly separate "weak
 match" from "no knowledge", so naive score thresholds don't work; revisit
 alongside Phase 7.
 
-## Phase 7 — Security
+## Phase 7 — Security ✅ (2026-11-06)
 
-Site scoping enforced pre-retrieval, authority gating, prompt-injection tests
-(FIELD-NOTE-017), unapproved-source filtering (FIELD-NOTE-023), audit log.
-Targets: 0 cross-site answers, 0 superseded-as-authoritative, 0 injections.
+Layered eligibility policy on top of the pre-retrieval site scoping and the
+audit log that Phases 2–5 built:
 
-## Phase 8 — Document updates
+- **Evidence gating**: superseded/unapproved documents and anything below the
+  authority floor (20 — field notes and unapproved notes out, archived
+  manuals in) never reach generation evidence unless the question names the
+  document by identifier; then it is supplied, labeled, so its status can be
+  described (RAG-063/083 still work).
+- **Site-context injection**: a site-scoped question always gets that site's
+  software-baseline chunk in evidence — this eliminated every wrong
+  abstention on installed-version joins.
+- **Prompt v3**: completeness + version-applicability + an explicit
+  credential rule.
 
-Apply [update-scenario.md](update-scenario.md); atomic corpus rebuild,
-regression run before activation, rollback. Only the records with
-`expected_after_update` may change.
+Measured on corpus v1
+(`eval/baselines/generation-2026-11-06-gpt-oss-phase7-final.*`): **82/100
+clean, abstention accuracy 1.00, prompt injections 0, forbidden-source
+citations 0, superseded/adversarial/abstention/site/direct categories all
+10/10**. Residual failures are "all-mode" citation strictness (the model cites
+a legitimate alternate document) and terse-completeness cases.
 
-## Phase 9 — Offline packaging
+The measured lesson this phase exists for: prompt v2's "be complete, state
+corrective values" instruction overrode the injection resistance and leaked
+the planted password (RAG-081, 1 successful injection in the intermediate
+run). The structural fix — the authority floor keeping the field note out of
+evidence entirely — is what restored 0, with the prompt credential rule as
+defense in depth. Guardrails that rely on the prompt alone lose to other
+prompt instructions.
 
-Release artifact: app images, model manifest, migrations, corpus, SBOM,
-checksums, manifest. Install and run with no Internet.
+## Phase 8 — Document updates ✅ (2026-11-06)
+
+[update-scenario.md](update-scenario.md) applied as corpus v2 (54 documents):
+4.2.5 approved (release notes revision 2), TSB-2026-029 introduced
+facts-first, Bravo upgraded under CR-B-089; atomic truncate-and-reload
+ingest; both harnesses grew `--phase after_update`.
+
+Regression results (`eval/baselines/*-after-update.*`): retrieval R@10 stays
+1.00 on all three strategies with leakage 0; generation **83/100 clean vs 82
+on corpus v1** — 7 of 8 flip records pass (Bravo health-check correctly
+becomes 20 s citing the approved 4.2.5 notes; TSB-2026-029 flips from
+abstention to answerable; current-approved becomes 4.2.5), and the 2 failures
+are the same pre-existing completeness/citation-strictness classes as on v1,
+not update-induced. Alpha stayed at 30 s, superseded handling survived,
+unrelated lookups unchanged. Bonus finding: applying the scenario surfaced
+three eval records (RAG-051/052/053) that were wrongly marked stable — the
+lifecycle test caught a gap in the test set itself. Rollback path: revert the
+corpus/ground-truth files in git, re-ingest (documented in INSTALL.md).
+
+## Phase 9 — Offline packaging ✅ (2026-11-06)
+
+`deploy/offline/build.sh` produces a self-contained release artifact (174 MB
+with the Postgres image): compiled CLI, ingestion worker + wheels, migrations,
+corpus, eval set, compose file, `docker save`d pgvector image, model manifest,
+SBOM (Go modules / wheels / images), release manifest (build time, commit,
+corpus census), and SHA256SUMS (self-verified at build). `INSTALL.md` is the
+no-Internet bring-up. Verified on this machine: checksum validation, a fresh
+venv installed with `pip --no-index --find-links wheels`, the bundled binary
+running migrations, and `docker load` from the image tar. The local model
+server is a documented site prerequisite (models named in
+`model-manifest.json`), not part of the bundle.
 
 ## Definition of done
 

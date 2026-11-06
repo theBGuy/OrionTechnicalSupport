@@ -48,15 +48,17 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 - [x] **Phase 2 — Search only**: hybrid FTS + vector + identifier retrieval with RRF, site scoping in SQL, audit trail, `orion` CLI
 - [x] **Phase 3 — Retrieval evaluation**: baseline Recall@10 = 1.00, MRR 0.75, zero site leakage ([eval/baselines/](eval/baselines/))
 - [x] **Phase 4 — Reranking**: LLM listwise reranker, kept as opt-in `--rerank` (R@5 0.90→0.96, MRR 0.750→0.802, ~30 s/query)
-- [x] **Phase 5 — Generation**: `orion ask` with validated citations; 76/100 clean, 0 injections, 0 forbidden sources
-- [x] **Phase 6 — Abstention**: 0.94 abstention accuracy (model + no-evidence short-circuit); calibrated sufficiency threshold still open
-- [ ] Phase 7 — Security (site scoping, authority, injection tests, audit log)
-- [ ] Phase 8 — Document updates ([docs/update-scenario.md](docs/update-scenario.md))
-- [ ] Phase 9 — Offline packaging
+- [x] **Phase 5 — Generation**: `orion ask` with validated citations (gpt-oss via the OpenAI-compatible endpoint)
+- [x] **Phase 6 — Abstention**: 1.00 abstention accuracy at the Phase 7 final (model + no-evidence short-circuit)
+- [x] **Phase 7 — Security**: evidence gating + authority floor + site-context injection; 82/100 clean, 0 injections, superseded/adversarial/site categories 10/10
+- [x] **Phase 8 — Document updates**: corpus v2 applied and regression-tested — 83/100, only the flip records changed ([docs/update-scenario.md](docs/update-scenario.md))
+- [x] **Phase 9 — Offline packaging**: self-contained 174 MB artifact with SBOM + checksums, offline install verified ([deploy/offline/](deploy/offline/))
 
-See [docs/roadmap.md](docs/roadmap.md) for the full definition of done.
+All nine phases have a working baseline. [docs/roadmap.md](docs/roadmap.md)
+holds per-phase numbers and the queued improvement levers (cross-encoder
+reranker, answer completeness, citation alternates).
 
-## Quickstart (Phases 2–3)
+## Quickstart
 
 ```bash
 # 1. Postgres + pgvector (localhost:5433)

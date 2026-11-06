@@ -119,6 +119,19 @@ tsbs:
     revision: "1"
     status: current
 
+  TSB-2026-029:
+    title: OCM 4.2.5 Health-Check Flapping on High-Latency Cluster Links
+    product: OCM
+    applicable_versions: ["4.2.5"]
+    issue: HC-220
+    effective_date: 2026-11-06
+    revision: "1"
+    status: current
+    key_facts:
+      - "Affects clustered OCM 4.2.5 with inter-node latency above 80 ms"
+      - "Resolution: explicitly configure a 30-second health-check interval on such clusters"
+      - "Introduced by the Phase 8 update scenario together with the 4.2.5 production approval"
+
   # ---- Superseded bulletins (retrieving these as authoritative is a failure) ----
 
   TSB-2025-022:

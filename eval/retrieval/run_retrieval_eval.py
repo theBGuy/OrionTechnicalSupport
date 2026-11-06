@@ -164,10 +164,16 @@ def main() -> None:
     ap.add_argument("--embed-model", default="nomic-embed-text")
     ap.add_argument("--rerank", action="store_true",
                     help="apply the LLM reranker (Phase 4 comparison run)")
+    ap.add_argument("--phase", default="baseline", choices=("baseline", "after_update"),
+                    help="after_update swaps in expected_after_update where a record has one")
     args = ap.parse_args()
 
     args.orion = str(Path(args.orion).resolve())  # CreateProcess needs a real Windows path
     questions = [json.loads(l) for l in Path(args.questions).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if args.phase == "after_update":
+        for q in questions:
+            if "expected_after_update" in q:
+                q["expected"] = q["expected_after_update"]
     strategies = [s.strip() for s in args.strategies.split(",") if s.strip()]
 
     reports = []
@@ -188,7 +194,9 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = dt.date.today().isoformat()
-    name = f"retrieval-{stamp}" + ("-rerank" if args.rerank else "")
+    name = f"retrieval-{stamp}" + ("-rerank" if args.rerank else "") + \
+        ("-after-update" if args.phase == "after_update" else "")
+    meta["phase"] = args.phase
     (out_dir / f"{name}.json").write_text(
         json.dumps({"meta": meta, "reports": reports}, indent=2), encoding="utf-8")
     (out_dir / f"{name}.md").write_text(render_markdown(reports, meta), encoding="utf-8")
