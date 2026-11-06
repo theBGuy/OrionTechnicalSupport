@@ -20,12 +20,12 @@ Authorization scope        site + role resolved BEFORE retrieval; scope fields
       v
 Query normalization
       |
-   +--+---------------------+
-   |                        |
-   v                        v
-PostgreSQL FTS         pgvector search
-   |                        |
-   +--+---------------------+
+   +--+--------------------+--------------------+
+   |                       |                    |
+   v                       v                    v
+PostgreSQL FTS        pgvector search    identifier match
+   |                       |                    |
+   +--+--------------------+--------------------+
       |
       v
 Reciprocal Rank Fusion     score(d) = SUM 1/(k + rank), k = 60; top 40
@@ -63,6 +63,16 @@ Source artifact -> validate -> SHA-256 -> parse -> canonical document model
 
 Corpus activation is atomic per corpus version; regression evals run before an
 updated corpus goes live, and rollback restores the prior version (Phase 8).
+
+**Identifier arm** (added after the first baseline run): queries naming an
+artifact ID ("What does PCN-2026-003 address?") often share no other
+vocabulary with the target, so FTS's AND semantics return nothing and
+embeddings rank the opaque ID poorly — the Phase 3 baseline measured 3 of 10
+exact-identifier questions missing the top 10 entirely. Hyphenated
+letter+digit tokens extracted from the query are matched literally against
+chunk content and document IDs and fused as a third RRF list; this took
+exact-identifier Recall@10 from 0.70 to 1.00 without moving any other
+category down.
 
 ## Technology baseline
 

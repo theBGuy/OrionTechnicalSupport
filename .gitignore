@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Go
+apps/api/orion
+apps/api/orion.exe
+
+# Eval outputs that are regenerated (baselines are kept)
+eval/reports/

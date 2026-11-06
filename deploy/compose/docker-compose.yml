@@ -1,0 +1,24 @@
+# Local Postgres + pgvector for the Orion support assistant.
+# Tag pinned against hub.docker.com 2026-11-06 (pgvector 0.8.7, Postgres 18).
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18
+    container_name: orion-postgres
+    environment:
+      POSTGRES_USER: orion
+      POSTGRES_PASSWORD: orion
+      POSTGRES_DB: orion
+    ports:
+      - "5433:5432"
+    volumes:
+      # postgres:18 images keep PGDATA under /var/lib/postgresql/<ver>/docker;
+      # mounting the parent keeps data across recreates on any 18.x.
+      - orion-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orion -d orion"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  orion-pgdata:

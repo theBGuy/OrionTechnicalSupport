@@ -10,20 +10,27 @@ including one archived, 7 release notes, 13 TSBs including 2 superseded,
 3 PCNs, 2 adversarial field notes, 18 site documents across 3 sites), and
 100 eval questions (`eval/questions.jsonl`).
 
-## Phase 2 — Search only
+## Phase 2 — Search only ✅ (2026-11-06)
 
-PostgreSQL + FTS + pgvector + metadata filtering; ingestion of the corpus
-front-matter into the canonical document/section/chunk model; a CLI:
-`orion search "phones intermittently fail to register"` returning ranked
-document/section hits. No LLM.
+PostgreSQL 18 + pgvector 0.8.7 (deploy/compose, port 5433), Python ingestion
+(`apps/ai-worker`: parse → chunk × 3 strategies → embed → atomic load; 53
+documents / 651 sections / 1,469 chunks), Go CLI (`apps/api`, `orion migrate`
+/ `orion search`) running FTS + vector + identifier arms fused with RRF k=60,
+site scoping enforced in SQL, every query audited. Embeddings:
+nomic-embed-text (768-dim) via the OpenAI-compatible endpoint
+(`ORION_AI_BASE_URL`, default `http://192.168.1.168:11434/v1`) — the same API
+surface vLLM exposes, so the vendor swap is a URL change.
 
-## Phase 3 — Retrieval evaluation
+## Phase 3 — Retrieval evaluation ✅ (2026-11-06)
 
-Automated Recall@1/5/10, MRR, obsolete-source retrieval rate,
-unauthorized-source retrieval rate, site-leakage detection, against
-`eval/questions.jsonl` (`expected.sources` / `forbidden_sources`). Store a
-baseline report under `eval/baselines/`. A correct LLM answer with failed
-retrieval is still a retrieval FAIL.
+`eval/retrieval/run_retrieval_eval.py` shells the real CLI (`--json`) per
+question and scores document-level Recall@1/5/10, MRR, forbidden / obsolete /
+unapproved source rates, and site leakage. Baseline
+(`eval/baselines/retrieval-2026-11-06.*`): **Recall@10 1.00 on all three
+strategies** (after the identifier arm fixed 3 exact-ID misses measured at
+0.70), MRR 0.75 (section/semantic) / 0.71 (fixed), site leakage 0. Forbidden
+23 / obsolete 44 / unapproved 22 questions stand as the Phase 7 targets — the
+raw ranker deliberately sees superseded and unapproved documents today.
 
 ## Phase 4 — Reranking
 

@@ -44,9 +44,9 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 
 ## Status
 
-- [x] **Phase 1 — Corpus**: ground truth, ~55 corpus documents, 100 eval questions
-- [ ] Phase 2 — Search only (PostgreSQL FTS + pgvector + metadata filters, `orion search` CLI)
-- [ ] Phase 3 — Retrieval evaluation (Recall@K, MRR, forbidden-source and leakage detection)
+- [x] **Phase 1 — Corpus**: ground truth, 53 corpus documents, 100 eval questions
+- [x] **Phase 2 — Search only**: hybrid FTS + vector + identifier retrieval with RRF, site scoping in SQL, audit trail, `orion` CLI
+- [x] **Phase 3 — Retrieval evaluation**: baseline Recall@10 = 1.00, MRR 0.75, zero site leakage ([eval/baselines/](eval/baselines/))
 - [ ] Phase 4 — Reranking (keep only if it beats the baseline)
 - [ ] Phase 5 — Generation (local LLM via Ollama behind a vendor-neutral interface)
 - [ ] Phase 6 — Abstention
@@ -55,3 +55,30 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 - [ ] Phase 9 — Offline packaging
 
 See [docs/roadmap.md](docs/roadmap.md) for the full definition of done.
+
+## Quickstart (Phases 2–3)
+
+```bash
+# 1. Postgres + pgvector (localhost:5433)
+cd deploy/compose && docker compose up -d && cd ../..
+
+# 2. Build the CLI and apply migrations
+cd apps/api && go build -o orion.exe ./cmd/orion && cd ../..
+./apps/api/orion.exe migrate
+
+# 3. Python worker + ingestion (parses, chunks x3 strategies, embeds, loads)
+cd apps/ai-worker && python -m venv .venv && .venv/Scripts/pip install -r requirements.txt && cd ../..
+apps/ai-worker/.venv/Scripts/python apps/ai-worker/orion_worker/ingest.py
+
+# 4. Search
+./apps/api/orion.exe search "phones intermittently fail to register"
+./apps/api/orion.exe search "voice VLAN" --site ALPHA
+./apps/api/orion.exe search "What is REG-104?" --json --docs
+
+# 5. Retrieval baseline
+apps/ai-worker/.venv/Scripts/python eval/retrieval/run_retrieval_eval.py
+```
+
+AI endpoint, embed model, and DB URL come from `ORION_AI_BASE_URL`,
+`ORION_EMBED_MODEL`, `ORION_DB_URL` (defaults: the LAN Ollama at
+`http://192.168.1.168:11434/v1`, `nomic-embed-text`, the compose Postgres).
