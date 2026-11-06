@@ -27,6 +27,7 @@ type Result struct {
 	LexRank int       `json:"lexical_rank,omitempty"` // 0 = not in that arm
 	VecRank int       `json:"vector_rank,omitempty"`
 	IDRank  int       `json:"identifier_rank,omitempty"`
+	Rerank  int       `json:"rerank_rank,omitempty"`
 	Hit     store.Hit `json:"hit"`
 }
 
@@ -68,6 +69,9 @@ type Pipeline struct {
 	EmbedModel string
 	// QueryPrefix is the embedding model's query-task prefix.
 	QueryPrefix string
+	// Reranker is optional (Phase 4); nil means fused order is final.
+	Reranker    aimodel.Reranker
+	RerankModel string
 }
 
 func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, topN int) (*Response, error) {
@@ -106,12 +110,28 @@ func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, top
 		fused = fused[:fusedLimit]
 	}
 
+	var rerankedIDs []string
+	if p.Reranker != nil && len(fused) > 1 {
+		t0 = time.Now()
+		reranked, err := p.rerank(ctx, query, fused)
+		lat["rerank"] = time.Since(t0).Milliseconds()
+		if err != nil {
+			// A failed rerank degrades to fused order rather than failing the
+			// query; the audit row's empty reranked_ids records the skip.
+			lat["rerank_failed"] = 1
+		} else {
+			fused = reranked
+			rerankedIDs = fusedIDs(fused)
+		}
+	}
+
 	// Audit before truncating to the display size: the audit row records what
 	// the pipeline produced, not what the terminal showed.
 	audit := store.AuditRecord{
 		Site: site, Question: query, Strategy: strategy,
 		LexicalIDs: ids(lex), VectorIDs: ids(vec), IdentifierIDs: ids(idents),
-		FusedIDs: fusedIDs(fused), EmbedModel: p.EmbedModel, LatencyMS: lat,
+		FusedIDs: fusedIDs(fused), RerankedIDs: rerankedIDs, RerankModel: p.rerankModelName(),
+		EmbedModel: p.EmbedModel, LatencyMS: lat,
 	}
 	if err := p.Store.InsertAudit(ctx, audit); err != nil {
 		return nil, err
@@ -121,6 +141,48 @@ func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, top
 		fused = fused[:topN]
 	}
 	return &Response{Query: query, Site: site, Strategy: strategy, Results: fused, LatencyMS: lat}, nil
+}
+
+func (p *Pipeline) rerankModelName() string {
+	if p.Reranker == nil {
+		return ""
+	}
+	return p.RerankModel
+}
+
+// rerank reorders the fused list by the Reranker's verdict: reranked ids
+// first in model order, then everything the model did not mention in fused
+// order, so a partial answer never drops candidates.
+func (p *Pipeline) rerank(ctx context.Context, query string, fused []Result) ([]Result, error) {
+	chunkIDs := make([]string, len(fused))
+	contents := make([]string, len(fused))
+	byID := make(map[string]Result, len(fused))
+	for i, r := range fused {
+		chunkIDs[i] = r.Hit.ChunkID
+		contents[i] = r.Hit.Title + " — " + r.Hit.Snippet
+		byID[r.Hit.ChunkID] = r
+	}
+	scored, err := p.Reranker.Rerank(ctx, query, chunkIDs, contents)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]Result, 0, len(fused))
+	taken := map[string]bool{}
+	for i, sc := range scored {
+		r := byID[sc.ChunkID]
+		r.Rerank = i + 1
+		out = append(out, r)
+		taken[sc.ChunkID] = true
+	}
+	for _, r := range fused {
+		if !taken[r.Hit.ChunkID] {
+			out = append(out, r)
+		}
+	}
+	for i := range out {
+		out[i].Rank = i + 1
+	}
+	return out, nil
 }
 
 // fuse applies RRF across the arms: score(c) = sum over arms of 1/(k + rank).

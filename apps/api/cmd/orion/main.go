@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"orion-support/api/internal/aimodel"
+	"orion-support/api/internal/answer"
 	"orion-support/api/internal/config"
 	"orion-support/api/internal/search"
 	"orion-support/api/internal/store"
@@ -36,6 +37,8 @@ func main() {
 		err = runMigrate(ctx, cfg, os.Args[2:])
 	case "search":
 		err = runSearch(ctx, cfg, os.Args[2:])
+	case "ask":
+		err = runAsk(ctx, cfg, os.Args[2:])
 	default:
 		usage()
 		os.Exit(2)
@@ -49,7 +52,8 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   orion migrate [--dir migrations]
-  orion search <query> [--site SITE] [--strategy section] [--k 10] [--json] [--docs]`)
+  orion search <query> [--site SITE] [--strategy section] [--k 10] [--rerank] [--json] [--docs]
+  orion ask <question> [--site SITE] [--strategy section] [--rerank] [--json]`)
 }
 
 func runMigrate(ctx context.Context, cfg config.Config, args []string) error {
@@ -80,6 +84,7 @@ func runSearch(ctx context.Context, cfg config.Config, args []string) error {
 	site := fs.String("site", "", "site authorization scope (ALPHA|BRAVO|CHARLIE); empty = COMMON only")
 	strategy := fs.String("strategy", "section", "chunking strategy: fixed|section|semantic")
 	topN := fs.Int("k", 10, "results to display")
+	rerank := fs.Bool("rerank", false, "apply the LLM reranker to the fused candidates")
 	asJSON := fs.Bool("json", false, "machine-readable output (used by the eval harness)")
 	byDocs := fs.Bool("docs", false, "roll results up to unique documents")
 
@@ -104,12 +109,7 @@ func runSearch(ctx context.Context, cfg config.Config, args []string) error {
 	}
 	defer st.Close()
 
-	p := &search.Pipeline{
-		Store:       st,
-		Embedder:    aimodel.NewOpenAIClient(cfg.AIBaseURL, cfg.EmbedModel),
-		EmbedModel:  cfg.EmbedModel,
-		QueryPrefix: cfg.EmbedQueryPrefix,
-	}
+	p := newPipeline(st, cfg, *rerank)
 	resp, err := p.Search(ctx, query, *strategy, strings.ToUpper(*site), *topN)
 	if err != nil {
 		return err
@@ -124,6 +124,77 @@ func runSearch(ctx context.Context, cfg config.Config, args []string) error {
 		return enc.Encode(resp)
 	}
 	printHuman(resp)
+	return nil
+}
+
+func newPipeline(st *store.Store, cfg config.Config, rerank bool) *search.Pipeline {
+	client := aimodel.NewOpenAIClient(cfg.AIBaseURL, cfg.EmbedModel)
+	p := &search.Pipeline{
+		Store:       st,
+		Embedder:    client,
+		EmbedModel:  cfg.EmbedModel,
+		QueryPrefix: cfg.EmbedQueryPrefix,
+	}
+	if rerank {
+		p.Reranker = &aimodel.LLMReranker{Gen: client, Model: cfg.RerankModel, TopN: 10}
+		p.RerankModel = cfg.RerankModel
+	}
+	return p
+}
+
+func runAsk(ctx context.Context, cfg config.Config, args []string) error {
+	fs := flag.NewFlagSet("ask", flag.ExitOnError)
+	site := fs.String("site", "", "site authorization scope (ALPHA|BRAVO|CHARLIE)")
+	strategy := fs.String("strategy", "section", "chunking strategy: fixed|section|semantic")
+	rerank := fs.Bool("rerank", false, "apply the LLM reranker before selecting evidence")
+	asJSON := fs.Bool("json", false, "machine-readable output (used by the eval harness)")
+
+	var question string
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		question, args = args[0], args[1:]
+	}
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if question == "" && fs.NArg() > 0 {
+		question = strings.Join(fs.Args(), " ")
+	}
+	if strings.TrimSpace(question) == "" {
+		return fmt.Errorf("ask: question is required")
+	}
+
+	st, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+
+	client := aimodel.NewOpenAIClient(cfg.AIBaseURL, cfg.EmbedModel)
+	a := &answer.Answerer{
+		Store:    st,
+		Pipeline: newPipeline(st, cfg, *rerank),
+		Gen:      client,
+		GenModel: cfg.GenModel,
+	}
+	ans, err := a.Ask(ctx, question, *strategy, strings.ToUpper(*site))
+	if err != nil {
+		return err
+	}
+	if *asJSON {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(ans)
+	}
+	fmt.Printf("status: %s   (generate %dms)\n\n%s\n", ans.Status, ans.LatencyMS["generate"], ans.Text)
+	if len(ans.Citations) > 0 {
+		fmt.Println("\ncitations:")
+		for _, c := range ans.Citations {
+			fmt.Printf("  - %s › %s\n", c.DocumentID, c.SectionID)
+		}
+	}
+	for _, w := range ans.Warnings {
+		fmt.Println("warning:", w)
+	}
 	return nil
 }
 

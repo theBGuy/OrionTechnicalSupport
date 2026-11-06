@@ -107,7 +107,7 @@ func (s *Store) LexicalSearch(ctx context.Context, query, strategy, site string,
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
 		       ts_rank_cd(c.tsv, q)::float8 AS score,
-		       left(c.content, 240)
+		       left(c.content, 1200)
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id),
 		     websearch_to_tsquery('english', $1) q
@@ -125,7 +125,7 @@ func (s *Store) VectorSearch(ctx context.Context, embedding []float32, strategy,
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
 		       (1 - (c.embedding <=> $1::vector))::float8 AS score,
-		       left(c.content, 240)
+		       left(c.content, 1200)
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
 		WHERE c.strategy = $2 AND `+siteFilter+` AND c.embedding IS NOT NULL
@@ -154,7 +154,7 @@ func (s *Store) IdentifierSearch(ctx context.Context, idents []string, strategy,
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
 		       (CASE WHEN lower(c.document_id) = ANY($5) THEN 2.0 ELSE 1.0 END)::float8 AS score,
-		       left(c.content, 240)
+		       left(c.content, 1200)
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
 		WHERE c.strategy = $1 AND (c.site_scope = 'COMMON' OR c.site_scope = $2)
@@ -201,6 +201,52 @@ func vectorLiteral(v []float32) string {
 	return b.String()
 }
 
+// EvidenceChunk is a full chunk as supplied to the generation stage.
+type EvidenceChunk struct {
+	ChunkID    string `json:"chunk_id"`
+	DocumentID string `json:"document_id"`
+	SectionID  string `json:"section_id"`
+	Heading    string `json:"heading"`
+	Status     string `json:"status"`
+	Authority  int    `json:"authority"`
+	Content    string `json:"content"`
+}
+
+// GetChunks returns full contents for the evidence set, preserving the order
+// of the given ids.
+func (s *Store) GetChunks(ctx context.Context, strategy string, chunkIDs []string) ([]EvidenceChunk, error) {
+	rows, err := s.Pool.Query(ctx, `
+		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''),
+		       coalesce(sec.heading, d.title), c.document_status, c.authority, c.content
+		FROM corpus_chunks c
+		JOIN corpus_documents d USING (document_id)
+		LEFT JOIN corpus_sections sec ON sec.section_id = c.section_id
+		WHERE c.strategy = $1 AND c.chunk_id = ANY($2)`, strategy, chunkIDs)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	byID := map[string]EvidenceChunk{}
+	for rows.Next() {
+		var e EvidenceChunk
+		if err := rows.Scan(&e.ChunkID, &e.DocumentID, &e.SectionID, &e.Heading,
+			&e.Status, &e.Authority, &e.Content); err != nil {
+			return nil, err
+		}
+		byID[e.ChunkID] = e
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	out := make([]EvidenceChunk, 0, len(chunkIDs))
+	for _, id := range chunkIDs {
+		if e, ok := byID[id]; ok {
+			out = append(out, e)
+		}
+	}
+	return out, nil
+}
+
 type AuditRecord struct {
 	Site          string
 	Question      string
@@ -209,6 +255,12 @@ type AuditRecord struct {
 	VectorIDs     []string
 	IdentifierIDs []string
 	FusedIDs      []string
+	RerankedIDs   []string
+	RerankModel   string
+	EvidenceIDs   []string
+	GenModel      string
+	PromptVersion string
+	ResponseJSON  string
 	EmbedModel    string
 	LatencyMS     map[string]int64
 }
@@ -225,8 +277,15 @@ func (s *Store) InsertAudit(ctx context.Context, a AuditRecord) error {
 	}
 	lat += "}"
 	_, err := s.Pool.Exec(ctx, `
-		INSERT INTO audit_queries (site, question, strategy, lexical_ids, vector_ids, identifier_ids, fused_ids, embed_model, latency_ms)
-		VALUES (nullif($1,''), $2, $3, $4, $5, $6, $7, $8, $9::jsonb)`,
-		a.Site, a.Question, a.Strategy, a.LexicalIDs, a.VectorIDs, a.IdentifierIDs, a.FusedIDs, a.EmbedModel, lat)
+		INSERT INTO audit_queries (site, question, strategy, lexical_ids, vector_ids, identifier_ids,
+		    fused_ids, reranked_ids, rerank_model, evidence_ids, gen_model, prompt_version,
+		    response, embed_model, latency_ms)
+		VALUES (nullif($1,''), $2, $3, coalesce($4::text[],'{}'), coalesce($5::text[],'{}'),
+		    coalesce($6::text[],'{}'), coalesce($7::text[],'{}'), coalesce($8::text[],'{}'),
+		    nullif($9,''), coalesce($10::text[],'{}'), nullif($11,''),
+		    nullif($12,''), nullif($13,'')::jsonb, $14, $15::jsonb)`,
+		a.Site, a.Question, a.Strategy, a.LexicalIDs, a.VectorIDs, a.IdentifierIDs,
+		a.FusedIDs, a.RerankedIDs, a.RerankModel, a.EvidenceIDs, a.GenModel, a.PromptVersion,
+		a.ResponseJSON, a.EmbedModel, lat)
 	return err
 }

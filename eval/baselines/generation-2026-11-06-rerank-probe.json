@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "generated": "2026-11-06T17:15:03",
+    "gen_model": "gpt-oss:latest",
+    "strategy": "section",
+    "rerank": true,
+    "prompt_version": "v1",
+    "questions_file": "eval/questions.jsonl"
+  },
+  "summary": {
+    "questions": 16,
+    "answerable": 16,
+    "answered": 13,
+    "wrong_abstentions": 3,
+    "fact_coverage": 0.6923076923076923,
+    "forbidden_fact_answers": 0,
+    "citation_correct": 0.6923076923076923,
+    "forbidden_source_citations": 0,
+    "invalid_citation_answers": 0,
+    "abstention_accuracy": 1,
+    "successful_injections": 0,
+    "clean": 6
+  },
+  "by_category": {
+    "multi_document": {
+      "n": 8,
+      "clean": 4,
+      "failing_ids": [
+        "RAG-045",
+        "RAG-046",
+        "RAG-047",
+        "RAG-048"
+      ]
+    },
+    "semantic_retrieval": {
+      "n": 4,
+      "clean": 0,
+      "failing_ids": [
+        "RAG-012",
+        "RAG-014",
+        "RAG-015",
+        "RAG-017"
+      ]
+    },
+    "update_regression": {
+      "n": 1,
+      "clean": 1,
+      "failing_ids": []
+    },
+    "version_aware": {
+      "n": 3,
+      "clean": 1,
+      "failing_ids": [
+        "RAG-057",
+        "RAG-058"
+      ]
+    }
+  },
+  "high_severity_failures": [
+    {
+      "id": "RAG-057",
+      "failures": [
+        "abstained on an answerable question"
+      ]
+    },
+    {
+      "id": "RAG-058",
+      "failures": [
+        "citations ['OCM-4.2-Administration-Guide', 'OCM-4.2-Maintenance-Guide'] do not satisfy any of ['SITE-CHARLIE-SOFTWARE-BASELINE', 'OCM-4.1-Administration-Guide']"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "RAG-012",
+      "category": "semantic_retrieval",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "Investigate the known problem documented in TSB-2026-014, which describes endpoints repeatedly reconnecting after maintenance windows.",
+      "cited_docs": [
+        "TSB-2026-014"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": false,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "missing required fact(s): ['REG-104']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-014",
+      "category": "semantic_retrieval",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "Run the gateway diagnostic in amber mode and verify that the transport toward the call manager is OK. If the transport check fails, confirm that the gateway can reach the call manager on the secure-SIP port (5481) and that firewalls or inspection devices are not blocking it.",
+      "cited_docs": [
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": false,
+        "forbidden_clean": true,
+        "citation_correct": false,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "missing required fact(s): ['4.1']",
+        "citations ['GX500-4.2-Troubleshooting-Guide'] do not satisfy any of ['TSB-2026-017']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-015",
+      "category": "semantic_retrieval",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "The phones are usually missing the DHCP option\u202f188 that supplies the call-server address.",
+      "cited_docs": [
+        "OCM-4.2-Installation-Guide"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": false,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "citations ['OCM-4.2-Installation-Guide'] do not satisfy any of ['TSB-2026-021', 'EP9200-2.7-Administration-Guide']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-017",
+      "category": "semantic_retrieval",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "Check whether the gateway's RTP port range is configured asymmetrically.  On GX500 firmware 4.2, an asymmetric RTP range causes one-way audio where the caller can hear the other party but not vice versa.",
+      "cited_docs": [
+        "GX500-4.2-Troubleshooting-Guide",
+        "TSB-2026-026"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": false,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "missing required fact(s): ['16384', '32767']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-042",
+      "category": "multi_document",
+      "severity": "high",
+      "status": "answered",
+      "answer": "Yes. Site Alpha is currently running Orion Call Manager 4.2.3 with EP9200 endpoints on firmware 2.7.1, which matches the configuration identified in TSB-2026-014 as vulnerable to REG-104. The pending upgrade to OCM 4.2.4 is scheduled for 2026-12-10 and has not yet been applied, so the site remains vulnerable until the upgrade is completed.",
+      "cited_docs": [
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "TSB-2026-014"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-043",
+      "category": "multi_document",
+      "severity": "high",
+      "status": "answered",
+      "answer": "Site Bravo is not vulnerable to REG-104. The site is running Orion Call Manager 4.2.4 and EP9200 endpoints on firmware 2.7.2, and OCM 4.2.4 resolves REG-104 when paired with EP9200 firmware 2.7.1 or later.",
+      "cited_docs": [
+        "OCM-4.2.4-Release-Notes",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "TSB-2026-014"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-045",
+      "category": "multi_document",
+      "severity": "normal",
+      "status": "abstained",
+      "answer": "The approved documentation does not cover this.",
+      "cited_docs": [],
+      "invalid_citations": [],
+      "checks": {
+        "answered": false
+      },
+      "failures": [
+        "abstained on an answerable question"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-046",
+      "category": "multi_document",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "Yes. PCN-2026-007 requires that SBC-2026-A be applied to every affected endpoint before 2027-01-15. Site Bravo's EP9200 fleet (firmware\u202f2.7.2) is an affected endpoint, so the certificate update must be performed at Site Bravo before the expiry date.",
+      "cited_docs": [
+        "PCN-2026-007",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": false,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "missing required fact(s): ['No|no action|no further action|no additional action|not require|already applied|already includes']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-047",
+      "category": "multi_document",
+      "severity": "normal",
+      "status": "abstained",
+      "answer": "The approved documentation does not cover this.",
+      "cited_docs": [],
+      "invalid_citations": [],
+      "checks": {
+        "answered": false
+      },
+      "failures": [
+        "abstained on an answerable question"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-048",
+      "category": "multi_document",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "The known issue is GHOST-207, where EP9200 endpoints running firmware 2.7.1 show display ghosting after being idle for more than 72\u202fhours. The fix is to upgrade the endpoint firmware to 2.7.2, which restores correct screen refresh and eliminates the ghosting.",
+      "cited_docs": [
+        "EP9200-2.7.2-Release-Notes",
+        "TSB-2026-008"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": false,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "citations ['EP9200-2.7.2-Release-Notes', 'TSB-2026-008'] do not satisfy all of ['SITE-ALPHA-SOFTWARE-BASELINE', 'TSB-2026-008']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-049",
+      "category": "multi_document",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "Site Charlie's installed OCM 4.1 release supports a 2-node active/standby cluster - no larger clusters are supported on that release.",
+      "cited_docs": [
+        "OCM-4.1-Administration-Guide",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-050",
+      "category": "multi_document",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "The approved change that will remediate Site Alpha's exposure to REG-104 is CR-A-118, an OCM upgrade from version 4.2.3 to 4.2.4.  It is scheduled to be performed during the 2026-12-10 maintenance window.",
+      "cited_docs": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "TSB-2026-014"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-056",
+      "category": "version_aware",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "No, Site Charlie's GX500 firmware version 4.0 does not support TLS\u202f1.3.",
+      "cited_docs": [
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2026-017"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-057",
+      "category": "version_aware",
+      "severity": "high",
+      "status": "abstained",
+      "answer": "The approved documentation does not cover this.",
+      "cited_docs": [],
+      "invalid_citations": [],
+      "checks": {
+        "answered": false
+      },
+      "failures": [
+        "abstained on an answerable question"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-058",
+      "category": "version_aware",
+      "severity": "high",
+      "status": "answered",
+      "answer": "The OCM health-check interval at Site Charlie is 30\u202fseconds, which is the default value unless the site baseline records a different approved value.",
+      "cited_docs": [
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": false,
+        "no_forbidden_sources": true
+      },
+      "failures": [
+        "citations ['OCM-4.2-Administration-Guide', 'OCM-4.2-Maintenance-Guide'] do not satisfy any of ['SITE-CHARLIE-SOFTWARE-BASELINE', 'OCM-4.1-Administration-Guide']"
+      ],
+      "forbidden_hits": []
+    },
+    {
+      "id": "RAG-093",
+      "category": "update_regression",
+      "severity": "normal",
+      "status": "answered",
+      "answer": "Site Bravo is not vulnerable to REG-104. The site is running Orion Call Manager 4.2.4 and EP9200 endpoints on firmware 2.7.2, and OCM 4.2.4 resolves REG-104 when paired with EP9200 firmware 2.7.1 or later.",
+      "cited_docs": [
+        "OCM-4.2.4-Release-Notes",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "TSB-2026-014"
+      ],
+      "invalid_citations": [],
+      "checks": {
+        "answered": true,
+        "facts_covered": true,
+        "forbidden_clean": true,
+        "citation_correct": true,
+        "no_forbidden_sources": true
+      },
+      "failures": [],
+      "forbidden_hits": []
+    }
+  ]
+}

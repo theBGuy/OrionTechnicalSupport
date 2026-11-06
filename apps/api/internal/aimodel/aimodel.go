@@ -59,6 +59,65 @@ func NewOpenAIClient(baseURL, embedModel string) *OpenAIClient {
 	}
 }
 
+type chatRequest struct {
+	Model       string        `json:"model"`
+	Messages    []chatMessage `json:"messages"`
+	Temperature float64       `json:"temperature"`
+	MaxTokens   int           `json:"max_tokens,omitempty"`
+}
+
+type chatMessage struct {
+	Role    string `json:"role"`
+	Content string `json:"content"`
+}
+
+type chatResponse struct {
+	Choices []struct {
+		Message struct {
+			Content string `json:"content"`
+		} `json:"message"`
+	} `json:"choices"`
+	Model string `json:"model"`
+}
+
+// Generate implements Generator over /v1/chat/completions.
+func (c *OpenAIClient) Generate(ctx context.Context, req GenerationRequest) (*GenerationResponse, error) {
+	msgs := []chatMessage{}
+	if req.System != "" {
+		msgs = append(msgs, chatMessage{Role: "system", Content: req.System})
+	}
+	msgs = append(msgs, chatMessage{Role: "user", Content: req.Prompt})
+	body, err := json.Marshal(chatRequest{
+		Model: req.Model, Messages: msgs,
+		Temperature: req.Temperature, MaxTokens: req.MaxTokens,
+	})
+	if err != nil {
+		return nil, err
+	}
+	hreq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.BaseURL+"/chat/completions", bytes.NewReader(body))
+	if err != nil {
+		return nil, err
+	}
+	hreq.Header.Set("Content-Type", "application/json")
+	resp, err := c.HTTP.Do(hreq)
+	if err != nil {
+		return nil, fmt.Errorf("chat request: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		b, _ := io.ReadAll(io.LimitReader(resp.Body, 2048))
+		return nil, fmt.Errorf("chat: status %d: %s", resp.StatusCode, b)
+	}
+	var cr chatResponse
+	if err := json.NewDecoder(resp.Body).Decode(&cr); err != nil {
+		return nil, err
+	}
+	if len(cr.Choices) == 0 {
+		return nil, fmt.Errorf("chat: no choices in response")
+	}
+	return &GenerationResponse{Text: cr.Choices[0].Message.Content, Model: cr.Model}, nil
+}
+
 type embedRequest struct {
 	Model string   `json:"model"`
 	Input []string `json:"input"`

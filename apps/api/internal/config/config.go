@@ -16,6 +16,9 @@ type Config struct {
 	// model expects (nomic-embed-text degrades without them).
 	EmbedQueryPrefix string
 	EmbedDocPrefix   string
+	// RerankModel and GenModel are chat models on the same endpoint.
+	RerankModel string
+	GenModel    string
 }
 
 func FromEnv() Config {
@@ -25,6 +28,8 @@ func FromEnv() Config {
 		EmbedModel:       getenv("ORION_EMBED_MODEL", "nomic-embed-text"),
 		EmbedQueryPrefix: getenv("ORION_EMBED_QUERY_PREFIX", "search_query: "),
 		EmbedDocPrefix:   getenv("ORION_EMBED_DOC_PREFIX", "search_document: "),
+		RerankModel:      getenv("ORION_RERANK_MODEL", "gpt-oss:latest"),
+		GenModel:         getenv("ORION_GEN_MODEL", "mistral-small3.2:latest"),
 	}
 }
 

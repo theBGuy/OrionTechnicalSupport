@@ -47,9 +47,9 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 - [x] **Phase 1 — Corpus**: ground truth, 53 corpus documents, 100 eval questions
 - [x] **Phase 2 — Search only**: hybrid FTS + vector + identifier retrieval with RRF, site scoping in SQL, audit trail, `orion` CLI
 - [x] **Phase 3 — Retrieval evaluation**: baseline Recall@10 = 1.00, MRR 0.75, zero site leakage ([eval/baselines/](eval/baselines/))
-- [ ] Phase 4 — Reranking (keep only if it beats the baseline)
-- [ ] Phase 5 — Generation (local LLM via Ollama behind a vendor-neutral interface)
-- [ ] Phase 6 — Abstention
+- [x] **Phase 4 — Reranking**: LLM listwise reranker, kept as opt-in `--rerank` (R@5 0.90→0.96, MRR 0.750→0.802, ~30 s/query)
+- [x] **Phase 5 — Generation**: `orion ask` with validated citations; 76/100 clean, 0 injections, 0 forbidden sources
+- [x] **Phase 6 — Abstention**: 0.94 abstention accuracy (model + no-evidence short-circuit); calibrated sufficiency threshold still open
 - [ ] Phase 7 — Security (site scoping, authority, injection tests, audit log)
 - [ ] Phase 8 — Document updates ([docs/update-scenario.md](docs/update-scenario.md))
 - [ ] Phase 9 — Offline packaging

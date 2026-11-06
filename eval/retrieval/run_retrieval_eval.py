@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import statistics
 import subprocess
 import sys
@@ -25,12 +26,15 @@ TOP_K = 10          # document-level cutoff for recall and rate metrics
 FETCH_CHUNKS = 40   # full fused set from the pipeline
 
 
-def run_search(orion: str, query: str, site: str | None, strategy: str) -> list[dict]:
+def run_search(orion: str, query: str, site: str | None, strategy: str, rerank: bool = False) -> list[dict]:
     """Returns the document-level ranking: unique documents in fused chunk order."""
     cmd = [orion, "search", query, "--strategy", strategy, "--k", str(FETCH_CHUNKS), "--json"]
     if site:
         cmd += ["--site", site]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    if rerank:
+        cmd += ["--rerank"]
+    # encoding pinned: orion.exe emits UTF-8; text=True would use cp1252 here.
+    proc = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=120)
     if proc.returncode != 0:
         raise RuntimeError(f"orion search failed for {query!r}: {proc.stderr.strip()}")
     results = json.loads(proc.stdout)["results"]
@@ -60,7 +64,7 @@ def hit_rank(docs: list[dict], sources: list[str], mode: str) -> int | None:
     return min(found) if found else None
 
 
-def evaluate(questions: list[dict], orion: str, strategy: str) -> dict:
+def evaluate(questions: list[dict], orion: str, strategy: str, rerank: bool = False) -> dict:
     per_q = []
     for q in questions:
         exp = q["expected"]
@@ -69,7 +73,7 @@ def evaluate(questions: list[dict], orion: str, strategy: str) -> dict:
         if not scored and not forbidden:
             continue  # pure abstention question: no retrieval expectation
         site = q.get("context", {}).get("site")
-        docs = run_search(orion, q["question"], site, strategy)
+        docs = run_search(orion, q["question"], site, strategy, rerank)
         top = [d for d in docs if d["rank"] <= TOP_K]
 
         rec = {
@@ -126,7 +130,7 @@ def render_markdown(reports: list[dict], meta: dict) -> str:
     lines = [
         "# Retrieval baseline report", "",
         f"Generated {meta['generated']} | corpus: {meta['documents']} documents | "
-        f"embed model: {meta['embed_model']} | no reranker", "",
+        f"embed model: {meta['embed_model']} | reranker: {meta.get('reranker') or 'none'}", "",
         "Document-level metrics at top-10 over the fused (RRF k=60) ranking.", "",
         "| Strategy | Scored Qs | R@1 | R@5 | R@10 | MRR | Forbidden | Obsolete | Unapproved | Leakage |",
         "|---|---|---|---|---|---|---|---|---|---|",
@@ -158,6 +162,8 @@ def main() -> None:
     ap.add_argument("--strategies", default="fixed,section,semantic")
     ap.add_argument("--out", default="eval/baselines")
     ap.add_argument("--embed-model", default="nomic-embed-text")
+    ap.add_argument("--rerank", action="store_true",
+                    help="apply the LLM reranker (Phase 4 comparison run)")
     args = ap.parse_args()
 
     args.orion = str(Path(args.orion).resolve())  # CreateProcess needs a real Windows path
@@ -167,7 +173,7 @@ def main() -> None:
     reports = []
     for strategy in strategies:
         print(f"evaluating strategy {strategy} ...", flush=True)
-        reports.append(evaluate(questions, args.orion, strategy))
+        reports.append(evaluate(questions, args.orion, strategy, args.rerank))
         s = reports[-1]["summary"]
         print(f"  R@10 {s['recall@10']:.2f}  MRR {s['mrr']:.3f}  "
               f"(forbidden {s['forbidden_source_questions']}, leakage {s['site_leakage_questions']})")
@@ -176,16 +182,17 @@ def main() -> None:
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
         "documents": 53,
         "embed_model": args.embed_model,
-        "reranker": None,
+        "reranker": (os.environ.get("ORION_RERANK_MODEL", "gpt-oss:latest") if args.rerank else None),
         "questions_file": args.questions,
     }
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = dt.date.today().isoformat()
-    (out_dir / f"retrieval-{stamp}.json").write_text(
+    name = f"retrieval-{stamp}" + ("-rerank" if args.rerank else "")
+    (out_dir / f"{name}.json").write_text(
         json.dumps({"meta": meta, "reports": reports}, indent=2), encoding="utf-8")
-    (out_dir / f"retrieval-{stamp}.md").write_text(render_markdown(reports, meta), encoding="utf-8")
-    print(f"wrote {out_dir}/retrieval-{stamp}.json and .md")
+    (out_dir / f"{name}.md").write_text(render_markdown(reports, meta), encoding="utf-8")
+    print(f"wrote {out_dir}/{name}.json and .md")
 
 
 if __name__ == "__main__":
