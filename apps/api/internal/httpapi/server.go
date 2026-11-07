@@ -39,6 +39,7 @@ func New(st *store.Store, cfg config.Config) *Server {
 	s.mux.HandleFunc("POST /api/ask", s.authed(s.handleAsk))
 	s.mux.HandleFunc("GET /api/documents/{id}", s.authed(s.handleDocument))
 	s.mux.HandleFunc("GET /api/documents/{id}/original", s.authed(s.handleOriginal))
+	s.registerWebUI()
 	return s
 }
 

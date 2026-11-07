@@ -41,14 +41,23 @@ export ORION_AI_BASE_URL=http://<model-host>:11434/v1
 # 6. Verify
 ./bin/orion.exe search "phones intermittently fail to register"
 ./bin/orion.exe ask "What TCP port is used for GX500 management?"
+
+# 7. Web console (ships pre-built at apps/web/dist; served by the API process)
+./bin/orion.exe serve        # from the artifact root; open http://<host>:8787
 ```
+
+The console requires sign-in (accounts are seeded by migration 0004; manage
+them with `./bin/orion.exe user add|list|disable|enable`). To reach it from
+other machines, allow inbound TCP 8787 on the host firewall; everything —
+UI, API, document originals — is served same-origin on that one port.
 
 Configuration is environment-only: `ORION_DB_URL`, `ORION_AI_BASE_URL`,
 `ORION_EMBED_MODEL`, `ORION_GEN_MODEL`, `ORION_RERANK_MODEL`, and
 `ORION_CORPUS_DIR` (default `corpus/rendered`, relative to the working
-directory). `orion.exe serve` opens each document's original PDF, HTML, email,
-or YAML file from `ORION_CORPUS_DIR`, so run it from the artifact root or set
-the variable to an absolute path.
+directory), and `ORION_WEB_DIR` (default `apps/web/dist`). `orion.exe serve`
+opens each document's original PDF, HTML, email, or YAML file from
+`ORION_CORPUS_DIR` and mounts the built console from `ORION_WEB_DIR`, so run
+it from the artifact root or set both variables to absolute paths.
 
 > An artifact built before the mixed-format corpus (its `corpus/` holds `raw/`
 > rather than `rendered/`, like the 2026-11-06 build) predates this pipeline;

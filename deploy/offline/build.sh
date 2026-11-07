@@ -19,6 +19,15 @@ mkdir -p "$DIST/bin" "$DIST/wheels" "$DIST/sbom" "$DIST/images"
 echo "== application binary =="
 (cd "$ROOT/apps/api" && go build -o "$DIST/bin/orion.exe" ./cmd/orion)
 
+echo "== web console (built fresh; served by orion serve at /) =="
+# Lands at apps/web/dist inside the artifact so ORION_WEB_DIR's default
+# resolves from the artifact root, the same way corpus/rendered does for
+# ORION_CORPUS_DIR.
+(cd "$ROOT/apps/web" && npm run build >/dev/null 2>&1)
+mkdir -p "$DIST/apps/web"
+cp -r "$ROOT/apps/web/dist" "$DIST/apps/web/dist"
+[ -f "$DIST/apps/web/dist/index.html" ] || { echo "error: web build produced no index.html" >&2; exit 1; }
+
 echo "== application sources, migrations, corpus, compose =="
 mkdir -p "$DIST/ai-worker"
 cp -r "$ROOT/apps/ai-worker/orion_worker" "$DIST/ai-worker/orion_worker"
@@ -49,6 +58,8 @@ echo "== SBOM =="
 (cd "$ROOT/apps/api" && go version -m "$DIST/bin/orion.exe" > "$DIST/sbom/go-modules.txt")
 ls "$DIST/wheels" > "$DIST/sbom/python-wheels.txt"
 echo "$PGIMAGE" > "$DIST/sbom/container-images.txt"
+# Runtime npm deps only; dev tooling (vite, biome, playwright) never ships.
+(cd "$ROOT/apps/web" && npm ls --omit=dev --depth=0 > "$DIST/sbom/web-packages.txt" 2>/dev/null) || true
 
 echo "== model manifest =="
 cat > "$DIST/model-manifest.json" <<EOF
@@ -82,8 +93,9 @@ cat > "$DIST/manifest.json" <<EOF
   "built": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "git_commit": "$GIT_COMMIT",
   "corpus_files": $CORPUS_FILES,
-  "components": ["bin/orion.exe", "ai-worker", "migrations", "corpus", "eval",
-                 "wheels", "docker-compose.yml", "sbom", "model-manifest.json"]
+  "components": ["bin/orion.exe", "apps/web/dist", "ai-worker", "migrations",
+                 "corpus", "eval", "wheels", "docker-compose.yml", "sbom",
+                 "model-manifest.json"]
 }
 EOF
 

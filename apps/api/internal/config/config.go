@@ -22,6 +22,9 @@ type Config struct {
 	// CorpusDir holds the rendered originals that documents.source_file is
 	// relative to; a relative value resolves against the server's working dir.
 	CorpusDir string
+	// WebDir is the built console that serve mounts at /; empty or missing
+	// (never built) means API-only.
+	WebDir string
 }
 
 func FromEnv() Config {
@@ -34,6 +37,7 @@ func FromEnv() Config {
 		RerankModel:      getenv("ORION_RERANK_MODEL", "gpt-oss:latest"),
 		GenModel:         getenv("ORION_GEN_MODEL", "gpt-oss:latest"), // the baselined model (eval/baselines)
 		CorpusDir:        getenv("ORION_CORPUS_DIR", "corpus/rendered"),
+		WebDir:           getenv("ORION_WEB_DIR", "apps/web/dist"),
 	}
 }
 

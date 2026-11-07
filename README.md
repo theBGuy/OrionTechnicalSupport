@@ -98,9 +98,15 @@ apps/ai-worker/.venv/Scripts/python eval/retrieval/run_retrieval_eval.py
 ./apps/api/orion.exe ask "What VLAN does Site Alpha use for voice?" --as-user bob.tech   # abstains: BRAVO grant
 apps/ai-worker/.venv/Scripts/python eval/generation/run_generation_eval.py --category authorization
 
-# 8. Web console (Go API on :8787, Vite dev server proxies /api to it)
+# 8. Web console, development (Go API on :8787, Vite proxies /api to it)
 ./apps/api/orion.exe serve &
 cd apps/web && npm install && npm run dev   # open http://localhost:5173
+
+# 9. Web console, deployed: serve mounts the built UI itself at / on :8787 —
+#    one port, same-origin, LAN-reachable (open TCP 8787 in the firewall to
+#    test from a phone). ORION_WEB_DIR overrides apps/web/dist.
+cd apps/web && npm run build && cd ../..
+./apps/api/orion.exe serve                  # open http://<lan-ip>:8787
 ```
 
 The console requires sign-in. Demo accounts (password `orion-<site|role>-1`):
