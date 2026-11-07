@@ -19,6 +19,9 @@ type Config struct {
 	// RerankModel and GenModel are chat models on the same endpoint.
 	RerankModel string
 	GenModel    string
+	// CorpusDir holds the rendered originals that documents.source_file is
+	// relative to; a relative value resolves against the server's working dir.
+	CorpusDir string
 }
 
 func FromEnv() Config {
@@ -30,6 +33,7 @@ func FromEnv() Config {
 		EmbedDocPrefix:   getenv("ORION_EMBED_DOC_PREFIX", "search_document: "),
 		RerankModel:      getenv("ORION_RERANK_MODEL", "gpt-oss:latest"),
 		GenModel:         getenv("ORION_GEN_MODEL", "gpt-oss:latest"), // the baselined model (eval/baselines)
+		CorpusDir:        getenv("ORION_CORPUS_DIR", "corpus/rendered"),
 	}
 }
 

@@ -191,7 +191,7 @@ def main() -> None:
 
     meta = {
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
-        "documents": 53,
+        "documents": 54,
         "embed_model": args.embed_model,
         "reranker": (os.environ.get("ORION_RERANK_MODEL", "gpt-oss:latest") if args.rerank else None),
         "questions_file": args.questions,

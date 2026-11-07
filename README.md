@@ -17,7 +17,9 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 
 | Path | Contents |
 |---|---|
-| `corpus/raw/` | The knowledge corpus the RAG system ingests: manuals, release notes, TSBs, PCNs, field notes, per-site documents. Markdown with canonical YAML front-matter. |
+| `corpus/raw/` | The AUTHORING source: manuals, release notes, TSBs, PCNs, field notes, per-site documents as Markdown with canonical YAML front-matter. Never ingested. |
+| `corpus/rendered/` | What the RAG system actually ingests: the corpus rendered to mixed formats — born-digital PDFs (with outlines), image-only scanned PDFs (OCR'd at ingest), HTML, `.eml`, YAML — plus `manifest.yaml`, the DMS-export stand-in carrying policy metadata. Produced by `tools/corpus-render/`. |
+| `tools/corpus-render/` | Dev-only renderer (own venv; never a runtime dependency): templates, feasibility probe, determinism and fact-survival checks. |
 | `ground_truth/` | The evaluator's answer key (products, versions, issues, TSBs, PCNs, sites, authority model, document manifest). **The RAG system must never read this directory.** |
 | `eval/` | `questions.jsonl` — 111 questions across 11 categories; schema in [eval/README.md](eval/README.md). |
 | `docs/` | Architecture, authoring contract, roadmap, update scenario. |
@@ -54,6 +56,7 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 - [x] **Phase 8 — Document updates**: corpus v2 applied and regression-tested — 83/100, only the flip records changed ([docs/update-scenario.md](docs/update-scenario.md))
 - [x] **Phase 9 — Offline packaging**: self-contained 174 MB artifact with SBOM + checksums, offline install verified ([deploy/offline/](deploy/offline/))
 - [x] **Auth & roles**: local users (argon2id) + cookie sessions, site grants (403) and a technician/engineer/admin class filter in the same SQL layer as site scoping; `authorization` eval category 11/11 clean, enforcement-off mutation probe fails 3 records
+- [x] **Mixed-format corpus**: ingestion now reads rendered PDFs/scans/HTML/email/YAML instead of markdown — outline-anchored PDF extraction, OCR for the scanned tier, page provenance, an extraction-fidelity gate (490/490 facts survive per format), and section ids byte-identical outside the scanned docs; citations show pages and documents open as their original files
 
 All nine phases have a working baseline. [docs/roadmap.md](docs/roadmap.md)
 holds per-phase numbers and the queued improvement levers (cross-encoder
@@ -69,9 +72,15 @@ cd deploy/compose && docker compose up -d && cd ../..
 cd apps/api && go build -o orion.exe ./cmd/orion && cd ../..
 ./apps/api/orion.exe migrate
 
-# 3. Python worker + ingestion (parses, chunks x3 strategies, embeds, loads)
+# 3. Python worker + ingestion: reads corpus/rendered (mixed formats; the
+#    scanned PDFs are OCR'd, ~2.5 min on first run), chunks x3 strategies,
+#    embeds, loads. corpus/rendered is committed; re-render only after editing
+#    corpus/raw (tools/corpus-render/README.md).
 cd apps/ai-worker && python -m venv .venv && .venv/Scripts/pip install -r requirements.txt && cd ../..
 apps/ai-worker/.venv/Scripts/python apps/ai-worker/orion_worker/ingest.py
+
+# 3b. Extraction-fidelity gate (every registry fact must survive extraction)
+apps/ai-worker/.venv/Scripts/python eval/extraction/run_fidelity_gate.py
 
 # 4. Search
 ./apps/api/orion.exe search "phones intermittently fail to register"

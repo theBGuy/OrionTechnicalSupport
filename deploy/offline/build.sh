@@ -24,13 +24,26 @@ mkdir -p "$DIST/ai-worker"
 cp -r "$ROOT/apps/ai-worker/orion_worker" "$DIST/ai-worker/orion_worker"
 cp "$ROOT/apps/ai-worker/requirements.txt" "$DIST/ai-worker-requirements.txt"
 cp -r "$ROOT/migrations" "$DIST/migrations"
-cp -r "$ROOT/corpus" "$DIST/corpus"
+# The rendered corpus and its manifest.yaml are the only ingest input and what
+# `orion serve` opens as originals; the corpus/raw sources they were rendered
+# from are not shipped.
+mkdir -p "$DIST/corpus"
+cp -r "$ROOT/corpus/rendered" "$DIST/corpus/rendered"
 cp -r "$ROOT/eval" "$DIST/eval"
 cp "$ROOT/deploy/compose/docker-compose.yml" "$DIST/docker-compose.yml"
 cp "$ROOT/deploy/offline/INSTALL.md" "$DIST/INSTALL.md"
+# The evaluator's answer key must never ship.
+if [ -n "$(find "$DIST" -name ground_truth)" ]; then
+  echo "error: ground_truth/ found in the artifact" >&2
+  exit 1
+fi
 
-echo "== python wheels (installed offline with --no-index) =="
-python -m pip download -q -r "$ROOT/apps/ai-worker/requirements.txt" -d "$DIST/wheels"
+echo "== python wheels: CPython 3.10, win_amd64 (installed offline with --no-index) =="
+# Pinned to the install target rather than the build host's interpreter: numpy,
+# onnxruntime, shapely, Pillow, and psycopg-binary ship per-CPython binaries.
+python -m pip download -q --only-binary=:all: --platform win_amd64 \
+  --python-version 3.10 --implementation cp \
+  -r "$ROOT/apps/ai-worker/requirements.txt" -d "$DIST/wheels"
 
 echo "== SBOM =="
 (cd "$ROOT/apps/api" && go version -m "$DIST/bin/orion.exe" > "$DIST/sbom/go-modules.txt")

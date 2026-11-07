@@ -16,7 +16,10 @@ export type Meta = {
   prompt_version: string
 }
 
-export type Hit = {
+// 1-based page range; present only for paginated sources (pdf, pdf_scanned).
+export type PageSpan = { page_start?: number; page_end?: number }
+
+export type Hit = PageSpan & {
   chunk_id: string
   document_id: string
   section_id?: string
@@ -67,7 +70,12 @@ export type Answer = {
   retrieval?: SearchResult[]
 }
 
-export type DocSection = { section_id: string; heading: string; level: number; content: string }
+export type DocSection = PageSpan & {
+  section_id: string
+  heading: string
+  level: number
+  content: string
+}
 
 export type DocumentView = {
   document_id: string
@@ -82,6 +90,9 @@ export type DocumentView = {
   superseded_by: string | null
   authority_level: number
   site_scope: string
+  source_format: string
+  // The rendered original can be opened at originalURL().
+  original_available: boolean
   sections: DocSection[]
 }
 
@@ -234,6 +245,12 @@ export async function getDocument(
     applicable_versions: raw.applicable_versions ?? [],
     supersedes: raw.supersedes ?? [],
   }
+}
+
+// The server resolves the file from the document's own record under the same
+// scoping as getDocument, so this URL works only where the document view does.
+export function originalURL(documentId: string, site: string): string {
+  return `/api/documents/${encodeURIComponent(documentId)}/original?site=${encodeURIComponent(site)}`
 }
 
 // Chunk ids are `<document_id>#<section-slug>#<n>`; the document id is the part

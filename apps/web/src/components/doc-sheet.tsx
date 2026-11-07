@@ -3,16 +3,18 @@ import {
   ArrowRightIcon,
   CircleAlertIcon,
   CircleXIcon,
+  FileTextIcon,
   type LucideIcon,
   ShieldAlertIcon,
 } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Markdownish } from "@/components/markdownish"
+import { PageRange } from "@/components/pipeline-trace"
 import { AuthorityBadge } from "@/components/status-badge"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -38,6 +40,7 @@ import {
   errorMessage,
   getDocument,
   isAbortError,
+  originalURL,
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -75,6 +78,16 @@ const STATUS_NOTICES: Record<string, StatusNotice> = {
 }
 
 const HIGHLIGHT_MS = 1600
+
+// Names the original's format on the "View original" button.
+const SOURCE_FORMAT_LABELS: Record<string, string> = {
+  pdf: "PDF",
+  pdf_scanned: "Scanned PDF",
+  html: "HTML",
+  eml: "Email",
+  yaml: "YAML",
+  markdown: "Markdown",
+}
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -131,6 +144,7 @@ function SectionBlock({
   highlighted: boolean
 }) {
   const Heading = section.level <= 2 ? "h2" : "h3"
+  const hasPages = section.page_start !== undefined
   return (
     <section
       id={section.section_id}
@@ -139,12 +153,20 @@ function SectionBlock({
         highlighted && "ring-2 ring-ring",
       )}
     >
-      {section.heading && (
-        <Heading
-          className={cn("font-heading font-medium", Heading === "h2" ? "text-base" : "text-sm")}
-        >
-          {section.heading}
-        </Heading>
+      {(section.heading || hasPages) && (
+        <div className="flex items-baseline gap-3">
+          {section.heading && (
+            <Heading
+              className={cn(
+                "min-w-0 font-heading font-medium",
+                Heading === "h2" ? "text-base" : "text-sm",
+              )}
+            >
+              {section.heading}
+            </Heading>
+          )}
+          <PageRange spans={[section]} className="ml-auto font-sans text-xs" />
+        </div>
       )}
       {section.content &&
         (isConfig ? (
@@ -354,7 +376,7 @@ export function DocSheet({
           </SheetTitle>
           <SheetDescription>{descriptionFor(current, documentId)}</SheetDescription>
           {doc && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
               <AuthorityBadge level={doc.authority_level} />
               {doc.site_scope !== "COMMON" && (
                 <Badge variant="outline">site {doc.site_scope}</Badge>
@@ -365,6 +387,20 @@ export function DocSheet({
                   {version}
                 </Badge>
               ))}
+              {doc.original_available && (
+                // Same site as the sheet's own fetch: the server applies the
+                // view's scoping to the original too.
+                <a
+                  href={originalURL(doc.document_id, effectiveSite)}
+                  target="_blank"
+                  rel="noopener"
+                  className={cn(buttonVariants({ variant: "outline", size: "sm" }), "ml-auto")}
+                >
+                  <FileTextIcon data-icon="inline-start" />
+                  View original · {SOURCE_FORMAT_LABELS[doc.source_format] ?? doc.source_format}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
             </div>
           )}
         </SheetHeader>

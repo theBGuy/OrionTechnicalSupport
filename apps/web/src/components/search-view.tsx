@@ -1,7 +1,7 @@
 import { CircleAlertIcon, SearchIcon, SearchXIcon } from "lucide-react"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 
-import { ArmRanks, PipelineTrace } from "@/components/pipeline-trace"
+import { ArmRanks, PageRange, PipelineTrace } from "@/components/pipeline-trace"
 import { useRovingFocus } from "@/components/roving-focus"
 import { AuthorityBadge, DocStatusBadge } from "@/components/status-badge"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -104,6 +104,7 @@ function ResultRow({
           <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
             {hit.chunk_id}
           </span>
+          <PageRange spans={[hit]} />
           <ArmRanks result={result} />
           <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
             rrf {result.rrf_score.toFixed(4)}

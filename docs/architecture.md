@@ -57,9 +57,27 @@ Answer   Abstain
 ## Ingestion path
 
 ```text
-Source artifact -> validate -> SHA-256 -> parse -> canonical document model
-   -> semantic chunking -> { full-text index, embeddings } -> PostgreSQL
+corpus/raw (markdown authoring source)
+   -> tools/corpus-render (dev-only: Chromium print, scan synthesis)
+   -> corpus/rendered (PDF / scanned PDF / HTML / .eml / YAML + manifest.yaml)
+   -> per-format extraction -> canonical document model (sections + pages)
+   -> chunking x3 strategies -> { full-text index, embeddings } -> PostgreSQL
 ```
+
+Ingestion reads ONLY `corpus/rendered` (it refuses a directory without
+`manifest.yaml`); the manifest is the DMS-export stand-in that carries policy
+metadata (status, authority, site scope), since those are organizational
+facts not derivable from a PDF. Extraction per format: born-digital PDFs are
+anchored on their embedded document outline (never font heuristics), with
+fixed header/footer bands clipped and two-column pages read column-major;
+scanned PDFs are OCR'd (RapidOCR, pip-only) into page-level sections; HTML
+reads semantic headings inside `<main>`; `.eml` bodies split like markdown;
+site YAML passes through verbatim. Sections and chunks carry page ranges
+where the source is paginated. Outside the scanned tier, section ids are
+byte-identical to the markdown-era ingest (verified by diff), so eval
+expectations and the site-baseline injection survive the format change. The
+extraction-fidelity gate (`eval/extraction/run_fidelity_gate.py`) proves
+every registry fact survives into extracted text, per format.
 
 Corpus activation is atomic per corpus version; regression evals run before an
 updated corpus goes live, and rollback restores the prior version (Phase 8).
@@ -160,6 +178,15 @@ places site scoping already lives:
 
 The LLM never participates in authorization: filters act before ranking, and
 authorization fields are never merely passed to the model.
+
+`GET /api/documents/{id}/original` serves the rendered source artifact
+(ORION_CORPUS_DIR, default corpus/rendered) under exactly the document view's
+scoping: same viewer class filter, same site grant, same indistinguishable
+404; the file is resolved only through the scoped DB row, never from a client
+path, and HTML originals are served with `Content-Security-Policy: sandbox`
+because they share the session cookie's origin. The console surfaces page
+ranges on search hits, trace rows, and document sections, and links each
+document to its original.
 
 ## Audit trail
 

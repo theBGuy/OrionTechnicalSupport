@@ -32,6 +32,8 @@ class Chunk:
     header: str
     content: str
     token_count: int
+    page_start: int | None = None  # None for unpaginated formats
+    page_end: int | None = None
 
 
 def _words(text: str) -> list[str]:
@@ -42,8 +44,14 @@ def token_count(text: str) -> int:
     return math.ceil(len(_words(text)) * TOKEN_RATIO)
 
 
-def _mk(doc: Document, sec: Section | None, chunk_id: str, content: str) -> Chunk:
+def _mk(doc: Document, sec: Section | None, chunk_id: str, content: str,
+        last: Section | None = None) -> Chunk:
+    """`last` is the section owning the chunk's final word when it differs
+    from `sec` (fixed windows span sections); pages run sec.start..last.end.
+    A packed sub-chunk of an oversized section carries the whole section's
+    range (accepted imprecision)."""
     heading = sec.heading if sec else doc.title
+    end = last or sec
     return Chunk(
         chunk_id=chunk_id,
         document_id=doc.document_id,
@@ -51,6 +59,8 @@ def _mk(doc: Document, sec: Section | None, chunk_id: str, content: str) -> Chun
         header=f"{doc.title} > {heading}",
         content=content,
         token_count=token_count(content),
+        page_start=sec.page_start if sec else None,
+        page_end=end.page_end if end else None,
     )
 
 
@@ -68,7 +78,8 @@ def chunk_fixed(doc: Document) -> list[Chunk]:
     i, n = 0, 1
     while i < len(words):
         piece = " ".join(words[i:i + window])
-        chunks.append(_mk(doc, owner[i], f"{doc.document_id}#fixed#{n}", piece))
+        last = owner[min(i + window, len(words)) - 1]
+        chunks.append(_mk(doc, owner[i], f"{doc.document_id}#fixed#{n}", piece, last))
         if i + window >= len(words):
             break
         i += step

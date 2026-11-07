@@ -161,6 +161,35 @@ running migrations, and `docker load` from the image tar. The local model
 server is a documented site prerequisite (models named in
 `model-manifest.json`), not part of the bundle.
 
+## Mixed-format corpus ✅ (2026-11-07)
+
+Ingestion now reads `corpus/rendered` (born-digital PDFs with outlines,
+image-only scanned PDFs OCR'd at ingest, HTML, `.eml`, YAML + manifest)
+instead of markdown. Section ids are byte-identical outside the scanned tier
+(verified by diff), the extraction-fidelity gate passes 490/490 registry-fact
+checks per format, retrieval holds R@10 1.00 / leakage 0 (MRR section
+0.737 → 0.750), and generation returned to the markdown-era 83/100 (+ 11/11
+authorization) after one measured fix: scanned pages are split at their
+OCR'd numbered headings, because a whole-page chunk had buried OCM-4.1's
+health-check section at rank 24 and flipped RAG-058 to abstention. Citations
+and the doc sheet now carry page ranges, and documents open as their original
+rendered files under the same authorization as every other read.
+
+Queued levers from this leg:
+- **RAG-046 citation completeness**: the model deterministically omits the
+  site baseline from citations on identical evidence (`sources_mode: all`
+  edge, pre-existing); a prompt-level nudge is the candidate fix.
+- **Evidence pages in `/api/ask`**: evidence rows show pages only when the
+  chunk also appears in the 12 returned retrieval rows; exposing pages on the
+  evidence list itself closes the gap.
+- **Scanned table rows** sometimes flatten into one OCR line (cosmetic; facts
+  survive).
+- **PDF rebuild churn**: a full re-render changes all 24 born-digital PDFs in
+  git because only CreationDate/ModDate differ; a fixed-date pin would make
+  rebuilds byte-stable.
+- **Fidelity-gate OCR cache**: each fresh gate run pays ~190 s of OCR; the
+  gate already supports `--from-dump` with a sha guard.
+
 ## Definition of done
 
 - Retrieval: Recall@10 ≥ 95% on the eval set.

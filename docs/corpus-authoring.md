@@ -1,13 +1,20 @@
 # Corpus authoring contract
 
-Rules for writing documents under `corpus/raw/`. The corpus is the ONLY thing
-the RAG system sees; `ground_truth/` is the evaluator's answer key. The two
-must agree exactly, so authoring is fact-registry-driven.
+Rules for writing documents under `corpus/raw/`. Authoring stays Markdown —
+but the RAG system never reads it: `tools/corpus-render` renders every
+document into `corpus/rendered/` (born-digital PDFs, scanned PDFs, HTML,
+.eml, YAML + manifest.yaml) and ingestion reads only that. After ANY edit
+under `corpus/raw/`, re-render (`tools/corpus-render/README.md`), re-ingest,
+and run the extraction-fidelity gate — a fact that doesn't survive rendering
++ extraction doesn't exist as far as the system is concerned.
+`ground_truth/` is the evaluator's answer key. Corpus and registry must agree
+exactly, so authoring is fact-registry-driven.
 
 ## Format
 
-Documents are Markdown with YAML front-matter (PDF rendering is a later,
-separate step). Front-matter carries the canonical document schema:
+Documents are Markdown with YAML front-matter; the rendered formats and the
+template each family uses are pinned in `tools/corpus-render/config.py`.
+Front-matter carries the canonical document schema:
 
 ```markdown
 ---

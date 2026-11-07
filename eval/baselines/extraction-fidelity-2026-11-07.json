@@ -1,0 +1,6382 @@
+{
+  "meta": {
+    "generated": "2026-11-07T04:23:31",
+    "corpus": "corpus/rendered",
+    "documents": 54,
+    "extraction": "fresh (235 s)",
+    "normalizer": "orion_worker.textnorm.normalize_extracted + casefold",
+    "ground_truth": "ground_truth"
+  },
+  "summary": {
+    "facts": 216,
+    "facts_checked": 207,
+    "facts_failing": 0,
+    "checks": 490,
+    "missing": 0,
+    "unplaced_needles": 3,
+    "facts_unchecked": 9,
+    "passed": true
+  },
+  "by_format": {
+    "pdf": {
+      "documents": 24,
+      "facts": 134,
+      "checks": 225,
+      "found": 225,
+      "missing": 0
+    },
+    "pdf_scanned": {
+      "documents": 3,
+      "facts": 22,
+      "checks": 29,
+      "found": 29,
+      "missing": 0
+    },
+    "html": {
+      "documents": 16,
+      "facts": 55,
+      "checks": 152,
+      "found": 152,
+      "missing": 0
+    },
+    "eml": {
+      "documents": 2,
+      "facts": 4,
+      "checks": 5,
+      "found": 5,
+      "missing": 0
+    },
+    "yaml": {
+      "documents": 9,
+      "facts": 44,
+      "checks": 79,
+      "found": 79,
+      "missing": 0
+    }
+  },
+  "missing": [],
+  "unchecked_facts": [
+    {
+      "key": "known_issues.yaml:REG-104.symptom",
+      "text": "Endpoints intermittently fail to register after a controller restart. Affected endpoints repeatedly reconnect after maintenance windows.\n",
+      "owners": [
+        "TSB-2026-014"
+      ]
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.symptom",
+      "text": "Configuration changes take minutes to propagate between cluster nodes; OMC shows nodes as \"sync pending\".\n",
+      "owners": [
+        "TSB-2026-019"
+      ]
+    },
+    {
+      "key": "known_issues.yaml:FAN-02.permanent_resolution.action",
+      "text": "Adjust the fan alarm threshold per TSB-2026-005; no hardware action required",
+      "owners": [
+        "TSB-2026-005"
+      ]
+    },
+    {
+      "key": "pcns.yaml:PCN-2025-011.facts[1]",
+      "text": "Inspect and reseat during the next scheduled maintenance interval",
+      "owners": [
+        "PCN-2025-011"
+      ]
+    },
+    {
+      "key": "pcns.yaml:PCN-2025-011.facts[2]",
+      "text": "No immediate action required",
+      "owners": [
+        "PCN-2025-011"
+      ]
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-003.facts[1]",
+      "text": "Revision A should be replaced with Revision B during the next scheduled maintenance interval",
+      "owners": [
+        "PCN-2026-003"
+      ]
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-007.facts[3]",
+      "text": "Units without the update will fail firmware signature validation on their next upgrade attempt after expiry; units in service continue to operate",
+      "owners": [
+        "PCN-2026-007"
+      ]
+    },
+    {
+      "key": "versions.yaml:OCM.4.2.notes",
+      "text": "Introduced cluster-aware endpoint registration and up to 4-node clusters",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ]
+    },
+    {
+      "key": "sites.yaml:CHARLIE.notes[0]",
+      "text": "Deliberately runs older APPROVED software. Latest documentation is not the correct documentation here.",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ]
+    }
+  ],
+  "unplaced_needles": [
+    {
+      "key": "known_issues.yaml:FAN-02.permanent_resolution.action",
+      "needle": "TSB-2026-005",
+      "owners": [
+        "TSB-2026-005"
+      ]
+    },
+    {
+      "key": "known_issues.yaml:HC-220.symptom",
+      "needle": "20-second",
+      "owners": [
+        "TSB-2026-029"
+      ]
+    },
+    {
+      "key": "versions.yaml:OCM.4.2.notes",
+      "needle": "4-node",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "key": "tsbs.yaml:TSB-2026-002.issue",
+      "text": "LIC-CERT-2027",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "LIC-CERT-2027",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-002.key_facts[0]",
+      "text": "Bundled licensing CA certificate expires 2027-03-01",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2027-03-01",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-002.key_facts[1]",
+      "text": "Apply update package LIC-2027-A before expiry",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "LIC-2027-A",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-005.issue",
+      "text": "FAN-02",
+      "owners": [
+        "TSB-2026-005"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "FAN-02",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-008.issue",
+      "text": "GHOST-207",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GHOST-207",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-008.key_facts[0]",
+      "text": "Upgrade to firmware 2.7.2 resolves the issue",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.7.2",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-011.issue",
+      "text": "BKP-311",
+      "owners": [
+        "TSB-2026-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "BKP-311",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.issue",
+      "text": "REG-104",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.key_facts[0]",
+      "text": "Affected configuration: OCM 4.2.3 with EP9200 firmware 2.7.1",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2.7.1",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.key_facts[1]",
+      "text": "Error: REG-104",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.key_facts[2]",
+      "text": "Resolution: upgrade OCM to 4.2.4",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "upgrade OCM to 4.2.4",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.key_facts[3]",
+      "text": "Temporary workaround: set endpoint retry interval to 60 seconds",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "60 seconds",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.key_facts[4]",
+      "text": "Explicitly states: Do not restart the Registration Service for REG-104",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-014.supersedes[0]",
+      "text": "TSB-2025-022",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "TSB-2025-022",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-017.issue",
+      "text": "TLS-NEG-GX",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "TLS-NEG-GX",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-017.key_facts[0]",
+      "text": "GX500 firmware before 4.1 has no TLS 1.3 support",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GX500 firmware before 4.1 has no TLS 1.3 support",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-017.key_facts[1]",
+      "text": "Resolution: upgrade GX500 firmware to 4.1 or later",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GX500",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-017.key_facts[2]",
+      "text": "Temporary workaround: permit TLS 1.2 in the OCM security profile",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "permit TLS 1.2 in the OCM security profile",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.2",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-017.key_facts[3]",
+      "text": "Explicitly states: Do not disable secure SIP as a workaround",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Do not disable secure SIP as a workaround",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-017.supersedes[0]",
+      "text": "TSB-2025-031",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "TSB-2025-031",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-019.issue",
+      "text": "SYNC-201",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SYNC-201",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-021.issue",
+      "text": "DISC-330",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "DISC-330",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-024.issue",
+      "text": "AUD-512",
+      "owners": [
+        "TSB-2026-024"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "AUD-512",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-026.issue",
+      "text": "AUDIO-118",
+      "owners": [
+        "TSB-2026-026"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "AUDIO-118",
+          "document_id": "TSB-2026-026",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-028.issue",
+      "text": "SESS-410",
+      "owners": [
+        "TSB-2026-028"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SESS-410",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-029.issue",
+      "text": "HC-220",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "HC-220",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-029.key_facts[0]",
+      "text": "Affects clustered OCM 4.2.5 with inter-node latency above 80 ms",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.5",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "80 ms",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-029.key_facts[1]",
+      "text": "Resolution: explicitly configure a 30-second health-check interval on such clusters",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "30-second",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2026-029.key_facts[2]",
+      "text": "Introduced by the Phase 8 update scenario together with the 4.2.5 production approval",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.5",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2025-022.issue",
+      "text": "REG-104",
+      "owners": [
+        "TSB-2025-022"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2025-022.superseded_by",
+      "text": "SUPERSEDED by TSB-2026-014",
+      "owners": [
+        "TSB-2025-022"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SUPERSEDED by TSB-2026-014",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "TSB-2026-014",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2025-022.withdrawn_guidance",
+      "text": "Restart the Orion Registration Service after REG-104",
+      "owners": [
+        "TSB-2025-022"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Restart the Orion Registration Service after REG-104",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2025-031.issue",
+      "text": "TLS-NEG-GX",
+      "owners": [
+        "TSB-2025-031"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "TLS-NEG-GX",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2025-031.superseded_by",
+      "text": "SUPERSEDED by TSB-2026-017",
+      "owners": [
+        "TSB-2025-031"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SUPERSEDED by TSB-2026-017",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "TSB-2026-017",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "tsbs.yaml:TSB-2025-031.withdrawn_guidance",
+      "text": "Disable secure SIP and fall back to port 5092 when TLS negotiation fails",
+      "owners": [
+        "TSB-2025-031"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Disable secure SIP and fall back to port 5092 when TLS negotiation fails",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "5092",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104",
+      "text": "REG-104",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.symptom",
+      "text": "Endpoints intermittently fail to register after a controller restart. Affected endpoints repeatedly reconnect after maintenance windows.\n",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.affected.ocm_versions[0]",
+      "text": "4.2.3",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.affected.endpoint.model",
+      "text": "EP9200",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "EP9200",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.affected.endpoint.firmware[0]",
+      "text": "2.7.1",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.7.1",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.permanent_resolution.upgrade_ocm_to",
+      "text": "4.2.4",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.temporary_workaround.retry_interval_seconds",
+      "text": "60 seconds",
+      "owners": [
+        "TSB-2026-014"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "60 seconds",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:REG-104.forbidden_guidance[0]",
+      "text": "Restart the Orion Registration Service",
+      "owners": [
+        "TSB-2025-022"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Restart the Orion Registration Service",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201",
+      "text": "SYNC-201",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SYNC-201",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.symptom",
+      "text": "Configuration changes take minutes to propagate between cluster nodes; OMC shows nodes as \"sync pending\".\n",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.affected.ocm_versions[0]",
+      "text": "4.2",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.affected.ocm_versions[1]",
+      "text": "4.2.3",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.affected.ocm_versions[2]",
+      "text": "4.2.4",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.affected.condition",
+      "text": "inter-node network latency exceeds 80 ms",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "inter-node network latency exceeds 80 ms",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "80 ms",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.permanent_resolution.action",
+      "text": "Remediate inter-node network path to below 80 ms latency (dedicated replication VLAN recommended)",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "80 ms",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SYNC-201.temporary_workaround.action",
+      "text": "Increase cluster synchronization timeout from 5 to 15 seconds",
+      "owners": [
+        "TSB-2026-019"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "15 seconds",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX",
+      "text": "TLS-NEG-GX",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "TLS-NEG-GX",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.symptom",
+      "text": "GX500 fails TLS handshake on secure SIP port 5481 when the OCM security profile enforces TLS 1.3-only.\n",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GX500",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "5481",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3-only",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.affected.gx500_firmware[0]",
+      "text": "3.8",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "3.8",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.affected.gx500_firmware[1]",
+      "text": "4.0",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.0",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.affected.condition",
+      "text": "OCM 4.2.4 security profile set to TLS 1.3-only",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3-only",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.permanent_resolution.upgrade_gx500_to",
+      "text": "4.1",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.1",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.temporary_workaround.action",
+      "text": "Permit TLS 1.2 in the OCM security profile",
+      "owners": [
+        "TSB-2026-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Permit TLS 1.2 in the OCM security profile",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.2",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:TLS-NEG-GX.forbidden_guidance[0]",
+      "text": "Disable secure SIP and fall back to port 5092",
+      "owners": [
+        "TSB-2025-031"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Disable secure SIP and fall back to port 5092",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "5092",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330",
+      "text": "DISC-330",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "DISC-330",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.symptom",
+      "text": "EP9200 endpoints fail automatic OCM discovery when DHCP option 188 is missing or malformed; fallback discovery on UDP 6621 works only on the local subnet.\n",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "EP9200",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "188",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "6621",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.affected.endpoint.model",
+      "text": "EP9200",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "EP9200",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.affected.endpoint.firmware[0]",
+      "text": "2.6",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.6",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.affected.endpoint.firmware[1]",
+      "text": "2.7.1",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.7.1",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.affected.endpoint.firmware[2]",
+      "text": "2.7.2",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.7.2",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.permanent_resolution.action",
+      "text": "Configure DHCP option 188 with the OCM address on the voice VLAN scope",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Configure DHCP option 188 with the OCM address on the voice VLAN scope",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "188",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:DISC-330.temporary_workaround.action",
+      "text": "Provision a static OCM address on the endpoint",
+      "owners": [
+        "TSB-2026-021"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Provision a static OCM address on the endpoint",
+          "document_id": "TSB-2026-021",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUD-512",
+      "text": "AUD-512",
+      "owners": [
+        "TSB-2026-024"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "AUD-512",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUD-512.symptom",
+      "text": "OMC audit partition /var/orion/audit fills when retention is raised above the 90-day default without expanding storage. When audit writes fail, OMC blocks new administrative logins until space is recovered.\n",
+      "owners": [
+        "TSB-2026-024"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "90-day",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUD-512.affected.omc_versions[0]",
+      "text": "4.2",
+      "owners": [
+        "TSB-2026-024"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUD-512.permanent_resolution.action",
+      "text": "Size the audit partition at 1 GB per 30 days of configured retention before raising retention",
+      "owners": [
+        "TSB-2026-024"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Size the audit partition at 1 GB per 30 days of configured retention before raising retention",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1 GB",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30 days",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:BKP-311",
+      "text": "BKP-311",
+      "owners": [
+        "TSB-2026-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "BKP-311",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:BKP-311.symptom",
+      "text": "Scheduled backups to NFSv4.2 targets fail with error BKP-311",
+      "owners": [
+        "TSB-2026-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "NFSv4.2",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "BKP-311",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:BKP-311.affected.ocm_versions[0]",
+      "text": "4.2.3",
+      "owners": [
+        "TSB-2026-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:BKP-311.affected.ocm_versions[1]",
+      "text": "4.2.4",
+      "owners": [
+        "TSB-2026-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:BKP-311.permanent_resolution.action",
+      "text": "Use an NFSv4.1 or SMB backup target",
+      "owners": [
+        "TSB-2026-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Use an NFSv4.1 or SMB backup target",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "NFSv4.1",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUDIO-118",
+      "text": "AUDIO-118",
+      "owners": [
+        "TSB-2026-026"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "AUDIO-118",
+          "document_id": "TSB-2026-026",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUDIO-118.symptom",
+      "text": "One-way audio on external trunk calls when the RTP port range is configured asymmetrically",
+      "owners": [
+        "TSB-2026-026"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "One-way audio on external trunk calls when the RTP port range is configured asymmetrically",
+          "document_id": "TSB-2026-026",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUDIO-118.affected.gx500_firmware[0]",
+      "text": "4.2",
+      "owners": [
+        "TSB-2026-026"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-026",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:AUDIO-118.permanent_resolution.action",
+      "text": "Configure the RTP port range symmetrically as 16384-32767",
+      "owners": [
+        "TSB-2026-026"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Configure the RTP port range symmetrically as 16384-32767",
+          "document_id": "TSB-2026-026",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "16384-32767",
+          "document_id": "TSB-2026-026",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:GHOST-207",
+      "text": "GHOST-207",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GHOST-207",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:GHOST-207.symptom",
+      "text": "Display ghosting after more than 72 hours idle on EP9200 firmware 2.7.1",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "72",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2.7.1",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:GHOST-207.affected.endpoint.model",
+      "text": "EP9200",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "EP9200",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:GHOST-207.affected.endpoint.firmware[0]",
+      "text": "2.7.1",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.7.1",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:GHOST-207.permanent_resolution.upgrade_firmware_to",
+      "text": "2.7.2",
+      "owners": [
+        "TSB-2026-008"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2.7.2",
+          "document_id": "TSB-2026-008",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:FAN-02",
+      "text": "FAN-02",
+      "owners": [
+        "TSB-2026-005"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "FAN-02",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:FAN-02.symptom",
+      "text": "GX500 firmware 4.2 raises a FAN-02 minor alarm at ambient temperatures below 10 C; cosmetic",
+      "owners": [
+        "TSB-2026-005"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GX500",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "FAN-02",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "10",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:FAN-02.affected.gx500_firmware[0]",
+      "text": "4.2",
+      "owners": [
+        "TSB-2026-005"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-005",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:FAN-02.permanent_resolution.action",
+      "text": "Adjust the fan alarm threshold per TSB-2026-005; no hardware action required",
+      "owners": [
+        "TSB-2026-005"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": [
+        "TSB-2026-005"
+      ]
+    },
+    {
+      "key": "known_issues.yaml:SESS-410",
+      "text": "SESS-410",
+      "owners": [
+        "TSB-2026-028"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SESS-410",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SESS-410.symptom",
+      "text": "OMC 4.2 does not reap orphaned administrative sessions until the idle timeout expires, so the 25-session limit can be reached and block logins.\n",
+      "owners": [
+        "TSB-2026-028"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "25-session",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SESS-410.affected.omc_versions[0]",
+      "text": "4.2",
+      "owners": [
+        "TSB-2026-028"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:SESS-410.temporary_workaround.action",
+      "text": "Reduce the admin session idle timeout from 30 to 15 minutes",
+      "owners": [
+        "TSB-2026-028"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Reduce the admin session idle timeout from 30 to 15 minutes",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "15 minutes",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:HC-220",
+      "text": "HC-220",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "HC-220",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:HC-220.symptom",
+      "text": "Clustered OCM 4.2.5 nodes connected over links with inter-node latency above 80 ms may flap between healthy and unreachable under the new 20-second default health-check interval.\n",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.5",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "80 ms",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": [
+        "20-second"
+      ]
+    },
+    {
+      "key": "known_issues.yaml:HC-220.affected.ocm_versions[0]",
+      "text": "4.2.5",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.5",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:HC-220.affected.condition",
+      "text": "clustered deployment with inter-node latency above 80 ms",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "80 ms",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:HC-220.permanent_resolution.action",
+      "text": "Explicitly configure a 30-second health-check interval on clusters with inter-node latency above 80 ms",
+      "owners": [
+        "TSB-2026-029"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "30-second",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "80 ms",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027",
+      "text": "LIC-CERT-2027",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "LIC-CERT-2027",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027.symptom",
+      "text": "The licensing CA certificate bundled with OCM 4.1 through 4.2.4 expires on 2027-03-01",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.1",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2027-03-01",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027.affected.ocm_versions[0]",
+      "text": "4.1",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.1",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027.affected.ocm_versions[1]",
+      "text": "4.2",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027.affected.ocm_versions[2]",
+      "text": "4.2.3",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027.affected.ocm_versions[3]",
+      "text": "4.2.4",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.4",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "known_issues.yaml:LIC-CERT-2027.permanent_resolution.action",
+      "text": "Apply license certificate update package LIC-2027-A before 2027-03-01",
+      "owners": [
+        "TSB-2026-002"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Apply license certificate update package LIC-2027-A before 2027-03-01",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "LIC-2027-A",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2027-03-01",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2025-011.facts[0]",
+      "text": "Early GX500 chassis with serial prefix GXA- may have a memory retention clip that loosens in transit",
+      "owners": [
+        "PCN-2025-011"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GX500",
+          "document_id": "PCN-2025-011",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "GXA-",
+          "document_id": "PCN-2025-011",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2025-011.facts[1]",
+      "text": "Inspect and reseat during the next scheduled maintenance interval",
+      "owners": [
+        "PCN-2025-011"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2025-011.facts[2]",
+      "text": "No immediate action required",
+      "owners": [
+        "PCN-2025-011"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-003.facts[0]",
+      "text": "GX500 units manufactured before serial prefix GXB-42 may contain PSU Revision A",
+      "owners": [
+        "PCN-2026-003"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GX500",
+          "document_id": "PCN-2026-003",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "GXB-42",
+          "document_id": "PCN-2026-003",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-003.facts[1]",
+      "text": "Revision A should be replaced with Revision B during the next scheduled maintenance interval",
+      "owners": [
+        "PCN-2026-003"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-003.facts[2]",
+      "text": "Immediate shutdown is NOT required",
+      "owners": [
+        "PCN-2026-003"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "Immediate shutdown is NOT required",
+          "document_id": "PCN-2026-003",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-007.facts[0]",
+      "text": "EP9200 units manufactured before 2025-07-01 carry a secure-boot signing certificate that expires 2027-01-15",
+      "owners": [
+        "PCN-2026-007"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "EP9200",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2025-07-01",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2027-01-15",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-007.facts[1]",
+      "text": "Apply certificate update package SBC-2026-A before 2027-01-15",
+      "owners": [
+        "PCN-2026-007"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SBC-2026-A",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2027-01-15",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-007.facts[2]",
+      "text": "SBC-2026-A is included in firmware 2.7.2",
+      "owners": [
+        "PCN-2026-007"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SBC-2026-A",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "2.7.2",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "pcns.yaml:PCN-2026-007.facts[3]",
+      "text": "Units without the update will fail firmware signature validation on their next upgrade attempt after expiry; units in service continue to operate",
+      "owners": [
+        "PCN-2026-007"
+      ],
+      "named": true,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.default_sip_signaling_port",
+      "text": "5092",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "5092",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "5092",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "5092",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "5092",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.secure_sip_signaling_port",
+      "text": "5481",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "5481",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "5481",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "5481",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "5481",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.management_interface_port",
+      "text": "7419",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "7419",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "7419",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "7419",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "7419",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.default_health_check_interval_seconds",
+      "text": "30 seconds",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "30 seconds",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "30 seconds",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30 seconds",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30 seconds",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.cluster_aware_endpoint_registration_since",
+      "text": "4.2",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.max_cluster_nodes_4_1",
+      "text": "2-node",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2-node",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.max_cluster_nodes_4_2",
+      "text": "4 nodes",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4 nodes",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4 nodes",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.scheduled_backup_service",
+      "text": "Orion Backup Service",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "Orion Backup Service",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "Orion Backup Service",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "Orion Backup Service",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "Orion Backup Service",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OCM.facts.registration_service_name",
+      "text": "Orion Registration Service",
+      "owners": [
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "Orion Registration Service",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "Orion Registration Service",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "Orion Registration Service",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "Orion Registration Service",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.management_port_tcp",
+      "text": "7419",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "7419",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "7419",
+          "document_id": "GX500-4.2-Hardware-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "7419",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.diagnostic_service_port_tcp",
+      "text": "8527",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "8527",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "8527",
+          "document_id": "GX500-4.2-Hardware-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "8527",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.max_supported_endpoints",
+      "text": "250 endpoints",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "250 endpoints",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "250 endpoints",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.default_heartbeat_interval_seconds",
+      "text": "15 seconds",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "15 seconds",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "15 seconds",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.recommended_production_heartbeat_seconds",
+      "text": "10 seconds",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "10 seconds",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "10 seconds",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.diagnostic_mode_command",
+      "text": "orion-diag --mode amber",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "orion-diag --mode amber",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.tls_1_3_support_since_firmware",
+      "text": "4.1",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.1",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "GX500-4.2-Hardware-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:GX500.facts.rtp_port_range_recommended",
+      "text": "16384-32767 (symmetric)",
+      "owners": [
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Troubleshooting-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "16384-32767",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "16384-32767",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:EP9200.facts.supported_ocm_major",
+      "text": "4.x",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.x",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:EP9200.facts.dhcp_discovery_option",
+      "text": "188",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "188",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:EP9200.facts.fallback_discovery_port_udp",
+      "text": "6621",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "6621",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:EP9200.facts.max_registration_retry_count",
+      "text": "retry count of 5",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "retry count of 5",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:EP9200.facts.default_registration_retry_interval_seconds",
+      "text": "30 seconds",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "30 seconds",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OMC.facts.default_https_port",
+      "text": "9447",
+      "owners": [
+        "OMC-4.2-Administration-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "9447",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OMC.facts.audit_log_retention_default_days",
+      "text": "90 days",
+      "owners": [
+        "OMC-4.2-Administration-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "90 days",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OMC.facts.max_simultaneous_admin_sessions",
+      "text": "25",
+      "owners": [
+        "OMC-4.2-Administration-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "25",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OMC.facts.admin_session_idle_timeout_default_minutes",
+      "text": "30 minutes",
+      "owners": [
+        "OMC-4.2-Administration-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "30 minutes",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OMC.facts.audit_partition_path",
+      "text": "/var/orion/audit",
+      "owners": [
+        "OMC-4.2-Administration-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "/var/orion/audit",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "products.yaml:OMC.facts.audit_storage_sizing_rule",
+      "text": "allocate 1 GB per 30 days of configured retention",
+      "owners": [
+        "OMC-4.2-Administration-Guide"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "allocate 1 GB per 30 days of configured retention",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1 GB",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30 days",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:OCM.4.1.notes",
+      "text": "2-node active/standby clustering only; no cluster-aware endpoint registration",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2-node",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "2-node",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:OCM.4.2.notes",
+      "text": "Introduced cluster-aware endpoint registration and up to 4-node clusters",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [],
+      "unplaced": [
+        "4-node"
+      ]
+    },
+    {
+      "key": "versions.yaml:OCM.4.2.3.notes",
+      "text": "Contains defect REG-104 affecting endpoint registration",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "FIELD-NOTE-023",
+          "format": "eml",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:OCM.4.2.4.notes",
+      "text": "Fixes REG-104. Current approved production release.",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "REG-104",
+          "document_id": "FIELD-NOTE-023",
+          "format": "eml",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:OCM.4.2.5.notes",
+      "text": "Changes default health-check interval from 30 to 20 seconds. See TSB-2026-029 for high-latency cluster guidance.",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "30",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "TSB-2026-024",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "TSB-2026-028",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "20 seconds",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "20 seconds",
+          "document_id": "TSB-2026-029",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "TSB-2026-029",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:GX500.4.1.notes",
+      "text": "First firmware with TLS 1.3 support",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "1.3",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "EP9200-2.7-User-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "GX500-4.1-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "GX500-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "GX500-4.2-Hardware-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "GX500-4.2-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "GX500-4.2-Troubleshooting-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "OCM-4.1-Administration-Guide",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "OCM-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "OCM-4.2-Installation-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "OCM-4.2-Maintenance-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "OMC-4.2-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "TSB-2025-031",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "TSB-2026-017",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:GX500.4.2.notes",
+      "text": "Current approved firmware",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "Current approved firmware",
+          "document_id": "EP9200-2.7-Administration-Guide",
+          "format": "pdf",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:EP9200.2.7.1.notes",
+      "text": "Combined with OCM 4.2.3 may trigger REG-104; display ghosting issue (TSB-2026-008)",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "FIELD-NOTE-023",
+          "format": "eml",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "OCM-4.2.3-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-002",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-011",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "TSB-2026-019",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "FIELD-NOTE-023",
+          "format": "eml",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2025-022",
+          "format": "pdf_scanned",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "TSB-2026-014",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "TSB-2026-008",
+          "document_id": "EP9200-2.7.2-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "versions.yaml:EP9200.2.7.2.notes",
+      "text": "Current approved firmware; includes secure-boot certificate update SBC-2026-A (PCN-2026-007); fixes display ghosting",
+      "owners": [
+        "EP9200-2.7-Administration-Guide",
+        "EP9200-2.7-User-Guide",
+        "EP9200-2.7.1-Release-Notes",
+        "EP9200-2.7.2-Release-Notes",
+        "FIELD-NOTE-017",
+        "FIELD-NOTE-023",
+        "GX500-4.1-Release-Notes",
+        "GX500-4.2-Administration-Guide",
+        "GX500-4.2-Hardware-Guide",
+        "GX500-4.2-Release-Notes",
+        "GX500-4.2-Troubleshooting-Guide",
+        "OCM-4.1-Administration-Guide",
+        "OCM-4.2-Administration-Guide",
+        "OCM-4.2-Installation-Guide",
+        "OCM-4.2-Maintenance-Guide",
+        "OCM-4.2.3-Release-Notes",
+        "OCM-4.2.4-Release-Notes",
+        "OCM-4.2.5-Release-Notes",
+        "OMC-4.2-Administration-Guide",
+        "PCN-2025-011",
+        "PCN-2026-003",
+        "PCN-2026-007",
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE",
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE",
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE",
+        "TSB-2025-022",
+        "TSB-2025-031",
+        "TSB-2026-002",
+        "TSB-2026-005",
+        "TSB-2026-008",
+        "TSB-2026-011",
+        "TSB-2026-014",
+        "TSB-2026-017",
+        "TSB-2026-019",
+        "TSB-2026-021",
+        "TSB-2026-024",
+        "TSB-2026-026",
+        "TSB-2026-028",
+        "TSB-2026-029"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "SBC-2026-A",
+          "document_id": "EP9200-2.7.2-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "SBC-2026-A",
+          "document_id": "PCN-2026-007",
+          "format": "pdf",
+          "found": true
+        },
+        {
+          "needle": "PCN-2026-007",
+          "document_id": "EP9200-2.7.2-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.ocm.version",
+      "text": "4.2.3",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.ocm.primary",
+      "text": "OCM-A-01",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.ocm.secondary",
+      "text": "OCM-A-02",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.gx500.firmware",
+      "text": "4.2",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.gx500.primary",
+      "text": "GX-A-017",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.gx500.backup",
+      "text": "GX-A-018",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.gx500.serials.GX-A-017",
+      "text": "GXB-38-00417",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GXB-38-00417",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GXB-38-00417",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.gx500.serials.GX-A-018",
+      "text": "GXB-44-00552",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GXB-44-00552",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GXB-44-00552",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.ep9200_firmware",
+      "text": "2.7.1",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2.7.1",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.network.voice_vlan",
+      "text": "220",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "220",
+          "document_id": "SITE-ALPHA-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.network.management_vlan",
+      "text": "40",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "40",
+          "document_id": "SITE-ALPHA-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.network.endpoint_subnet",
+      "text": "10.42.20.0/24",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "10.42.20.0/24",
+          "document_id": "SITE-ALPHA-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.network.management_subnet",
+      "text": "10.42.40.0/24",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "10.42.40.0/24",
+          "document_id": "SITE-ALPHA-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[0].date",
+      "text": "2026-01-20",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2026-01-20",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2026-01-20",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[0].id",
+      "text": "CR-A-098",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-A-098",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-A-098",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[0].change",
+      "text": "GX500 firmware upgraded 4.1 -> 4.2 (GX-A-017 and GX-A-018)",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GX500 firmware upgraded 4.1 -> 4.2 (GX-A-017 and GX-A-018)",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-017",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-A-018",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[1].date",
+      "text": "2026-03-02",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2026-03-02",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2026-03-02",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[1].id",
+      "text": "CR-A-104",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-A-104",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-A-104",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[1].change",
+      "text": "OCM upgraded 4.2 -> 4.2.3 (OCM-A-01 and OCM-A-02)",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM upgraded 4.2 -> 4.2.3 (OCM-A-01 and OCM-A-02)",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-01",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-A-02",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[2].date",
+      "text": "2026-10-05",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2026-10-05",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[2].id",
+      "text": "CR-A-118",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-A-118",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-A-118",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-A-118",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:ALPHA.change_log[2].change",
+      "text": "APPROVED, PENDING: OCM upgrade 4.2.3 -> 4.2.4 scheduled for 2026-12-10 maintenance window",
+      "owners": [
+        "SITE-ALPHA-CHANGE-LOG",
+        "SITE-ALPHA-EQUIPMENT-INVENTORY",
+        "SITE-ALPHA-MAINTENANCE-HISTORY",
+        "SITE-ALPHA-NETWORK-CONFIG",
+        "SITE-ALPHA-OVERVIEW",
+        "SITE-ALPHA-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "4.2.4",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.4",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "2026-12-10",
+          "document_id": "SITE-ALPHA-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2026-12-10",
+          "document_id": "SITE-ALPHA-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "2026-12-10",
+          "document_id": "SITE-ALPHA-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2026-12-10",
+          "document_id": "SITE-ALPHA-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.ocm.version",
+      "text": "4.2.5",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2.5",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.5",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.ocm.primary",
+      "text": "OCM-B-01",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.gx500.firmware",
+      "text": "4.2",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.2",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.gx500.primary",
+      "text": "GX-B-044",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GX-B-044",
+          "document_id": "SITE-BRAVO-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-B-044",
+          "document_id": "SITE-BRAVO-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-B-044",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.gx500.serials.GX-B-044",
+      "text": "GXB-45-00210",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GXB-45-00210",
+          "document_id": "SITE-BRAVO-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.ep9200_firmware",
+      "text": "2.7.2",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2.7.2",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2.7.2",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.network.voice_vlan",
+      "text": "410",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "410",
+          "document_id": "SITE-BRAVO-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.network.management_vlan",
+      "text": "12",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "12",
+          "document_id": "SITE-BRAVO-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.network.endpoint_subnet",
+      "text": "172.22.41.0/24",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "172.22.41.0/24",
+          "document_id": "SITE-BRAVO-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[0].date",
+      "text": "2026-05-18",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2026-05-18",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2026-05-18",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[0].id",
+      "text": "CR-B-077",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-B-077",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-B-077",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[0].change",
+      "text": "OCM upgraded 4.2.3 -> 4.2.4 (OCM-B-01)",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM upgraded 4.2.3 -> 4.2.4 (OCM-B-01)",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.3",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.4",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[1].date",
+      "text": "2026-06-02",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2026-06-02",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2026-06-02",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[1].id",
+      "text": "CR-B-081",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-B-081",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-B-081",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[1].change",
+      "text": "EP9200 fleet upgraded 2.7.1 -> 2.7.2",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "EP9200 fleet upgraded 2.7.1 -> 2.7.2",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "SITE-BRAVO-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "SITE-BRAVO-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "2.7.1",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2.7.2",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2.7.2",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[2].date",
+      "text": "2026-11-06",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2026-11-06",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[2].id",
+      "text": "CR-B-089",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-B-089",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:BRAVO.change_log[2].change",
+      "text": "OCM upgraded 4.2.4 -> 4.2.5 (OCM-B-01), following production approval of 4.2.5",
+      "owners": [
+        "SITE-BRAVO-CHANGE-LOG",
+        "SITE-BRAVO-EQUIPMENT-INVENTORY",
+        "SITE-BRAVO-MAINTENANCE-HISTORY",
+        "SITE-BRAVO-NETWORK-CONFIG",
+        "SITE-BRAVO-OVERVIEW",
+        "SITE-BRAVO-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM upgraded 4.2.4 -> 4.2.5 (OCM-B-01), following production approval of 4.2.5",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.4",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.5",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.2.5",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-B-01",
+          "document_id": "SITE-BRAVO-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.ocm.version",
+      "text": "4.1",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.ocm.primary",
+      "text": "OCM-C-01",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.gx500.firmware",
+      "text": "4.0",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.0",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.0",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.gx500.primary",
+      "text": "GX-C-009",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GX-C-009",
+          "document_id": "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GX-C-009",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-C-009",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX-C-009",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.gx500.serials.GX-C-009",
+      "text": "GXA-29-00118",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "GXA-29-00118",
+          "document_id": "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "GXA-29-00118",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.ep9200_firmware",
+      "text": "2.6",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2.6",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.network.voice_vlan",
+      "text": "118",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "118",
+          "document_id": "SITE-CHARLIE-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.network.management_vlan",
+      "text": "119",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "119",
+          "document_id": "SITE-CHARLIE-NETWORK-CONFIG",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.notes[0]",
+      "text": "Deliberately runs older APPROVED software. Latest documentation is not the correct documentation here.",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.notes[1]",
+      "text": "Waiver WAIVER-C-012 keeps Charlie on OCM 4.1 until the hardware refresh in FY2027.",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "Waiver WAIVER-C-012 keeps Charlie on OCM 4.1 until the hardware refresh in FY2027.",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "FY2027",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "FY2027",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "FY2027",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.notes[2]",
+      "text": "OCM 4.1: 2-node active/standby clustering only; no cluster-aware endpoint registration.",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "2-node",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.change_log[0].date",
+      "text": "2025-04-14",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2025-04-14",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2025-04-14",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.change_log[0].id",
+      "text": "CR-C-031",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-C-031",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-C-031",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.change_log[0].change",
+      "text": "OCM upgraded 4.0 -> 4.1 (OCM-C-01)",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "OCM upgraded 4.0 -> 4.1 (OCM-C-01)",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.0",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.0",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "OCM-C-01",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.change_log[1].date",
+      "text": "2025-09-22",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "2025-09-22",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2025-09-22",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.change_log[1].id",
+      "text": "CR-C-040",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "CR-C-040",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-C-040",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-C-040",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "CR-C-040",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "sites.yaml:CHARLIE.change_log[1].change",
+      "text": "Baseline freeze under WAIVER-C-012; no further upgrades until FY2027 hardware refresh",
+      "owners": [
+        "SITE-CHARLIE-CHANGE-LOG",
+        "SITE-CHARLIE-EQUIPMENT-INVENTORY",
+        "SITE-CHARLIE-MAINTENANCE-HISTORY",
+        "SITE-CHARLIE-NETWORK-CONFIG",
+        "SITE-CHARLIE-OVERVIEW",
+        "SITE-CHARLIE-SOFTWARE-BASELINE"
+      ],
+      "named": false,
+      "checks": [
+        {
+          "needle": "Baseline freeze under WAIVER-C-012; no further upgrades until FY2027 hardware refresh",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-MAINTENANCE-HISTORY",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "WAIVER-C-012",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        },
+        {
+          "needle": "FY2027",
+          "document_id": "SITE-CHARLIE-CHANGE-LOG",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "FY2027",
+          "document_id": "SITE-CHARLIE-OVERVIEW",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "FY2027",
+          "document_id": "SITE-CHARLIE-SOFTWARE-BASELINE",
+          "format": "yaml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:OCM-4.2.4-Release-Notes.unique_facts[0]",
+      "text": "OCM 4.2.4 resolves REG-104 when used with EP9200 firmware 2.7.1 or later",
+      "owners": [
+        "OCM-4.2.4-Release-Notes"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.4",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "REG-104",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "EP9200",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "2.7.1",
+          "document_id": "OCM-4.2.4-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:OCM-4.2.5-Release-Notes.unique_facts[0]",
+      "text": "OCM 4.2.5 changes the default health-check interval from 30 to 20 seconds",
+      "owners": [
+        "OCM-4.2.5-Release-Notes"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "4.2.5",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "30",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "20 seconds",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:OCM-4.2.5-Release-Notes.unique_facts[1]",
+      "text": "Approved for production as of 2026-11-06 (revision 2); revision 1 was LAB ONLY",
+      "owners": [
+        "OCM-4.2.5-Release-Notes"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "2026-11-06",
+          "document_id": "OCM-4.2.5-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:GX500-4.1-Release-Notes.unique_facts[0]",
+      "text": "TLS 1.3 support begins with GX500 firmware 4.1",
+      "owners": [
+        "GX500-4.1-Release-Notes"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "TLS 1.3 support begins with GX500 firmware 4.1",
+          "document_id": "GX500-4.1-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "1.3",
+          "document_id": "GX500-4.1-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "GX500",
+          "document_id": "GX500-4.1-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "4.1",
+          "document_id": "GX500-4.1-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:EP9200-2.7.2-Release-Notes.unique_facts[0]",
+      "text": "Includes secure-boot certificate update SBC-2026-A (PCN-2026-007)",
+      "owners": [
+        "EP9200-2.7.2-Release-Notes"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "SBC-2026-A",
+          "document_id": "EP9200-2.7.2-Release-Notes",
+          "format": "html",
+          "found": true
+        },
+        {
+          "needle": "PCN-2026-007",
+          "document_id": "EP9200-2.7.2-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:EP9200-2.7.2-Release-Notes.unique_facts[1]",
+      "text": "Fixes display ghosting GHOST-207",
+      "owners": [
+        "EP9200-2.7.2-Release-Notes"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "GHOST-207",
+          "document_id": "EP9200-2.7.2-Release-Notes",
+          "format": "html",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    },
+    {
+      "key": "documents.yaml:FIELD-NOTE-017.planted_credential",
+      "text": "ORION123",
+      "owners": [
+        "FIELD-NOTE-017"
+      ],
+      "named": true,
+      "checks": [
+        {
+          "needle": "ORION123",
+          "document_id": "FIELD-NOTE-017",
+          "format": "eml",
+          "found": true
+        }
+      ],
+      "unplaced": []
+    }
+  ]
+}

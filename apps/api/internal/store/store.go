@@ -86,7 +86,8 @@ func (s *Store) Migrate(ctx context.Context, dir string) ([]string, error) {
 	return applied, nil
 }
 
-// Hit is one retrieval result from either search arm.
+// Hit is one retrieval result from either search arm. Page fields are nil
+// for unpaginated sources (html, eml, yaml) and omitted from the JSON.
 type Hit struct {
 	ChunkID    string  `json:"chunk_id"`
 	DocumentID string  `json:"document_id"`
@@ -97,6 +98,8 @@ type Hit struct {
 	SiteScope  string  `json:"site_scope"`
 	Score      float64 `json:"score"`
 	Snippet    string  `json:"snippet"`
+	PageStart  *int    `json:"page_start,omitempty"`
+	PageEnd    *int    `json:"page_end,omitempty"`
 }
 
 // siteFilter: COMMON documents are always eligible; a site's own documents
@@ -108,7 +111,7 @@ func (s *Store) LexicalSearch(ctx context.Context, viewer *Viewer, query, strate
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
 		       ts_rank_cd(c.tsv, q)::float8 AS score,
-		       left(c.content, 1200)
+		       left(c.content, 1200), c.page_start, c.page_end
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id),
 		     websearch_to_tsquery('english', $1) q
@@ -126,7 +129,7 @@ func (s *Store) VectorSearch(ctx context.Context, viewer *Viewer, embedding []fl
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
 		       (1 - (c.embedding <=> $1::vector))::float8 AS score,
-		       left(c.content, 1200)
+		       left(c.content, 1200), c.page_start, c.page_end
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
 		WHERE c.strategy = $2 AND `+siteFilter+classFilter(viewer, "d")+` AND c.embedding IS NOT NULL
@@ -155,7 +158,7 @@ func (s *Store) IdentifierSearch(ctx context.Context, viewer *Viewer, idents []s
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
 		       (CASE WHEN lower(c.document_id) = ANY($5) THEN 2.0 ELSE 1.0 END)::float8 AS score,
-		       left(c.content, 1200)
+		       left(c.content, 1200), c.page_start, c.page_end
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
 		WHERE c.strategy = $1 AND (c.site_scope = 'COMMON' OR c.site_scope = $2)`+classFilter(viewer, "d")+`
@@ -179,7 +182,7 @@ func scanHits(rows interface {
 	for rows.Next() {
 		var h Hit
 		if err := rows.Scan(&h.ChunkID, &h.DocumentID, &h.SectionID, &h.Title,
-			&h.Authority, &h.Status, &h.SiteScope, &h.Score, &h.Snippet); err != nil {
+			&h.Authority, &h.Status, &h.SiteScope, &h.Score, &h.Snippet, &h.PageStart, &h.PageEnd); err != nil {
 			return nil, err
 		}
 		hits = append(hits, h)
@@ -211,6 +214,8 @@ type EvidenceChunk struct {
 	Status     string `json:"status"`
 	Authority  int    `json:"authority"`
 	Content    string `json:"content"`
+	PageStart  *int   `json:"page_start,omitempty"`
+	PageEnd    *int   `json:"page_end,omitempty"`
 }
 
 // GetChunks returns full contents for the evidence set, preserving the order
@@ -220,7 +225,8 @@ type EvidenceChunk struct {
 func (s *Store) GetChunks(ctx context.Context, viewer *Viewer, strategy string, chunkIDs []string) ([]EvidenceChunk, error) {
 	rows, err := s.Pool.Query(ctx, `
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''),
-		       coalesce(sec.heading, d.title), c.document_status, c.authority, c.content
+		       coalesce(sec.heading, d.title), c.document_status, c.authority, c.content,
+		       c.page_start, c.page_end
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
 		LEFT JOIN corpus_sections sec ON sec.section_id = c.section_id
@@ -233,7 +239,7 @@ func (s *Store) GetChunks(ctx context.Context, viewer *Viewer, strategy string, 
 	for rows.Next() {
 		var e EvidenceChunk
 		if err := rows.Scan(&e.ChunkID, &e.DocumentID, &e.SectionID, &e.Heading,
-			&e.Status, &e.Authority, &e.Content); err != nil {
+			&e.Status, &e.Authority, &e.Content, &e.PageStart, &e.PageEnd); err != nil {
 			return nil, err
 		}
 		byID[e.ChunkID] = e
@@ -248,6 +254,17 @@ func (s *Store) GetChunks(ctx context.Context, viewer *Viewer, strategy string, 
 		}
 	}
 	return out, nil
+}
+
+// DocumentSection is one section of a DocumentView; pages are nil for
+// unpaginated sources.
+type DocumentSection struct {
+	SectionID string `json:"section_id"`
+	Heading   string `json:"heading"`
+	Level     int    `json:"level"`
+	Content   string `json:"content"`
+	PageStart *int   `json:"page_start,omitempty"`
+	PageEnd   *int   `json:"page_end,omitempty"`
 }
 
 // DocumentView is a full document for the UI's citation click-through:
@@ -265,60 +282,74 @@ type DocumentView struct {
 	SupersededBy   *string  `json:"superseded_by"`
 	AuthorityLevel int      `json:"authority_level"`
 	SiteScope      string   `json:"site_scope"`
-	Sections       []struct {
-		SectionID string `json:"section_id"`
-		Heading   string `json:"heading"`
-		Level     int    `json:"level"`
-		Content   string `json:"content"`
-	} `json:"sections"`
+	SourceFormat   string   `json:"source_format"`
+	// OriginalAvailable means a source file is recorded; GetDocumentSource
+	// resolves it under the same scoping as this view.
+	OriginalAvailable bool              `json:"original_available"`
+	Sections          []DocumentSection `json:"sections"`
 }
+
+// documentScope ($1 document id, $2 site) is shared by the view and its
+// original so the original can never be reachable where the view is not.
+const documentScope = `WHERE document_id = $1 AND (site_scope = 'COMMON' OR site_scope = $2)`
 
 func (s *Store) GetDocumentView(ctx context.Context, viewer *Viewer, documentID, site string) (*DocumentView, error) {
 	var v DocumentView
 	var eff *time.Time
+	var sourceFile string
 	// Site and class scoping apply to document fetches exactly as to
 	// retrieval; a hidden class reads as pgx.ErrNoRows, same as out of scope.
 	err := s.Pool.QueryRow(ctx, `
 		SELECT document_id, title, document_type, product, applicable_versions,
 		       revision, effective_date, status, supersedes, superseded_by,
-		       authority_level, site_scope
+		       authority_level, site_scope, source_format, coalesce(source_file, '')
 		FROM corpus_documents d
-		WHERE document_id = $1 AND (site_scope = 'COMMON' OR site_scope = $2)`+classFilter(viewer, "d"),
+		`+documentScope+classFilter(viewer, "d"),
 		documentID, site).Scan(&v.DocumentID, &v.Title, &v.DocumentType, &v.Product,
 		&v.Versions, &v.Revision, &eff, &v.Status, &v.Supersedes, &v.SupersededBy,
-		&v.AuthorityLevel, &v.SiteScope)
+		&v.AuthorityLevel, &v.SiteScope, &v.SourceFormat, &sourceFile)
 	if err != nil {
 		return nil, err
 	}
+	v.OriginalAvailable = sourceFile != ""
 	if eff != nil {
 		d := eff.Format("2006-01-02")
 		v.EffectiveDate = &d
 	}
 	rows, err := s.Pool.Query(ctx, `
 		SELECT sec.section_id, sec.heading, sec.level,
-		       string_agg(c.content, E'\n\n' ORDER BY c.chunk_id)
+		       string_agg(c.content, E'\n\n' ORDER BY c.chunk_id),
+		       sec.page_start, sec.page_end
 		FROM corpus_sections sec
 		JOIN corpus_chunks c ON c.section_id = sec.section_id AND c.strategy = 'section'
 		WHERE sec.document_id = $1
-		GROUP BY sec.section_id, sec.heading, sec.level, sec.position
+		GROUP BY sec.section_id, sec.heading, sec.level, sec.position, sec.page_start, sec.page_end
 		ORDER BY sec.position`, documentID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	for rows.Next() {
-		var sct struct {
-			SectionID string `json:"section_id"`
-			Heading   string `json:"heading"`
-			Level     int    `json:"level"`
-			Content   string `json:"content"`
-		}
-		if err := rows.Scan(&sct.SectionID, &sct.Heading, &sct.Level, &sct.Content); err != nil {
+		var sct DocumentSection
+		if err := rows.Scan(&sct.SectionID, &sct.Heading, &sct.Level, &sct.Content,
+			&sct.PageStart, &sct.PageEnd); err != nil {
 			return nil, err
 		}
 		v.Sections = append(v.Sections, sct)
 	}
 	return &v, rows.Err()
+}
+
+// GetDocumentSource returns a document's corpus-relative source file and its
+// format under GetDocumentView's scoping, so a hidden or out-of-scope document
+// reads as pgx.ErrNoRows here too. The file is empty when none is recorded.
+func (s *Store) GetDocumentSource(ctx context.Context, viewer *Viewer, documentID, site string) (file, format string, err error) {
+	err = s.Pool.QueryRow(ctx, `
+		SELECT coalesce(source_file, ''), source_format
+		FROM corpus_documents d
+		`+documentScope+classFilter(viewer, "d"),
+		documentID, site).Scan(&file, &format)
+	return file, format, err
 }
 
 type AuditRecord struct {

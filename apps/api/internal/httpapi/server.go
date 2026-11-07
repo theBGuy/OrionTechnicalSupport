@@ -38,6 +38,7 @@ func New(st *store.Store, cfg config.Config) *Server {
 	s.mux.HandleFunc("POST /api/search", s.authed(s.handleSearch))
 	s.mux.HandleFunc("POST /api/ask", s.authed(s.handleAsk))
 	s.mux.HandleFunc("GET /api/documents/{id}", s.authed(s.handleDocument))
+	s.mux.HandleFunc("GET /api/documents/{id}/original", s.authed(s.handleOriginal))
 	return s
 }
 
@@ -170,6 +171,10 @@ func (s *Server) handleAsk(w http.ResponseWriter, r *http.Request, v *store.View
 	writeJSON(w, http.StatusOK, ans)
 }
 
+// errDocumentNotFound is the one answer for missing, role-hidden, and
+// out-of-scope documents on every document route.
+const errDocumentNotFound = "document not found or not in your site scope"
+
 func (s *Server) handleDocument(w http.ResponseWriter, r *http.Request, v *store.Viewer) {
 	site := strings.ToUpper(strings.TrimSpace(r.URL.Query().Get("site")))
 	if err := v.CheckSite(site); err != nil {
@@ -180,7 +185,7 @@ func (s *Server) handleDocument(w http.ResponseWriter, r *http.Request, v *store
 	// the response never confirms that a restricted document exists.
 	view, err := s.store.GetDocumentView(r.Context(), v, r.PathValue("id"), site)
 	if errors.Is(err, pgx.ErrNoRows) {
-		writeErr(w, http.StatusNotFound, "document not found or not in your site scope")
+		writeErr(w, http.StatusNotFound, errDocumentNotFound)
 		return
 	}
 	if err != nil {

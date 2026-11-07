@@ -93,3 +93,65 @@ evidence gate above.
 with `--ids` or `--phase` as needed); `--ids RAG-001,RAG-081` runs listed
 records. A category or id that matches no record is an error, not an empty
 report. Baselines live in `baselines/`.
+
+## Extraction fidelity gate
+
+`extraction/run_fidelity_gate.py` proves every fact registered in
+`ground_truth/` survives into the extracted text of the document that owns it,
+reported per source format (pdf / pdf_scanned / html / eml / yaml). It runs
+without Postgres or an LLM, but needs the ai-worker venv for the extraction
+stack:
+
+```
+apps/ai-worker/.venv/Scripts/python eval/extraction/run_fidelity_gate.py \
+    [--dump-dir <dir outside the repo>] [--from-dump <dir>/extraction-dump.json]
+```
+
+- It imports the ingest extractors (`orion_worker.extract`) and
+  `orion_worker.textnorm.normalize_extracted`, so it checks the exact text
+  ingest stores, normalized the same way on both sides (plus casefold).
+- The corpus is extracted once per run (OCR takes about 140 s). `--dump-dir`
+  saves that extraction; `--from-dump` re-checks against it and refuses a dump
+  whose rendered files have changed since.
+- Facts come from tsbs, known_issues, pcns, products, versions, sites and
+  documents (`unique_facts`, `planted_credential`). Each one is checked as the
+  phrase itself plus every technical constant inside it (versions, dates,
+  ports, ids). A needle is checked only in owners whose `corpus/raw` source
+  states it, so paraphrased wording never fails, and every such
+  (needle, document) pair must be found. Any miss exits 1.
+- Facts deliberately absent from the corpus (GX500 wattage and weight, OCM
+  OS, pricing, backup cadence, OCM port transport) are not in the registry,
+  so the gate never asserts them.
+- The report goes to `baselines/extraction-fidelity-<date>.json` and `.md`.
+  It also lists registry facts with no checkable needle, and registry
+  constants that no owner's source states. Neither fails the gate.
+
+## Baselines: mixed corpus (2026-11-07)
+
+Ingest now reads the rendered corpus (`corpus/rendered`: PDF, scanned PDF,
+HTML, EML, YAML). Use these as the current comparison points. The
+2026-11-06 files are the markdown-era baselines.
+
+| File | Result |
+|---|---|
+| `extraction-fidelity-2026-11-07` | 490/490 checks over 207 facts, 0 missing in every format |
+| `retrieval-2026-11-07-after-update` | R@10 1.00 for every strategy, leakage 0; MRR fixed 0.693, section 0.750, semantic 0.750 |
+| `generation-2026-11-07-mixed-corpus` | 94/111 clean (83/100 plus authorization 11/11), prompt v3 |
+
+Expected differences from the markdown era:
+
+- `search "TSB-2026-014"` ranks the superseded TSB-2025-022 first. Its scanned
+  page-section holds the fields grid, the "SUPERSEDED by TSB-2026-014" banner
+  and the body in one chunk. Raw search is eligibility-blind by design, so
+  RAG-024 moves from rank 1 to rank 2 and still passes.
+- Scanned documents are split into sections at their OCR'd numbered headings
+  (for example `OCM-4.1-Administration-Guide#page-9-6-2-default-health-check-interval`),
+  not kept as one section per page. With whole-page sections, RAG-058 (Site
+  Charlie health-check interval) abstained: OCM 4.1's health-check content
+  shared a page chunk with four other topics and ranked 24th, below the 8
+  evidence slots. With the split, that section ranks 4th again and RAG-058
+  answers from OCM-4.1-Administration-Guide.
+- Small reorderings between near-tied documents come from extraction text
+  drift: Markdown emphasis is gone, table separator rows are dropped, and
+  wrapped lines are reflowed. Every scored question still finds its source in
+  the top 10.

@@ -7,8 +7,9 @@ site prerequisite, below). Verify integrity first; nothing here downloads.
 ## Prerequisites on the target host
 
 - Docker (or Podman with docker-compose compatibility)
-- Go is NOT required (the CLI ships compiled); Python 3.10+ IS required for
-  the ingestion worker
+- Go is NOT required (the CLI ships compiled); Python 3.10 IS required for
+  the ingestion worker (the bundled wheels are built for CPython 3.10 on
+  64-bit Windows)
 - A reachable OpenAI-compatible model endpoint (Ollama or vLLM) already
   provisioned with the models named in `model-manifest.json`. Models are
   provisioned to that server through your site's artifact process; they are
@@ -35,7 +36,7 @@ python -m venv .venv
 
 # 5. Point at the site's model endpoint and ingest the corpus
 export ORION_AI_BASE_URL=http://<model-host>:11434/v1
-.venv/Scripts/python ai-worker/orion_worker/ingest.py --corpus corpus/raw --ai-base "$ORION_AI_BASE_URL"
+.venv/Scripts/python ai-worker/orion_worker/ingest.py --corpus corpus/rendered --ai-base "$ORION_AI_BASE_URL"
 
 # 6. Verify
 ./bin/orion.exe search "phones intermittently fail to register"
@@ -43,7 +44,30 @@ export ORION_AI_BASE_URL=http://<model-host>:11434/v1
 ```
 
 Configuration is environment-only: `ORION_DB_URL`, `ORION_AI_BASE_URL`,
-`ORION_EMBED_MODEL`, `ORION_GEN_MODEL`, `ORION_RERANK_MODEL`.
+`ORION_EMBED_MODEL`, `ORION_GEN_MODEL`, `ORION_RERANK_MODEL`, and
+`ORION_CORPUS_DIR` (default `corpus/rendered`, relative to the working
+directory). `orion.exe serve` opens each document's original PDF, HTML, email,
+or YAML file from `ORION_CORPUS_DIR`, so run it from the artifact root or set
+the variable to an absolute path.
+
+> An artifact built before the mixed-format corpus (its `corpus/` holds `raw/`
+> rather than `rendered/`, like the 2026-11-06 build) predates this pipeline;
+> rebuild it with `sh deploy/offline/build.sh`.
+
+## Python dependencies
+
+`ai-worker-requirements.txt` resolves to the wheels in `wheels/` (listed in
+`sbom/python-wheels.txt`). Beyond the database and HTTP clients, the worker
+extracts text with PyMuPDF and runs OCR on scanned pages with
+`rapidocr-onnxruntime`, which brings in onnxruntime, opencv-python, shapely,
+pyclipper, Pillow, and numpy. The OCR models ship inside the rapidocr wheel,
+so ingestion downloads nothing.
+
+- **PyMuPDF is licensed AGPL-3.0** (or under a commercial Artifex license).
+  That is fine for this local practice deployment; any redistribution of the
+  artifact needs a license review first.
+- **rapidocr-onnxruntime is pinned below 1.5**: the scanned-page extractor
+  drives RapidOCR 1.4.x internals directly, so the pin holds it on that API.
 
 ## Reproducibility
 

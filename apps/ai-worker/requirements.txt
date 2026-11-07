@@ -1,3 +1,7 @@
 psycopg[binary]>=3.1
 PyYAML>=6.0
 requests>=2.31
+pymupdf>=1.26
+# <1.5: extract/scanned.py drives RapidOCR 1.4.x internals (load_img/auto_text_det/
+# text_rec) to split detection (reduced page) from recognition (full-res crops).
+rapidocr-onnxruntime>=1.4,<1.5

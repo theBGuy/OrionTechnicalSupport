@@ -26,7 +26,7 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/components/ui/trace"
-import { documentIdOf, type SearchResult } from "@/lib/api"
+import { documentIdOf, type PageSpan, type SearchResult } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
 type OpenDocument = (documentId: string, sectionId?: string) => void
@@ -64,6 +64,47 @@ export function ArmRanks({ result, className }: { result: SearchResult; classNam
           </span>
         </span>
       ))}
+    </span>
+  )
+}
+
+// Pages of one chunk, or the merged pages of several chunks from one document.
+// Unpaginated sources (html, eml, yaml) render nothing, never a placeholder.
+export function PageRange({ spans, className }: { spans: PageSpan[]; className?: string }) {
+  const sorted = spans
+    .flatMap(({ page_start: start, page_end: end }) =>
+      start === undefined ? [] : [[start, end ?? start] as const],
+    )
+    .sort((a, b) => a[0] - b[0])
+  const ranges: Array<[number, number]> = []
+  for (const [start, end] of sorted) {
+    const last = ranges.at(-1)
+    if (last && start <= last[1] + 1) {
+      last[1] = Math.max(last[1], end)
+    } else {
+      ranges.push([start, end])
+    }
+  }
+  if (ranges.length === 0) {
+    return null
+  }
+  const text = ranges
+    .map(([start, end]) => (start === end ? `${start}` : `${start}-${end}`))
+    .join(", ")
+  const single = ranges.length === 1 && ranges[0][0] === ranges[0][1]
+  // `relative` anchors the absolute sr-only text here: inside a ScrollArea it
+  // would otherwise escape the viewport's clip and make the sheet scrollable.
+  return (
+    <span
+      className={cn(
+        "relative shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums",
+        className,
+      )}
+    >
+      <span aria-hidden="true">p. {text}</span>
+      <span className="sr-only">
+        {single ? "page" : "pages"} {text.replaceAll("-", " to ")}
+      </span>
     </span>
   )
 }
@@ -199,6 +240,8 @@ function FusedRankingList({
                 {result.hit.chunk_id}
               </span>
             </span>
+            {/* A row item of its own, so it wraps instead of widening the badge group. */}
+            <PageRange spans={[result.hit]} />
             <span className="flex shrink-0 items-center gap-2">
               <ArmRanks result={result} />
               <AuthorityBadge level={result.hit.authority} />
@@ -216,17 +259,22 @@ type EvidenceGroup = {
   chunkIds: string[]
   hit?: SearchResult["hit"]
   sectionId?: string
+  // Pages of the group's chunks that appear in the retrieval rows.
+  spans: PageSpan[]
 }
 
-// Groups evidence chunks by document. Status and authority come only from the
-// retrieval rows; a document absent from them is shown without badges.
+// Groups evidence chunks by document. Status, authority, and pages come only
+// from the retrieval rows; a document absent from them is shown without them.
 function groupEvidence(evidenceIds: string[], retrieval: SearchResult[]): EvidenceGroup[] {
   const groups = new Map<string, EvidenceGroup>()
   for (const chunkId of evidenceIds) {
     const documentId = documentIdOf(chunkId)
-    const group = groups.get(documentId) ?? { documentId, chunkIds: [] }
+    const group = groups.get(documentId) ?? { documentId, chunkIds: [], spans: [] }
     group.chunkIds.push(chunkId)
     const match = retrieval.find((result) => result.hit.chunk_id === chunkId)
+    if (match) {
+      group.spans.push(match.hit)
+    }
     if (match && !group.hit) {
       group.hit = match.hit
       group.sectionId = match.hit.section_id
@@ -264,6 +312,7 @@ function EvidenceList({
             <span className="min-w-0 grow basis-48 truncate font-mono text-foreground">
               {group.documentId}
             </span>
+            <PageRange spans={group.spans} />
             <span className="flex shrink-0 items-center gap-2">
               <span className="tabular-nums">{plural(group.chunkIds.length, "chunk")}</span>
               {group.hit && <DocStatusBadge status={group.hit.status} />}
