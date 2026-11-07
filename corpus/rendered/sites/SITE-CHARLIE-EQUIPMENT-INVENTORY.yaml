@@ -1,0 +1,32 @@
+document_id: SITE-CHARLIE-EQUIPMENT-INVENTORY
+title: Site Charlie Equipment Inventory
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: CHARLIE
+
+data:
+  site_id: CHARLIE
+  call_control:
+    - unit: OCM-C-01
+      product: OCM
+      role: primary
+  media_gateways:
+    - unit: GX-C-009
+      product: GX500
+      role: primary
+      serial: GXA-29-00118
+      memory_clip_inspection:
+        reference: PCN-2025-011
+        status: completed
+        date: 2025-10-12
+        result: memory module reseated; inspection passed
+  endpoints:
+    - group: EP9200 fleet
+      product: EP9200
+      management: single fleet, firmware level held in SITE-CHARLIE-SOFTWARE-BASELINE

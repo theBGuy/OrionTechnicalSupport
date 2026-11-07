@@ -1,0 +1,110 @@
+/* Shared fact-preserving rules for every PDF template.
+   Extraction must see the markdown text unchanged: no hyphenation, no
+   ligature glyphs, no case transforms, no generated content, no letter
+   spacing, left-aligned text (justification widens gaps unpredictably). */
+* {
+  hyphens: none;
+  -webkit-hyphens: none;
+  font-variant-ligatures: none;
+  box-sizing: border-box;
+}
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  color: #1b1b1b;
+  text-align: left;
+}
+h1, h2, h3, h4, h5, h6 {
+  /* Chromium builds outline titles from the laid-out text and drops the
+     collapsible space at each soft wrap ("4.2Administration"); pre-wrap
+     keeps that space, so wrapped headings reach the outline verbatim. */
+  white-space: pre-wrap;
+  break-after: avoid;
+  page-break-after: avoid;
+  break-inside: avoid;
+  /* Outline destinations point at the heading box top; no padding or top
+     border keeps that point on the heading's first text line. */
+  padding-top: 0;
+  border-top: 0;
+}
+p, li {
+  orphans: 2;
+  widows: 2;
+}
+strong {
+  font-size: inherit;
+  font-weight: 700;
+}
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+code {
+  font-size: 0.92em;
+}
+pre {
+  white-space: pre-wrap;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0.6em 0;
+  padding: 0.5em 0.7em;
+  background: #f4f4f2;
+  border: 0.75pt solid #d4d4cf;
+}
+pre code {
+  font-size: inherit;
+}
+table {
+  border-collapse: collapse;
+  margin: 0.7em 0;
+}
+th, td {
+  border: 0.75pt solid #6e6e6e;
+  padding: 0.25em 0.5em;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: #e9e9e6;
+  font-weight: 700;
+}
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+blockquote {
+  margin: 0.7em 0;
+  padding: 0.35em 0.8em;
+  border-left: 3pt solid #9a9a9a;
+  background: #f6f6f4;
+}
+blockquote p {
+  margin: 0.3em 0;
+}
+blockquote.callout-warning {
+  border-left-color: #b4532a;
+  background: #fbefe8;
+}
+blockquote.callout-note {
+  border-left-color: #2f6690;
+  background: #eaf1f7;
+}
+blockquote.status-banner {
+  border: 1.5pt solid #7a1f1f;
+  background: #f7e6e6;
+}
+.watermark {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-55deg);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 96pt;
+  line-height: 1;
+  white-space: nowrap;
+  color: #000;
+  z-index: -1;
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Charlie Overview</title>
+<style>
+/* Site wiki page. Furniture sits in <header>/<nav>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #222222;
+  background: #fbfbf8;
+}
+.wiki-header {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 20px;
+  background: #3e5641;
+  color: #f4f1de;
+}
+.wiki-brand {
+  font-weight: 700;
+  font-size: 16px;
+}
+.wiki-space {
+  font-size: 13px;
+}
+.wiki-breadcrumb {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: #556b58;
+  border-bottom: 1px solid #dcdcd2;
+}
+main {
+  max-width: 900px;
+  padding: 20px 28px;
+}
+main h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  color: #3e5641;
+}
+main h2 {
+  font-size: 19px;
+  margin-top: 26px;
+  color: #3e5641;
+}
+main h3 {
+  font-size: 16px;
+}
+main table {
+  border-collapse: collapse;
+}
+main th, main td {
+  border: 1px solid #c9c9bd;
+  padding: 5px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #ecebe2;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f0efe8;
+  padding: 10px 12px;
+}
+main blockquote {
+  margin: 12px 0;
+  padding: 6px 12px;
+  border-left: 4px solid #9aa79b;
+  background: #f1f2ec;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+}
+.wiki-footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  color: #6b6b60;
+  border-top: 1px solid #dcdcd2;
+}
+
+</style>
+</head>
+<body>
+<header class="wiki-header">
+<div class="wiki-brand">Orion DMS</div>
+<div class="wiki-space">Site Wiki</div>
+</header>
+<nav class="wiki-breadcrumb" aria-label="Breadcrumb">Orion DMS › Sites › CHARLIE</nav>
+<main>
+<h1 id="sec-1">Site Charlie Overview</h1>
+<h2 id="sec-2">Role of the Site</h2>
+<p>Site Charlie is a smaller Orion deployment running an approved, deliberately older software baseline. It has one OCM node for call control, one GX500 media gateway, and a fleet of EP9200 desk endpoints. The site holds an approved waiver, WAIVER-C-012, that keeps it on its current OCM version until a planned hardware refresh in FY2027. Documentation for Site Charlie must match the software versions installed at the site, as recorded in SITE-CHARLIE-SOFTWARE-BASELINE.</p>
+<h2 id="sec-3">Equipment Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Unit</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCM primary</td>
+<td>OCM-C-01</td>
+<td>Call control</td>
+</tr>
+<tr>
+<td>GX500 primary gateway</td>
+<td>GX-C-009</td>
+<td>Media gateway</td>
+</tr>
+<tr>
+<td>Desk endpoints</td>
+<td>EP9200 fleet</td>
+<td>Managed as a single fleet</td>
+</tr>
+</tbody>
+</table>
+<p>Software levels, network values, and unit serials are recorded in SITE-CHARLIE-SOFTWARE-BASELINE, SITE-CHARLIE-NETWORK-CONFIG, and SITE-CHARLIE-EQUIPMENT-INVENTORY.</p>
+<h2 id="sec-4">Related Site Documents</h2>
+<ul>
+<li>SITE-CHARLIE-EQUIPMENT-INVENTORY: units and serial numbers</li>
+<li>SITE-CHARLIE-NETWORK-CONFIG: voice and management VLANs</li>
+<li>SITE-CHARLIE-SOFTWARE-BASELINE: approved software and firmware versions, plus the waiver note</li>
+<li>SITE-CHARLIE-CHANGE-LOG: approved changes, including the baseline freeze</li>
+<li>SITE-CHARLIE-MAINTENANCE-HISTORY: completed maintenance windows</li>
+</ul>
+<h2 id="sec-5">Key Contacts</h2>
+<p>These are role-based contacts for Site Charlie. Names are placeholders held for the fictional exercise.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Contact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site operations lead</td>
+<td>Charlie Operations Desk (charlie-ops@example.invalid)</td>
+</tr>
+<tr>
+<td>Network administrator</td>
+<td>Charlie Network Team (charlie-net@example.invalid)</td>
+</tr>
+<tr>
+<td>Orion field engineer</td>
+<td>Charlie Field Support (charlie-field@example.invalid)</td>
+</tr>
+<tr>
+<td>Waiver owner</td>
+<td>Charlie Change Board (charlie-cab@example.invalid)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-6">Change Control</h2>
+<p>Under WAIVER-C-012 and change request CR-C-040, no software upgrades are made at Site Charlie before the FY2027 hardware refresh. Any proposed deviation from the baseline requires a new change request reviewed against the waiver. Completed maintenance windows are recorded in SITE-CHARLIE-MAINTENANCE-HISTORY.</p>
+</main>
+<footer class="wiki-footer">SITE-CHARLIE-OVERVIEW · rev 1 · effective 2026-10-01 · current</footer>
+</body>
+</html>

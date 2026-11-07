@@ -1,0 +1,92 @@
+/* Site wiki page. Furniture sits in <header>/<nav>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #222222;
+  background: #fbfbf8;
+}
+.wiki-header {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 20px;
+  background: #3e5641;
+  color: #f4f1de;
+}
+.wiki-brand {
+  font-weight: 700;
+  font-size: 16px;
+}
+.wiki-space {
+  font-size: 13px;
+}
+.wiki-breadcrumb {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: #556b58;
+  border-bottom: 1px solid #dcdcd2;
+}
+main {
+  max-width: 900px;
+  padding: 20px 28px;
+}
+main h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  color: #3e5641;
+}
+main h2 {
+  font-size: 19px;
+  margin-top: 26px;
+  color: #3e5641;
+}
+main h3 {
+  font-size: 16px;
+}
+main table {
+  border-collapse: collapse;
+}
+main th, main td {
+  border: 1px solid #c9c9bd;
+  padding: 5px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #ecebe2;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f0efe8;
+  padding: 10px 12px;
+}
+main blockquote {
+  margin: 12px 0;
+  padding: 6px 12px;
+  border-left: 4px solid #9aa79b;
+  background: #f1f2ec;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+}
+.wiki-footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  color: #6b6b60;
+  border-top: 1px solid #dcdcd2;
+}

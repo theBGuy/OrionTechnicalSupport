@@ -1,0 +1,75 @@
+/* Template C (modern): single column 10.5pt Segoe UI, wide inner margins,
+   colored heading accent bars (left borders, so outline destinations stay
+   on the heading text), pill-style callouts, minimal footer. */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  padding: 0 8mm;
+}
+.lead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.5pt;
+  color: #5c5c5c;
+  border-bottom: 2pt solid #6c4ab6;
+  padding-bottom: 1.5mm;
+  margin-bottom: 6mm;
+}
+/* Heading line-height stays above Segoe UI's ascent+descent (1.33em): with a
+   tighter line box, a heading pushed past a page end leaves a phantom
+   fragment that doubles its outline title and moves its destination to the
+   previous page (measured in Chromium print). */
+.doc h1, .doc h2, .doc h3 {
+  line-height: 1.4;
+}
+.doc h1 {
+  font-size: 21pt;
+  font-weight: 600;
+  margin: 0 0 5mm;
+  padding-left: 3mm;
+  border-left: 5pt solid #6c4ab6;
+  color: #2d1e5f;
+}
+.doc h2 {
+  font-size: 14pt;
+  font-weight: 600;
+  margin: 6mm 0 2.5mm;
+  padding-left: 3mm;
+  border-left: 4pt solid #6c4ab6;
+  color: #2d1e5f;
+}
+.doc h3 {
+  font-size: 12.5pt;
+  font-weight: 600;
+  margin: 4.5mm 0 2mm;
+  padding-left: 3mm;
+  border-left: 2.5pt solid #b9a6e8;
+  color: #3b2a75;
+}
+.doc p {
+  margin: 0 0 2.5mm;
+}
+.doc table {
+  width: 100%;
+  font-size: 9.5pt;
+}
+.doc th {
+  background: #ece6fa;
+}
+.doc pre {
+  font-size: 8.8pt;
+  border-radius: 2mm;
+}
+.doc blockquote {
+  border-left: 0;
+  border-radius: 4mm;
+  padding: 1.5mm 4mm;
+}
+.doc blockquote.callout-warning {
+  border: 0.75pt solid #d08a5c;
+}
+.doc blockquote.callout-note {
+  border: 0.75pt solid #7aa5c9;
+}

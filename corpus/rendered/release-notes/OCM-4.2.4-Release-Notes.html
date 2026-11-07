@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orion Call Manager (OCM) 4.2.4 Release Notes</title>
+<style>
+/* Release-notes portal. Furniture sits in <header>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1d2329;
+  background: #ffffff;
+}
+.portal-band {
+  background: #13315c;
+  color: #ffffff;
+  padding: 14px 24px;
+}
+.portal-brand {
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.portal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0;
+  font-size: 13px;
+}
+.portal-meta div {
+  display: flex;
+  gap: 6px;
+}
+.portal-meta dt {
+  font-weight: 600;
+}
+.portal-meta dd {
+  margin: 0;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+}
+main h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #13315c;
+}
+main h2 {
+  font-size: 21px;
+  border-bottom: 1px solid #d5dde6;
+  padding-bottom: 4px;
+  margin-top: 28px;
+}
+main h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+main th, main td {
+  border: 1px solid #c4ccd6;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #eef2f7;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f4f6f8;
+  padding: 10px 12px;
+  border: 1px solid #dde3ea;
+}
+main blockquote {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 4px solid #8796a8;
+  background: #f5f7fa;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+  background: #fbefe8;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+  background: #eaf1f7;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+  background: #f7e6e6;
+}
+.portal-footer {
+  border-top: 1px solid #d5dde6;
+  color: #5b6672;
+  font-size: 12px;
+  padding: 12px 24px;
+}
+
+</style>
+</head>
+<body>
+<header class="portal-band">
+<div class="portal-brand">Orion Support Portal | Release Notes</div>
+<dl class="portal-meta">
+<div><dt>Product</dt><dd>OCM</dd></div>
+<div><dt>Versions</dt><dd>4.2.4</dd></div>
+<div><dt>Effective</dt><dd>2026-03-23</dd></div>
+<div><dt>Revision</dt><dd>1</dd></div>
+<div><dt>Status</dt><dd>current</dd></div>
+</dl>
+</header>
+<main>
+<h1 id="sec-1">Orion Call Manager (OCM) 4.2.4 Release Notes</h1>
+<h2 id="sec-2">Overview</h2>
+<p>OCM 4.2.4 is a corrective release for the OCM 4.2 line. Its principal purpose is to resolve REG-104, an intermittent endpoint registration failure that affected OCM 4.2.3 deployments in combination with certain EP9200 endpoint firmware. It also carries forward a number of stability and usability refinements.</p>
+<p>OCM 4.2.4 is an approved production release. Sites running OCM 4.2.3 that use EP9200 endpoints are strongly encouraged to upgrade. OCM remains the call-control service for the platform; the Orion Management Console (OMC) provides the administrative and monitoring interface only.</p>
+<h2 id="sec-3">Changes</h2>
+<h3 id="sec-4">Endpoint registration</h3>
+<ul>
+<li>Corrected how the Orion Registration Service processes endpoint registration after a controller restart, so that endpoints re-register reliably once the controller is available again.</li>
+<li>Improved handling of endpoints that reconnect in close succession after a maintenance window, reducing repeated reconnect behavior.</li>
+<li>Clearer registration status reporting for endpoints, making it easier to distinguish between endpoints that are registered, in the process of registering, and unable to register.</li>
+</ul>
+<h3 id="sec-5">Stability and performance</h3>
+<ul>
+<li>Further refinements to call-control process stability under sustained signaling load.</li>
+<li>Improved cluster node recovery behavior after planned restarts.</li>
+<li>Reduced resource usage by certain background maintenance tasks.</li>
+</ul>
+<h3 id="sec-6">Logging and diagnostics</h3>
+<ul>
+<li>Registration-related log entries now include clearer context to assist troubleshooting.</li>
+<li>Diagnostic bundles include additional registration service information to speed up support analysis.</li>
+</ul>
+<h3 id="sec-7">Administration experience</h3>
+<ul>
+<li>Improved consistency of endpoint and cluster status information surfaced to OMC.</li>
+<li>Minor interface wording and layout improvements.</li>
+</ul>
+<h2 id="sec-8">Resolved Issues</h2>
+<h3 id="sec-9">REG-104: intermittent endpoint registration failure</h3>
+<p>OCM 4.2.4 resolves REG-104 (intermittent endpoint registration failure) when used with EP9200 firmware 2.7.1 or later.</p>
+<p>Before this release, endpoints could intermittently fail to register after a controller restart and would repeatedly reconnect after maintenance windows. With OCM 4.2.4 installed, and with EP9200 endpoints running firmware 2.7.1 or later, endpoints register successfully following a controller restart.</p>
+<p>The permanent resolution is to upgrade OCM to 4.2.4. For the full description of the issue, the affected configuration, and the guidance for sites that cannot upgrade immediately, see Technical Support Bulletin TSB-2026-014. Any temporary workaround described in that bulletin is an interim measure only and is not a substitute for upgrading.</p>
+<h3 id="sec-10">Other resolved issues</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registration</td>
+<td>Resolved a condition in which the Orion Registration Service could leave some endpoints in an indeterminate state after a controller restart.</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Resolved delayed node status updates after a planned node restart in certain cluster layouts.</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Resolved missing context in some registration log entries.</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Resolved inconsistent endpoint status display in some administration views.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-11">Known Issues</h2>
+<p>None documented at release.</p>
+<h2 id="sec-12">Upgrade Notes</h2>
+<ul>
+<li>Plan the upgrade for a maintenance window. Controller services restart during installation, and active calls on the node being upgraded are not preserved across the restart.</li>
+<li>In a clustered deployment, upgrade nodes one at a time. Confirm that each node has rejoined the cluster and reports healthy status before upgrading the next.</li>
+<li>Before upgrading, take a configuration backup with the Orion Backup Service and confirm that it completed successfully.</li>
+<li>To benefit from the REG-104 resolution, ensure that EP9200 endpoints run firmware 2.7.1 or later.</li>
+<li>After the upgrade, verify controller and cluster status in OMC, then confirm that endpoints re-register. Allow endpoints to complete registration before declaring the maintenance window complete.</li>
+<li>No configuration changes are required for this release. Default values documented in the OCM 4.2 Administration Guide remain in effect.</li>
+<li>Upgrade from OCM 4.2.3 to OCM 4.2.4 is a direct upgrade. Sites on earlier releases should consult the OCM 4.2 Installation Guide for the supported upgrade path.</li>
+</ul>
+<blockquote class="callout-note">
+<p><strong>Note:</strong> If your site cannot upgrade immediately, follow TSB-2026-014 for the interim guidance and schedule the upgrade at the earliest opportunity.</p>
+</blockquote>
+<h2 id="sec-13">References</h2>
+<ul>
+<li>TSB-2026-014: Intermittent Endpoint Registration Failure</li>
+<li>OCM 4.2 Installation Guide (OCM-4.2-Installation-Guide)</li>
+<li>OCM 4.2 Administration Guide (OCM-4.2-Administration-Guide)</li>
+<li>OCM 4.2 Maintenance Guide (OCM-4.2-Maintenance-Guide)</li>
+<li>EP9200 2.7 Administration Guide (EP9200-2.7-Administration-Guide)</li>
+</ul>
+</main>
+<footer class="portal-footer">OCM-4.2.4-Release-Notes</footer>
+</body>
+</html>

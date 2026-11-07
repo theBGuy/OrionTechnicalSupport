@@ -1,0 +1,35 @@
+document_id: SITE-CHARLIE-SOFTWARE-BASELINE
+title: Site Charlie Software Baseline
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: CHARLIE
+
+data:
+  site_id: CHARLIE
+  ocm:
+    version: "4.1"
+    nodes:
+      - OCM-C-01
+    clustering: 2-node active/standby only; no cluster-aware endpoint registration
+  gx500:
+    firmware: "4.0"
+    units:
+      - GX-C-009
+  ep9200:
+    firmware: "2.6"
+    scope: EP9200 fleet
+  waiver:
+    id: WAIVER-C-012
+    note: >-
+      Site Charlie deliberately runs older APPROVED software. Waiver
+      WAIVER-C-012 keeps Charlie on OCM 4.1 until the hardware refresh in
+      FY2027. Documentation for this site must match the installed versions
+      above; the latest documentation is not the correct documentation here.
+    baseline_freeze_change: CR-C-040
+    hardware_refresh: FY2027

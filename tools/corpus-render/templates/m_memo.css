@@ -1,0 +1,60 @@
+/* Template M (TSB memo): masthead + fields grid furniture above the h1,
+   Calibri body with Times New Roman heads. */
+body {
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+.masthead {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  font-weight: 700;
+  color: #0b3954;
+  border-top: 3pt solid #0b3954;
+  border-bottom: 1pt solid #0b3954;
+  padding: 2mm 0;
+  margin-bottom: 3mm;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 30mm 1fr 30mm 1fr;
+  gap: 1mm 3mm;
+  font-size: 9pt;
+  padding: 2mm 3mm;
+  margin-bottom: 6mm;
+  background: #f1f4f6;
+  border: 0.75pt solid #c3ccd3;
+}
+.fields .k {
+  font-weight: 700;
+  color: #0b3954;
+}
+.doc h1, .doc h2, .doc h3 {
+  font-family: "Times New Roman", Times, serif;
+  color: #0b3954;
+}
+.doc h1 {
+  font-size: 18pt;
+  line-height: 1.2;
+  margin: 0 0 4mm;
+}
+.doc h2 {
+  font-size: 13.5pt;
+  line-height: 1.25;
+  margin: 5mm 0 2mm;
+}
+.doc h3 {
+  font-size: 12.5pt;
+  line-height: 1.25;
+  margin: 4mm 0 1.5mm;
+}
+.doc p {
+  margin: 0 0 2.2mm;
+}
+.doc table {
+  width: 100%;
+  font-size: 10pt;
+}
+.doc pre {
+  font-size: 9pt;
+}

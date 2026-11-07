@@ -1,0 +1,42 @@
+document_id: SITE-ALPHA-EQUIPMENT-INVENTORY
+title: Site Alpha Equipment Inventory
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: ALPHA
+
+data:
+  site_id: ALPHA
+  call_control:
+    - unit: OCM-A-01
+      product: OCM
+      role: primary
+    - unit: OCM-A-02
+      product: OCM
+      role: secondary
+  media_gateways:
+    - unit: GX-A-017
+      product: GX500
+      role: primary
+      serial: GXB-38-00417
+      psu_revision: A
+      psu_revision_status: confirmed
+      psu_reference: PCN-2026-003
+      psu_replacement: scheduled for the 2026-12-10 maintenance window
+    - unit: GX-A-018
+      product: GX500
+      role: backup
+      serial: GXB-44-00552
+      psu_revision: B
+      psu_revision_status: confirmed
+      psu_reference: PCN-2026-003
+      psu_replacement: not required
+  endpoints:
+    - group: EP9200 fleet
+      product: EP9200
+      management: single fleet, firmware level held in SITE-ALPHA-SOFTWARE-BASELINE

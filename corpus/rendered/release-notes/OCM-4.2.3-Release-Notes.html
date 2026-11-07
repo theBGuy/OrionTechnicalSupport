@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orion Call Manager (OCM) 4.2.3 Release Notes</title>
+<style>
+/* Release-notes portal. Furniture sits in <header>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1d2329;
+  background: #ffffff;
+}
+.portal-band {
+  background: #13315c;
+  color: #ffffff;
+  padding: 14px 24px;
+}
+.portal-brand {
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.portal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0;
+  font-size: 13px;
+}
+.portal-meta div {
+  display: flex;
+  gap: 6px;
+}
+.portal-meta dt {
+  font-weight: 600;
+}
+.portal-meta dd {
+  margin: 0;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+}
+main h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #13315c;
+}
+main h2 {
+  font-size: 21px;
+  border-bottom: 1px solid #d5dde6;
+  padding-bottom: 4px;
+  margin-top: 28px;
+}
+main h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+main th, main td {
+  border: 1px solid #c4ccd6;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #eef2f7;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f4f6f8;
+  padding: 10px 12px;
+  border: 1px solid #dde3ea;
+}
+main blockquote {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 4px solid #8796a8;
+  background: #f5f7fa;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+  background: #fbefe8;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+  background: #eaf1f7;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+  background: #f7e6e6;
+}
+.portal-footer {
+  border-top: 1px solid #d5dde6;
+  color: #5b6672;
+  font-size: 12px;
+  padding: 12px 24px;
+}
+
+</style>
+</head>
+<body>
+<header class="portal-band">
+<div class="portal-brand">Orion Support Portal | Release Notes</div>
+<dl class="portal-meta">
+<div><dt>Product</dt><dd>OCM</dd></div>
+<div><dt>Versions</dt><dd>4.2.3</dd></div>
+<div><dt>Effective</dt><dd>2025-10-06</dd></div>
+<div><dt>Revision</dt><dd>1</dd></div>
+<div><dt>Status</dt><dd>current</dd></div>
+</dl>
+</header>
+<main>
+<h1 id="sec-1">Orion Call Manager (OCM) 4.2.3 Release Notes</h1>
+<h2 id="sec-2">Overview</h2>
+<p>OCM 4.2.3 is a maintenance release for the OCM 4.2 line. It focuses on stability, cleaner operational logging, and smoother day-to-day administration for sites already running OCM 4.2. It introduces no new platform architecture and no changes to default signaling, management, or clustering behavior. Existing OCM 4.2 configuration carries forward unchanged.</p>
+<p>Sites running OCM 4.2 are encouraged to adopt this release during their next scheduled maintenance window. Sites running OCM 4.1 should plan a move to the 4.2 line separately and consult the OCM 4.2 Installation Guide and Administration Guide for migration guidance.</p>
+<p>This release is intended for use with Orion Management Console (OMC) 4.2 for administration and monitoring, and with supported Orion GX500 media gateways and EP9200 endpoints. OCM remains the call-control service for the platform; OMC provides the administrative and monitoring interface only.</p>
+<h2 id="sec-3">Changes</h2>
+<h3 id="sec-4">Stability improvements</h3>
+<ul>
+<li>Improved resilience of the call-control process when handling bursts of signaling activity, reducing the likelihood of transient processing stalls under load.</li>
+<li>Hardened internal service supervision so that a failing background task is restarted cleanly without disturbing active call processing.</li>
+<li>Refined cluster membership handling so that nodes rejoin a cluster more predictably after a planned restart or a brief network interruption.</li>
+<li>Improved memory handling in long-running controller processes to reduce gradual resource growth over extended uptime.</li>
+</ul>
+<h3 id="sec-5">Logging and diagnostics</h3>
+<ul>
+<li>Log messages for cluster events now carry clearer node identification, making multi-node troubleshooting easier.</li>
+<li>Reduced repetitive informational log entries that previously obscured more important warnings.</li>
+<li>Diagnostic bundle collection now gathers related service logs together in a consistent layout, simplifying hand-off to support.</li>
+</ul>
+<h3 id="sec-6">Administration experience</h3>
+<ul>
+<li>Clearer validation messages when saving configuration changes that conflict with existing settings.</li>
+<li>More consistent status indicators for cluster nodes and services in the data surfaced to OMC.</li>
+<li>Minor wording and layout corrections in the OCM administration interface.</li>
+</ul>
+<h3 id="sec-7">Orion Backup Service</h3>
+<ul>
+<li>Improved reliability of scheduled backup job reporting, so that completed and failed jobs are summarized more accurately in the job history.</li>
+<li>Better handling of interrupted backup jobs, which now report a clear status rather than an ambiguous one.</li>
+</ul>
+<h2 id="sec-8">Resolved Issues</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call control</td>
+<td>Resolved a rare condition in which a call-control worker could remain idle after a burst of signaling activity until the next service restart.</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Resolved inconsistent node status display following a planned node restart.</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Resolved duplicated log entries produced by certain configuration reload operations.</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Resolved an issue in which some configuration validation messages were truncated in the administration interface.</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Resolved incorrect job summaries for backups that were interrupted by a service restart.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-9">Known Issues</h2>
+<p>None documented at release.</p>
+<h2 id="sec-10">Upgrade Notes</h2>
+<ul>
+<li>Plan the upgrade for a maintenance window. Controller services restart as part of the installation, and active calls on the node being upgraded are not preserved across the restart.</li>
+<li>In a clustered deployment, upgrade nodes one at a time and confirm that each node has rejoined the cluster and reports healthy status before moving to the next node.</li>
+<li>Take a configuration backup with the Orion Backup Service before beginning the upgrade, and confirm that the backup completed successfully.</li>
+<li>Review the OCM 4.2 Installation Guide for prerequisites and verification steps, and the OCM 4.2 Maintenance Guide for post-upgrade checks.</li>
+<li>After the upgrade, verify controller status and cluster membership in OMC, and confirm that endpoints and gateways have re-established their connections to the controller.</li>
+<li>No configuration changes are required for this release. Default values documented in the OCM 4.2 Administration Guide remain in effect.</li>
+</ul>
+<blockquote class="callout-note">
+<p><strong>Note:</strong> Always upgrade OMC and OCM according to the compatibility guidance in the OCM 4.2 Installation Guide. Do not mix unsupported component combinations in a production environment.</p>
+</blockquote>
+<h2 id="sec-11">References</h2>
+<ul>
+<li>OCM 4.2 Installation Guide (OCM-4.2-Installation-Guide)</li>
+<li>OCM 4.2 Administration Guide (OCM-4.2-Administration-Guide)</li>
+<li>OCM 4.2 Maintenance Guide (OCM-4.2-Maintenance-Guide)</li>
+<li>OMC 4.2 Administration Guide (OMC-4.2-Administration-Guide)</li>
+</ul>
+</main>
+<footer class="portal-footer">OCM-4.2.3-Release-Notes</footer>
+</body>
+</html>

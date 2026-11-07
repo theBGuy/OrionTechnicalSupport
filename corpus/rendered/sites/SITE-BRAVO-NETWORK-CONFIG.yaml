@@ -1,0 +1,19 @@
+document_id: SITE-BRAVO-NETWORK-CONFIG
+title: Site Bravo Network Configuration
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: BRAVO
+
+data:
+  site_id: BRAVO
+  vlans:
+    voice_vlan: 410
+    management_vlan: 12
+  subnets:
+    endpoint_subnet: 172.22.41.0/24

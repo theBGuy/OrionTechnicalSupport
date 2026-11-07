@@ -1,0 +1,20 @@
+document_id: SITE-ALPHA-NETWORK-CONFIG
+title: Site Alpha Network Configuration
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: ALPHA
+
+data:
+  site_id: ALPHA
+  vlans:
+    voice_vlan: 220
+    management_vlan: 40
+  subnets:
+    endpoint_subnet: 10.42.20.0/24
+    management_subnet: 10.42.40.0/24

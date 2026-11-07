@@ -1,0 +1,2 @@
+# Rendered artifacts are byte-exact (CRLF .eml bodies, binary PDFs).
+* -text

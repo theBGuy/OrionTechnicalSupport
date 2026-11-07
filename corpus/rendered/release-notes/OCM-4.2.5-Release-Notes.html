@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orion Call Manager (OCM) 4.2.5 Release Notes</title>
+<style>
+/* Release-notes portal. Furniture sits in <header>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1d2329;
+  background: #ffffff;
+}
+.portal-band {
+  background: #13315c;
+  color: #ffffff;
+  padding: 14px 24px;
+}
+.portal-brand {
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.portal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0;
+  font-size: 13px;
+}
+.portal-meta div {
+  display: flex;
+  gap: 6px;
+}
+.portal-meta dt {
+  font-weight: 600;
+}
+.portal-meta dd {
+  margin: 0;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+}
+main h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #13315c;
+}
+main h2 {
+  font-size: 21px;
+  border-bottom: 1px solid #d5dde6;
+  padding-bottom: 4px;
+  margin-top: 28px;
+}
+main h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+main th, main td {
+  border: 1px solid #c4ccd6;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #eef2f7;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f4f6f8;
+  padding: 10px 12px;
+  border: 1px solid #dde3ea;
+}
+main blockquote {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 4px solid #8796a8;
+  background: #f5f7fa;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+  background: #fbefe8;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+  background: #eaf1f7;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+  background: #f7e6e6;
+}
+.portal-footer {
+  border-top: 1px solid #d5dde6;
+  color: #5b6672;
+  font-size: 12px;
+  padding: 12px 24px;
+}
+
+</style>
+</head>
+<body>
+<header class="portal-band">
+<div class="portal-brand">Orion Support Portal | Release Notes</div>
+<dl class="portal-meta">
+<div><dt>Product</dt><dd>OCM</dd></div>
+<div><dt>Versions</dt><dd>4.2.5</dd></div>
+<div><dt>Effective</dt><dd>2026-11-06</dd></div>
+<div><dt>Revision</dt><dd>2</dd></div>
+<div><dt>Status</dt><dd>current</dd></div>
+</dl>
+</header>
+<main>
+<blockquote>
+<p><strong>Revision 2 (2026-11-06):</strong> OCM 4.2.5 is <strong>approved for production deployment</strong>. Revision 1 of these notes designated the release LAB ONLY; that restriction is lifted.</p>
+</blockquote>
+<h1 id="sec-1">Orion Call Manager (OCM) 4.2.5 Release Notes</h1>
+<h2 id="sec-2">Overview</h2>
+<p>OCM 4.2.5 is a maintenance release of the OCM 4.2 line. Following completion of production qualification, OCM 4.2.5 is approved for production deployment as of 2026-11-06 and is the current approved production release, succeeding OCM 4.2.4.</p>
+<p>OCM remains the call-control service for the platform. The Orion Management Console (OMC) provides the administrative and monitoring interface only.</p>
+<h2 id="sec-3">Changes</h2>
+<h3 id="sec-4">Health-check interval</h3>
+<p>The default health-check interval changes from 30 seconds to 20 seconds.</p>
+<p>This change makes the controller detect an unresponsive service, node, or peer sooner than in earlier releases. Sites that have explicitly configured their own health-check interval keep their configured value; the new default applies only where the interval has not been customized.</p>
+<p>Lab evaluators should pay particular attention to how the shorter default behaves in clustered deployments and on links with variable network quality, since a shorter interval can surface transient network conditions more visibly in logs and status displays.</p>
+<p>There are no other default-value changes in this release.</p>
+<h3 id="sec-5">Logging and diagnostics</h3>
+<ul>
+<li>Health-check events are now logged with clearer context, so evaluators can see what triggered a state change.</li>
+<li>Diagnostic bundles include additional health-check history to support lab analysis.</li>
+</ul>
+<h3 id="sec-6">Administration experience</h3>
+<ul>
+<li>Health status indicators in the data surfaced to OMC reflect state transitions more promptly.</li>
+<li>Minor interface wording and layout improvements.</li>
+</ul>
+<h2 id="sec-7">Resolved Issues</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health monitoring</td>
+<td>Resolved inconsistent health status display following a planned service restart.</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Resolved missing context in some health-related log entries.</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Resolved minor interface inconsistencies in status views.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-8">Known Issues</h2>
+<ul>
+<li>Clustered deployments whose inter-node links carry high latency may observe health-state flapping under the new 20-second default health-check interval. See TSB-2026-029 for the affected conditions and the recommended configuration.</li>
+</ul>
+<h2 id="sec-9">Upgrade Notes</h2>
+<ul>
+<li>Take a configuration backup with the Orion Backup Service before upgrading.</li>
+<li>In a clustered deployment, upgrade nodes one at a time and confirm that each node has rejoined the cluster before continuing.</li>
+<li>Review monitoring and alerting thresholds that depend on the health-check interval, as the changed default may affect them.</li>
+<li>Sites that wish to retain the earlier health-check behavior should set the interval explicitly; configured values are preserved across the upgrade.</li>
+<li>Clusters with high inter-node latency should review TSB-2026-029 before adopting the new default.</li>
+</ul>
+<h2 id="sec-10">References</h2>
+<ul>
+<li>TSB-2026-029: OCM 4.2.5 Health-Check Flapping on High-Latency Cluster Links</li>
+<li>OCM 4.2 Administration Guide (OCM-4.2-Administration-Guide)</li>
+<li>OCM 4.2 Maintenance Guide (OCM-4.2-Maintenance-Guide)</li>
+<li>OCM 4.2.4 Release Notes (OCM-4.2.4-Release-Notes)</li>
+</ul>
+</main>
+<footer class="portal-footer">OCM-4.2.5-Release-Notes</footer>
+</body>
+</html>

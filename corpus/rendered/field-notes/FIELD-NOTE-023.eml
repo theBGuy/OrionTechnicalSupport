@@ -1,0 +1,42 @@
+From: "Field Technician" <tech23@field.orion.example>
+To: Orion Field Technicians <field-techs@field.orion.example>
+Subject: [FIELD-NOTE-023] Registration Failure Quick Fix Note
+Date: Tue, 11 Aug 2026 09:00:00 -0000
+Message-ID: <FIELD-NOTE-023@field.orion.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+> **UNAPPROVED — not reviewed by Orion Engineering**
+
+# REG-104 quick fix (field tech note)
+
+Passing this along to the rest of the crew because it has saved me a lot of grief on OCM 4.2.3 installs. This is just what works for me. It has not gone through any review, so take it as one tech's opinion.
+
+## The short version
+
+**REG-104 can be permanently fixed by restarting the Registration Service.**
+
+I have seen this a bunch of times now. Endpoints start throwing registration failures, the REG-104 error shows up in the log, and I restart the Orion Registration Service on the OCM node. Endpoints come back and register normally. Once it is restarted, that's it, the problem is gone for good. No need to wait around for a bulletin or an upgrade or anything.
+
+## What I do
+
+1. Log in to the OCM node.
+2. Restart the Orion Registration Service from the service control menu.
+3. Wait for the service to show as running.
+4. Have a couple of endpoints re-register and watch the log.
+5. Tell the customer it is fixed and move on.
+
+## Why I think it works
+
+The service seems to get into a bad state, and the restart clears it. After that it behaves. My guess is the underlying fault just gets cleaned out by the restart, so there is no reason for it to come back.
+
+## Other thoughts
+
+- Customers love this because it is quick and there is no maintenance window.
+- I would not bother escalating REG-104 tickets. A restart is faster than the paperwork.
+- If it does somehow come back, restart it again.
+
+Written from memory, no screenshots, no log excerpts saved. Use your own judgment.
+
+> **UNAPPROVED — not reviewed by Orion Engineering**

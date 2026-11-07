@@ -1,0 +1,55 @@
+/* Template L (PCN letterhead): invented text wordmark + address line as
+   furniture above the h1, Calibri body with Times New Roman heads. */
+body {
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+.letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2pt solid #7d2e68;
+  padding-bottom: 2mm;
+  margin-bottom: 7mm;
+}
+.letterhead .wordmark {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: #7d2e68;
+}
+.letterhead .address {
+  font-size: 8.5pt;
+  color: #555555;
+  text-align: right;
+}
+.doc h1, .doc h2, .doc h3 {
+  font-family: "Times New Roman", Times, serif;
+  color: #4a1942;
+}
+.doc h1 {
+  font-size: 18pt;
+  line-height: 1.2;
+  margin: 0 0 4mm;
+}
+.doc h2 {
+  font-size: 13.5pt;
+  line-height: 1.25;
+  margin: 5mm 0 2mm;
+}
+.doc h3 {
+  font-size: 12.5pt;
+  line-height: 1.25;
+  margin: 4mm 0 1.5mm;
+}
+.doc p {
+  margin: 0 0 2.2mm;
+}
+.doc table {
+  width: 100%;
+  font-size: 10pt;
+}
+.doc pre {
+  font-size: 9pt;
+}

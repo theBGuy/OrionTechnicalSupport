@@ -1,0 +1,9 @@
+# Render-time (dev-only) toolchain for tools/corpus-render. Never installed into
+# the ai-worker runtime venv. Pins are the newest releases that support
+# Python 3.10 (PyMuPDF 2.x, Pillow 13 and numpy 2.3+ require 3.11+).
+playwright==1.64.1
+markdown-it-py==4.2.0
+PyMuPDF==1.28.2
+Pillow==12.3.0
+numpy==2.2.6
+PyYAML==6.0.3

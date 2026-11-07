@@ -1,0 +1,30 @@
+document_id: SITE-BRAVO-EQUIPMENT-INVENTORY
+title: Site Bravo Equipment Inventory
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: BRAVO
+
+data:
+  site_id: BRAVO
+  call_control:
+    - unit: OCM-B-01
+      product: OCM
+      role: primary
+  media_gateways:
+    - unit: GX-B-044
+      product: GX500
+      role: primary
+      serial: GXB-45-00210
+      psu_revision: B
+      psu_reference: PCN-2026-003
+      psu_replacement: not required
+  endpoints:
+    - group: EP9200 fleet
+      product: EP9200
+      management: single fleet, firmware level held in SITE-BRAVO-SOFTWARE-BASELINE

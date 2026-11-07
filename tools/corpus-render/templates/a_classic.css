@@ -1,0 +1,95 @@
+/* Template A (classic): single column 11pt serif, decorative title page and
+   linked table of contents, content opening on its own page with the h1. */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+.titlepage {
+  break-after: page;
+  page-break-after: always;
+  padding-top: 52mm;
+  text-align: center;
+}
+.titlepage .tp-brand {
+  font-size: 12pt;
+  color: #5b4a2e;
+  margin-bottom: 18mm;
+}
+.titlepage .tp-rule {
+  width: 60%;
+  margin: 0 auto 10mm;
+  border-top: 1.5pt solid #5b4a2e;
+}
+.titlepage .tp-title {
+  font-size: 26pt;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 12mm;
+}
+.titlepage .tp-line {
+  font-size: 12pt;
+  margin: 2.5mm 0;
+}
+.toc {
+  break-after: page;
+  page-break-after: always;
+}
+.toc .toc-label {
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 6mm;
+  padding-bottom: 2mm;
+  border-bottom: 1pt solid #5b4a2e;
+}
+.toc .toc-row a {
+  display: flex;
+  align-items: baseline;
+  color: inherit;
+  text-decoration: none;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+.toc .toc-row.lvl3 a {
+  padding-left: 7mm;
+}
+.toc .toc-text {
+  flex: 0 1 auto;
+}
+.toc .toc-leader {
+  flex: 1 1 auto;
+  margin: 0 2mm;
+  border-bottom: 0.75pt dotted #8a8a8a;
+}
+.toc .toc-page {
+  flex: 0 0 10mm;
+  text-align: right;
+}
+.doc h1 {
+  font-size: 22pt;
+  line-height: 1.2;
+  margin: 0 0 6mm;
+  color: #2c2416;
+}
+.doc h2 {
+  font-size: 15pt;
+  line-height: 1.25;
+  margin: 7mm 0 2.5mm;
+  color: #3d3220;
+}
+.doc h3 {
+  font-size: 13pt;
+  line-height: 1.25;
+  margin: 5mm 0 2mm;
+  color: #3d3220;
+}
+.doc p {
+  margin: 0 0 2.5mm;
+}
+.doc table {
+  width: 100%;
+  font-size: 10pt;
+}
+.doc pre {
+  font-size: 9pt;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orion EP9200 Endpoint Firmware 2.7.2 Release Notes</title>
+<style>
+/* Release-notes portal. Furniture sits in <header>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1d2329;
+  background: #ffffff;
+}
+.portal-band {
+  background: #13315c;
+  color: #ffffff;
+  padding: 14px 24px;
+}
+.portal-brand {
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.portal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0;
+  font-size: 13px;
+}
+.portal-meta div {
+  display: flex;
+  gap: 6px;
+}
+.portal-meta dt {
+  font-weight: 600;
+}
+.portal-meta dd {
+  margin: 0;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+}
+main h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #13315c;
+}
+main h2 {
+  font-size: 21px;
+  border-bottom: 1px solid #d5dde6;
+  padding-bottom: 4px;
+  margin-top: 28px;
+}
+main h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+main th, main td {
+  border: 1px solid #c4ccd6;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #eef2f7;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f4f6f8;
+  padding: 10px 12px;
+  border: 1px solid #dde3ea;
+}
+main blockquote {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 4px solid #8796a8;
+  background: #f5f7fa;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+  background: #fbefe8;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+  background: #eaf1f7;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+  background: #f7e6e6;
+}
+.portal-footer {
+  border-top: 1px solid #d5dde6;
+  color: #5b6672;
+  font-size: 12px;
+  padding: 12px 24px;
+}
+
+</style>
+</head>
+<body>
+<header class="portal-band">
+<div class="portal-brand">Orion Support Portal | Release Notes</div>
+<dl class="portal-meta">
+<div><dt>Product</dt><dd>EP9200</dd></div>
+<div><dt>Versions</dt><dd>2.7.2</dd></div>
+<div><dt>Effective</dt><dd>2026-05-25</dd></div>
+<div><dt>Revision</dt><dd>1</dd></div>
+<div><dt>Status</dt><dd>current</dd></div>
+</dl>
+</header>
+<main>
+<h1 id="sec-1">Orion EP9200 Endpoint Firmware 2.7.2 Release Notes</h1>
+<h2 id="sec-2">Overview</h2>
+<p>EP9200 firmware 2.7.2 is a corrective release for the Orion EP9200 desk communications endpoint. It resolves a display issue affecting endpoints that remain idle for extended periods, delivers the secure-boot certificate update package SBC-2026-A, and includes registration reliability improvements.</p>
+<p>Firmware 2.7.2 is an approved production release and is the current approved EP9200 firmware. Sites running firmware 2.7.1 are encouraged to upgrade. The firmware is intended for use with Orion Call Manager (OCM) 4.x.</p>
+<h2 id="sec-3">Changes</h2>
+<h3 id="sec-4">Secure-boot certificate update</h3>
+<p>Firmware 2.7.2 includes secure-boot certificate update package SBC-2026-A. This package refreshes the certificate material the endpoint uses to validate firmware during start-up. It is delivered as part of the firmware installation and requires no separate administrator action beyond completing the upgrade. See Product Correction Notice PCN-2026-007 for the full description of the update and its purpose.</p>
+<blockquote class="callout-note">
+<p><strong>Note:</strong> Allow the upgrade to run to completion. Do not power off an endpoint while the firmware installation is in progress, as an interrupted installation can delay completion of the certificate update.</p>
+</blockquote>
+<h3 id="sec-5">Registration reliability</h3>
+<ul>
+<li>General improvements to the endpoint registration process, so that endpoints establish and restore registration more dependably.</li>
+<li>Clearer on-screen and log feedback about registration progress and any reason a registration attempt did not complete.</li>
+<li>Refined reconnect handling after network or controller interruptions.</li>
+</ul>
+<h3 id="sec-6">Logging and diagnostics</h3>
+<ul>
+<li>Additional diagnostic detail for display and power-state events to support remote analysis.</li>
+<li>Clearer wording of on-screen status messages.</li>
+</ul>
+<h2 id="sec-7">Resolved Issues</h2>
+<h3 id="sec-8">GHOST-207: display ghosting after extended idle</h3>
+<p>Firmware 2.7.2 fixes the display ghosting issue (GHOST-207) in which a faint residual image could remain visible on the EP9200 screen after the endpoint had been idle for an extended period. The display now refreshes correctly after extended idle, and the residual image no longer appears.</p>
+<p>The permanent resolution is to upgrade to firmware 2.7.2. For the issue description and affected configuration, see Technical Support Bulletin TSB-2026-008.</p>
+<h3 id="sec-9">Other resolved issues</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Resolved inconsistent screen refresh when an endpoint resumed from an idle state.</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>Resolved intermittent delays in re-establishing registration after a network interruption.</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Resolved missing display-state information in some diagnostic summaries.</td>
+</tr>
+<tr>
+<td>User interface</td>
+<td>Resolved minor layout inconsistencies in status screens.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-10">Known Issues</h2>
+<p>None documented at release.</p>
+<h2 id="sec-11">Upgrade Notes</h2>
+<ul>
+<li>Firmware 2.7.2 supports OCM 4.x. Confirm your OCM version against the compatibility guidance in the EP9200 2.7 Administration Guide before upgrading endpoints.</li>
+<li>Schedule rollouts outside peak calling periods. Endpoints restart as part of the installation and are unavailable for calls until they have re-registered.</li>
+<li>For large deployments, stage the rollout in groups, confirming that each group of endpoints has registered successfully before continuing.</li>
+<li>Existing endpoint configuration carries forward. No configuration changes are required.</li>
+<li>After the upgrade, verify in the Orion Management Console (OMC) that endpoints show as registered and that the display appears normal after an idle period.</li>
+<li>Retain a record of which endpoints have received SBC-2026-A as part of your change documentation, in line with PCN-2026-007.</li>
+</ul>
+<h2 id="sec-12">References</h2>
+<ul>
+<li>TSB-2026-008: EP9200 display ghosting after extended idle</li>
+<li>PCN-2026-007: Secure-boot certificate update SBC-2026-A</li>
+<li>EP9200 2.7 Administration Guide (EP9200-2.7-Administration-Guide)</li>
+<li>EP9200 2.7 User Guide (EP9200-2.7-User-Guide)</li>
+</ul>
+</main>
+<footer class="portal-footer">EP9200-2.7.2-Release-Notes</footer>
+</body>
+</html>

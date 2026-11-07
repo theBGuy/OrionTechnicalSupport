@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Charlie Maintenance History</title>
+<style>
+/* Site wiki page. Furniture sits in <header>/<nav>/<footer>; every byte of
+   document content is inside <main>. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #222222;
+  background: #fbfbf8;
+}
+.wiki-header {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 20px;
+  background: #3e5641;
+  color: #f4f1de;
+}
+.wiki-brand {
+  font-weight: 700;
+  font-size: 16px;
+}
+.wiki-space {
+  font-size: 13px;
+}
+.wiki-breadcrumb {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: #556b58;
+  border-bottom: 1px solid #dcdcd2;
+}
+main {
+  max-width: 900px;
+  padding: 20px 28px;
+}
+main h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  color: #3e5641;
+}
+main h2 {
+  font-size: 19px;
+  margin-top: 26px;
+  color: #3e5641;
+}
+main h3 {
+  font-size: 16px;
+}
+main table {
+  border-collapse: collapse;
+}
+main th, main td {
+  border: 1px solid #c9c9bd;
+  padding: 5px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+main th {
+  background: #ecebe2;
+}
+main code, main pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+main pre {
+  white-space: pre-wrap;
+  background: #f0efe8;
+  padding: 10px 12px;
+}
+main blockquote {
+  margin: 12px 0;
+  padding: 6px 12px;
+  border-left: 4px solid #9aa79b;
+  background: #f1f2ec;
+}
+main blockquote.callout-warning {
+  border-left-color: #b4532a;
+}
+main blockquote.callout-note {
+  border-left-color: #2f6690;
+}
+main blockquote.status-banner {
+  border: 2px solid #7a1f1f;
+}
+.wiki-footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  color: #6b6b60;
+  border-top: 1px solid #dcdcd2;
+}
+
+</style>
+</head>
+<body>
+<header class="wiki-header">
+<div class="wiki-brand">Orion DMS</div>
+<div class="wiki-space">Site Wiki</div>
+</header>
+<nav class="wiki-breadcrumb" aria-label="Breadcrumb">Orion DMS › Sites › CHARLIE</nav>
+<main>
+<h1 id="sec-1">Site Charlie Maintenance History</h1>
+<p>Completed maintenance windows for Site Charlie, oldest first.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Window</th>
+<th>Work performed</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-04-14</td>
+<td>Change window (CR-C-031)</td>
+<td>OCM upgrade on OCM-C-01; backup verification before the upgrade and log review after cutover</td>
+<td>Completed</td>
+</tr>
+<tr>
+<td>2025-09-22</td>
+<td>Baseline freeze (CR-C-040)</td>
+<td>Baseline recorded under WAIVER-C-012; configuration backup verified</td>
+<td>Completed</td>
+</tr>
+<tr>
+<td>2025-10-12</td>
+<td>Scheduled maintenance</td>
+<td>PCN-2025-011 memory retention clip inspection on GX-C-009</td>
+<td>Completed; see below</td>
+</tr>
+<tr>
+<td>2026-02-09</td>
+<td>Scheduled maintenance</td>
+<td>Routine log review, backup verification, and gateway filter cleaning</td>
+<td>Completed</td>
+</tr>
+<tr>
+<td>2026-07-13</td>
+<td>Scheduled maintenance</td>
+<td>Routine log review, backup verification, and gateway filter cleaning</td>
+<td>Completed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-2">Window Detail</h2>
+<h3 id="sec-3">2025-10-12 - PCN-2025-011 clip inspection</h3>
+<p>The memory retention clip inspection required by PCN-2025-011 was performed on <strong>GX-C-009</strong> (serial GXA-29-00118). The memory module was <strong>reseated</strong> and the inspection <strong>passed</strong>.</p>
+<h3 id="sec-4">Routine windows</h3>
+<p>The routine windows follow the standard checklist: review audit and system logs on the OCM node, verify that the most recent scheduled backup is restorable, clean the gateway filters, and confirm the gateway reports healthy status. No findings were recorded.</p>
+<h3 id="sec-5">Change windows</h3>
+<p>The 2025-04-14 and 2025-09-22 windows relate to CR-C-031 and CR-C-040 respectively. See SITE-CHARLIE-CHANGE-LOG for the change descriptions.</p>
+</main>
+<footer class="wiki-footer">SITE-CHARLIE-MAINTENANCE-HISTORY · rev 1 · effective 2026-10-01 · current</footer>
+</body>
+</html>

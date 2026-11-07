@@ -1,0 +1,32 @@
+document_id: SITE-ALPHA-SOFTWARE-BASELINE
+title: Site Alpha Software Baseline
+document_type: approved_site_configuration
+product: null
+applicable_versions: []
+revision: "1"
+effective_date: 2026-10-01
+status: current
+superseded_by: null
+authority_level: 80
+site_scope: ALPHA
+
+data:
+  site_id: ALPHA
+  ocm:
+    version: "4.2.3"
+    nodes:
+      - OCM-A-01
+      - OCM-A-02
+  gx500:
+    firmware: "4.2"
+    units:
+      - GX-A-017
+      - GX-A-018
+  ep9200:
+    firmware: "2.7.1"
+    scope: EP9200 fleet
+  pending_changes:
+    - change_id: CR-A-118
+      status: APPROVED, PENDING
+      description: OCM upgrade 4.2.3 -> 4.2.4
+      scheduled: 2026-12-10 maintenance window
