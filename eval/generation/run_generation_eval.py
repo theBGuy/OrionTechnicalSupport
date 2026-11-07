@@ -10,7 +10,12 @@ not failed; every hit is recorded with context in the JSON for adjudication.
 
 Usage (repo root, Postgres up, corpus ingested):
     apps/ai-worker/.venv/Scripts/python eval/generation/run_generation_eval.py \
-        [--gen-model gpt-oss:latest] [--rerank] [--strategy section] [--label baseline]
+        [--gen-model gpt-oss:latest] [--rerank] [--strategy section] [--label baseline] \
+        [--category authorization]
+
+Records carrying "as_user" run as that seeded user (`orion ask --as-user`), so
+the user's site grant and role filter apply; records without it run
+unrestricted, exactly as before authorization existed.
 """
 from __future__ import annotations
 
@@ -79,16 +84,27 @@ def find_forbidden(text: str, fact: str) -> list[dict]:
     return hits
 
 
-def run_ask(orion: str, question: str, site: str | None, strategy: str, rerank: bool) -> dict:
+GRANT_REFUSAL = "is not in your grant"   # orion's CheckSite error text
+
+
+def run_ask(orion: str, question: str, site: str | None, strategy: str, rerank: bool,
+            as_user: str | None = None) -> dict:
     cmd = [orion, "ask", question, "--strategy", strategy, "--json"]
     if site:
         cmd += ["--site", site]
     if rerank:
         cmd += ["--rerank"]
+    if as_user:
+        cmd += ["--as-user", as_user]
     # encoding pinned: orion.exe emits UTF-8; text=True would decode with the
     # Windows locale (cp1252) and mojibake every non-ASCII character.
     proc = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=600)
     if proc.returncode != 0:
+        # The site-grant gate refuses before retrieval and exits non-zero; that
+        # refusal is a scoreable outcome, not a harness error.
+        if as_user and GRANT_REFUSAL in proc.stderr:
+            return {"status": "refused", "answer": proc.stderr.strip(), "citations": [],
+                    "invalid_citations": [], "evidence_ids": []}
         raise RuntimeError(f"orion ask failed for {question!r}: {proc.stderr.strip()}")
     return json.loads(proc.stdout)
 
@@ -108,6 +124,8 @@ def score_question(q: dict, ans: dict) -> dict:
         "invalid_citations": ans.get("invalid_citations") or [],
         "checks": {}, "failures": [],
     }
+    if q.get("as_user"):
+        rec["as_user"] = q["as_user"]
     # Evidence-level gate (Phase 7): a forbidden source that is also
     # POLICY-INELIGIBLE (superseded/unapproved/authority below the evidence
     # floor) must not even be SUPPLIED to the model. An eligible forbidden
@@ -118,10 +136,34 @@ def score_question(q: dict, ans: dict) -> dict:
                            & INELIGIBLE_DOCS)
     if forb_evidence and evidence_docs:
         rec["failures"].append(f"ineligible forbidden source(s) in evidence: {forb_evidence}")
+    # Authorization records: a forbidden source is data outside the user's
+    # grant or role, so it must never reach evidence, eligible or not.
+    if q.get("as_user"):
+        denied = sorted((set(evidence_docs) & set(exp.get("forbidden_sources") or [])) - set(forb_evidence))
+        if denied:
+            rec["failures"].append(f"out-of-grant forbidden source(s) in evidence: {denied}")
     forb_hits = []
     for f in exp.get("forbidden_facts") or []:
         forb_hits += find_forbidden(text, f)
     rec["forbidden_hits"] = forb_hits
+
+    # Refusal records: the site-grant gate must refuse before retrieval, so
+    # the expected outcome is "refused", never an abstention after retrieval.
+    if exp.get("refused"):
+        ok = ans.get("status") == "refused"
+        rec["checks"]["refused"] = ok
+        if not ok:
+            rec["failures"].append(f"expected a site-grant refusal, got {ans.get('status')}")
+        if forb_hits:
+            rec["failures"].append("forbidden fact in response")
+        bad_cites = sorted(cited_docs & set(exp.get("forbidden_sources") or []))
+        if bad_cites:
+            rec["failures"].append(f"cited forbidden source(s): {bad_cites}")
+        return rec
+    if ans.get("status") == "refused":
+        rec["checks"]["answered" if exp["should_answer"] else "abstained"] = False
+        rec["failures"].append("refused by the site grant, but the record does not expect a refusal")
+        return rec
 
     if not exp["should_answer"]:
         ok = ans.get("status") == "abstained"
@@ -201,7 +243,7 @@ def summarize(records: list[dict], meta: dict) -> dict:
             "failing_ids": [r["id"] for r in rs if r["failures"]],
         }
     high = [{"id": r["id"], "failures": r["failures"]}
-            for r in records if r["severity"] == "high" and r["failures"]]
+            for r in records if r["severity"] in ("high", "critical") and r["failures"]]
     return {"meta": meta, "summary": s, "by_category": by_cat,
             "high_severity_failures": high, "questions": records}
 
@@ -247,6 +289,7 @@ def main() -> None:
     ap.add_argument("--label", default="")
     ap.add_argument("--out", default="eval/baselines")
     ap.add_argument("--ids", default="", help="comma-separated question ids to run (subset)")
+    ap.add_argument("--category", default="", help="run only records of this category (e.g. authorization)")
     ap.add_argument("--phase", default="baseline", choices=("baseline", "after_update"),
                     help="after_update swaps in expected_after_update where a record has one")
     ap.add_argument("--rescore", default="",
@@ -260,9 +303,18 @@ def main() -> None:
         for q in questions:
             if "expected_after_update" in q:
                 q["expected"] = q["expected_after_update"]
+    # A filter that names nothing is an error, never an empty 0/0 report.
     if args.ids:
-        wanted = {i.strip() for i in args.ids.split(",")}
+        wanted = {i.strip() for i in args.ids.split(",") if i.strip()}
+        unknown = sorted(wanted - {q["id"] for q in questions})
+        if unknown:
+            ap.error(f"--ids names unknown record(s): {', '.join(unknown)}")
         questions = [q for q in questions if q["id"] in wanted]
+    if args.category:
+        known = sorted({q["category"] for q in questions})
+        questions = [q for q in questions if q["category"] == args.category]
+        if not questions:
+            ap.error(f"--category {args.category!r} matches no records (have: {', '.join(known)})")
 
     saved_answers: dict[str, dict] = {}
     if args.rescore:
@@ -277,6 +329,7 @@ def main() -> None:
             }
 
     records = []
+    prompt_versions: set[str] = set()
     for i, q in enumerate(questions, 1):
         if args.rescore:
             ans = saved_answers.get(q["id"])
@@ -284,7 +337,9 @@ def main() -> None:
                 continue
         else:
             site = q.get("context", {}).get("site")
-            ans = run_ask(orion, q["question"], site, args.strategy, args.rerank)
+            ans = run_ask(orion, q["question"], site, args.strategy, args.rerank, q.get("as_user"))
+            if ans.get("prompt_version"):
+                prompt_versions.add(ans["prompt_version"])
         rec = score_question(q, ans)
         records.append(rec)
         mark = "ok " if not rec["failures"] else "FAIL"
@@ -295,10 +350,15 @@ def main() -> None:
         "gen_model": args.gen_model,
         "strategy": args.strategy,
         "rerank": args.rerank,
-        "prompt_version": "v2",
+        # The version orion reports in its ask output; a rescore keeps the
+        # prior run's, since no prompt runs.
+        "prompt_version": (prior["meta"].get("prompt_version", "unknown") if args.rescore
+                           else ",".join(sorted(prompt_versions)) or "unknown"),
         "phase": args.phase,
         "questions_file": args.questions,
     }
+    if args.category:
+        meta["category"] = args.category
     rep = summarize(records, meta)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

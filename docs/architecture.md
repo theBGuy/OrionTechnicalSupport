@@ -134,6 +134,33 @@ semantic relevance still ranks — but it gates evidence eligibility and settles
 conflicts (an unapproved note never overrides a TSB). Superseded documents are
 ineligible as authoritative evidence regardless of authority.
 
+## Identity & authorization
+
+Local users (`users` table, argon2id password hashes) with a role and a site
+grant; the console authenticates with `POST /api/login`, which sets an
+HttpOnly cookie whose random token is stored only as a SHA-256 hash in
+`sessions` (7-day fixed expiry; logout and `user disable` revoke rows). Every
+data endpoint resolves the session to a `store.Viewer` — there is no
+unauthenticated HTTP path — and authorization is structural, in the same
+places site scoping already lives:
+
+- **Site grant** (handler gate): a requested site outside the viewer's
+  `allowed_sites` is refused with 403 before any retrieval; `/api/meta`
+  returns only the granted sites, so the UI cannot offer an ungrantable scope.
+- **Role class filter** (SQL `WHERE`, every retrieval arm plus evidence and
+  document fetches): technicians never see `status = unapproved` documents or
+  field notes; engineer and admin see every class; superseded/archived stay
+  visible to all roles so their status can be described. The filter fails
+  closed for unknown roles.
+- **Nil viewer = evaluator god-mode**: the bare CLI runs unrestricted (that is
+  what the eval harness baselines), while `--as-user <name>` applies the same
+  Viewer the HTTP path derives from a session — the `authorization` eval
+  category (RAG-101..111) is measured through it, including a scoreable
+  grant-refusal record.
+
+The LLM never participates in authorization: filters act before ranking, and
+authorization fields are never merely passed to the model.
+
 ## Audit trail
 
 Every query records: query_id, timestamp, user/site, question, retrieval

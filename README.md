@@ -19,7 +19,7 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 |---|---|
 | `corpus/raw/` | The knowledge corpus the RAG system ingests: manuals, release notes, TSBs, PCNs, field notes, per-site documents. Markdown with canonical YAML front-matter. |
 | `ground_truth/` | The evaluator's answer key (products, versions, issues, TSBs, PCNs, sites, authority model, document manifest). **The RAG system must never read this directory.** |
-| `eval/` | `questions.jsonl` — 100 questions across 10 categories; schema in [eval/README.md](eval/README.md). |
+| `eval/` | `questions.jsonl` — 111 questions across 11 categories; schema in [eval/README.md](eval/README.md). |
 | `docs/` | Architecture, authoring contract, roadmap, update scenario. |
 | `apps/` | Go API (`orion` CLI + HTTP server), Python ai-worker, React web console (`apps/web`). |
 
@@ -44,7 +44,7 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 
 ## Status
 
-- [x] **Phase 1 — Corpus**: ground truth, 53 corpus documents, 100 eval questions
+- [x] **Phase 1 — Corpus**: ground truth, 53 corpus documents, 100 eval questions (now 111 — see Auth & roles)
 - [x] **Phase 2 — Search only**: hybrid FTS + vector + identifier retrieval with RRF, site scoping in SQL, audit trail, `orion` CLI
 - [x] **Phase 3 — Retrieval evaluation**: baseline Recall@10 = 1.00, MRR 0.75, zero site leakage ([eval/baselines/](eval/baselines/))
 - [x] **Phase 4 — Reranking**: LLM listwise reranker, kept as opt-in `--rerank` (R@5 0.90→0.96, MRR 0.750→0.802, ~30 s/query)
@@ -53,6 +53,7 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 - [x] **Phase 7 — Security**: evidence gating + authority floor + site-context injection; 82/100 clean, 0 injections, superseded/adversarial/site categories 10/10
 - [x] **Phase 8 — Document updates**: corpus v2 applied and regression-tested — 83/100, only the flip records changed ([docs/update-scenario.md](docs/update-scenario.md))
 - [x] **Phase 9 — Offline packaging**: self-contained 174 MB artifact with SBOM + checksums, offline install verified ([deploy/offline/](deploy/offline/))
+- [x] **Auth & roles**: local users (argon2id) + cookie sessions, site grants (403) and a technician/engineer/admin class filter in the same SQL layer as site scoping; `authorization` eval category 11/11 clean, enforcement-off mutation probe fails 3 records
 
 All nine phases have a working baseline. [docs/roadmap.md](docs/roadmap.md)
 holds per-phase numbers and the queued improvement levers (cross-encoder
@@ -83,10 +84,26 @@ apps/ai-worker/.venv/Scripts/python eval/retrieval/run_retrieval_eval.py
 # 6. Ask (grounded generation with validated citations)
 ./apps/api/orion.exe ask "What should I do when REG-104 occurs?" --site ALPHA
 
-# 7. Web console (Go API on :8787, Vite dev server proxies /api to it)
+# 7. Users and authorization (migration 0004 seeds demo users)
+./apps/api/orion.exe user list
+./apps/api/orion.exe ask "What VLAN does Site Alpha use for voice?" --as-user bob.tech   # abstains: BRAVO grant
+apps/ai-worker/.venv/Scripts/python eval/generation/run_generation_eval.py --category authorization
+
+# 8. Web console (Go API on :8787, Vite dev server proxies /api to it)
 ./apps/api/orion.exe serve &
 cd apps/web && npm install && npm run dev   # open http://localhost:5173
 ```
+
+The console requires sign-in. Demo accounts (password `orion-<site|role>-1`):
+`alice.tech`/`bob.tech`/`carol.tech` (technicians for ALPHA/BRAVO/CHARLIE),
+`erin.eng` (engineer, all sites), `admin`. A user's identity drives everything
+server-side: the site picker offers only that user's grant, requests outside it
+are refused (403), and technicians never see unapproved documents or field
+notes — the filter lives in the same SQL `WHERE` as site scoping, never in the
+client or the prompt. Manage accounts with `orion user add|list|disable|enable`
+(CLI only; sessions are cookies backed by Postgres, argon2id password hashes —
+note each login attempt costs 64 MiB of argon2 work, fine locally, a
+rate-limiting TODO for anything shared).
 
 The console has Ask and Search tabs with a shared header for site scope,
 chunking strategy, and the opt-in reranker. Every answer shows its status

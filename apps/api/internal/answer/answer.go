@@ -76,7 +76,9 @@ type Answerer struct {
 	GenModel string
 }
 
-func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*Answer, error) {
+// Ask runs as viewer; a nil viewer is unrestricted (see store.Viewer). The
+// caller has already enforced the viewer's site grant.
+func (a *Answerer) Ask(ctx context.Context, viewer *store.Viewer, question, strategy, site string) (*Answer, error) {
 	ans := &Answer{
 		Question: question, Site: site, Strategy: strategy,
 		Models:        map[string]string{"embed": a.Pipeline.EmbedModel, "generation": a.GenModel},
@@ -87,7 +89,7 @@ func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*A
 	}
 
 	// Fetch the full fused set (topN 0), gate eligibility, then take the top 8.
-	resp, err := a.Pipeline.Search(ctx, question, strategy, site, 0)
+	resp, err := a.Pipeline.Search(ctx, viewer, question, strategy, site, 0)
 	if err != nil {
 		return nil, err
 	}
@@ -105,10 +107,10 @@ func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*A
 	if len(chunkIDs) == 0 {
 		ans.Status = "abstained"
 		ans.Text = "The approved documentation available to this query contains no information on this question."
-		return ans, a.audit(ctx, ans, resp)
+		return ans, a.audit(ctx, viewer, ans, resp)
 	}
 
-	evidence, err := a.Store.GetChunks(ctx, strategy, chunkIDs)
+	evidence, err := a.Store.GetChunks(ctx, viewer, strategy, chunkIDs)
 	if err != nil {
 		return nil, err
 	}
@@ -139,7 +141,7 @@ func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*A
 		ans.Status = "abstained"
 		ans.Text = "Generation failed to produce a valid structured response."
 		ans.Warnings = append(ans.Warnings, "model output unparseable: "+perr.Error())
-		return ans, a.audit(ctx, ans, resp)
+		return ans, a.audit(ctx, viewer, ans, resp)
 	}
 
 	ans.Text = parsed.Answer
@@ -159,7 +161,7 @@ func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*A
 	default:
 		ans.Status = "answered"
 	}
-	return ans, a.audit(ctx, ans, resp)
+	return ans, a.audit(ctx, viewer, ans, resp)
 }
 
 // selectEvidence applies the Phase 7 eligibility policy to the fused ranking:
@@ -280,7 +282,7 @@ func validateCitations(cits []Citation, evidence []store.EvidenceChunk) (valid, 
 	return valid, invalid, warnings
 }
 
-func (a *Answerer) audit(ctx context.Context, ans *Answer, resp *search.Response) error {
+func (a *Answerer) audit(ctx context.Context, viewer *store.Viewer, ans *Answer, resp *search.Response) error {
 	// The audit table already stores the retrieval IDs in their own columns;
 	// don't duplicate snippet-heavy rows inside the response JSON.
 	auditAns := *ans
@@ -290,7 +292,7 @@ func (a *Answerer) audit(ctx context.Context, ans *Answer, resp *search.Response
 		return err
 	}
 	return a.Store.InsertAudit(ctx, store.AuditRecord{
-		Site: ans.Site, Question: "[ask] " + ans.Question, Strategy: ans.Strategy,
+		Username: viewer.Name(), Site: ans.Site, Question: "[ask] " + ans.Question, Strategy: ans.Strategy,
 		EvidenceIDs: ans.EvidenceIDs, GenModel: a.GenModel, PromptVersion: PromptVersion,
 		ResponseJSON: string(respJSON), EmbedModel: a.Pipeline.EmbedModel,
 		RerankModel: ans.Models["rerank"], LatencyMS: ans.LatencyMS,

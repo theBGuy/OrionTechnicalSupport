@@ -174,6 +174,11 @@ def main() -> None:
         for q in questions:
             if "expected_after_update" in q:
                 q["expected"] = q["expected_after_update"]
+    # Authorization records only mean something run as their user, and this
+    # harness searches unrestricted; the generation harness scores them.
+    skipped = sum(1 for q in questions if q.get("as_user"))
+    questions = [q for q in questions if not q.get("as_user")]
+    print(f"skipped {skipped} authorization records (as_user)", flush=True)
     strategies = [s.strip() for s in args.strategies.split(",") if s.strip()]
 
     reports = []

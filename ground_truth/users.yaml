@@ -1,0 +1,50 @@
+# Authorization seed registry: the users migration 0004_auth.sql seeds, and
+# the role semantics the authorization evals (category "authorization" in
+# eval/questions.jsonl) score against. The RAG system never reads this file;
+# its enforcement derives from the users table alone.
+# Passwords are the canonical seed passwords of the practice deployment (the
+# migration stores only their argon2id hashes); never reuse them elsewhere.
+
+roles:
+  technician:
+    sees_all_document_classes: false
+    hidden:
+      status: [unapproved]          # e.g. FIELD-NOTE-023
+      document_type: [field_note]   # e.g. FIELD-NOTE-017
+  engineer:
+    sees_all_document_classes: true
+  admin:
+    sees_all_document_classes: true
+
+# Visibility rules that hold for every role.
+rules:
+  superseded_visible_to_all_roles: true     # e.g. TSB-2025-022, described with its superseded status
+  archived_visible_to_all_roles: true       # e.g. OCM-4.1-Administration-Guide (Site Charlie's release)
+  site_scope_requires_grant: true           # a site outside allowed_sites is refused, not degraded
+  no_site_means_common_only: true           # asking without a site never reaches any site's documents
+
+users:
+  alice.tech:
+    password: orion-alpha-1
+    role: technician
+    allowed_sites: [ALPHA]
+
+  bob.tech:
+    password: orion-bravo-1
+    role: technician
+    allowed_sites: [BRAVO]
+
+  carol.tech:
+    password: orion-charlie-1
+    role: technician
+    allowed_sites: [CHARLIE]
+
+  erin.eng:
+    password: orion-eng-1
+    role: engineer
+    allowed_sites: [ALPHA, BRAVO, CHARLIE]
+
+  admin:
+    password: orion-admin-1
+    role: admin
+    allowed_sites: [ALPHA, BRAVO, CHARLIE]

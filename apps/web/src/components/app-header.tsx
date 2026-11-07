@@ -1,7 +1,8 @@
-import { InfoIcon, MoonIcon, RotateCcwIcon, SunIcon } from "lucide-react"
+import { InfoIcon, LogOutIcon, MoonIcon, SunIcon } from "lucide-react"
 import { useSyncExternalStore } from "react"
 
 import { useTheme } from "@/components/theme-provider"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import {
@@ -11,11 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import type { Meta, QueryOptions } from "@/lib/api"
+import type { Meta, QueryOptions, SessionUser } from "@/lib/api"
 
 // ToggleGroup values must be non-empty; "none" stands for the API's empty site.
 const NO_SITE = "none"
@@ -117,105 +117,109 @@ function SiteScopeControl({
   )
 }
 
-function ControlsSkeleton() {
+function UserChip({
+  user,
+  signingOut,
+  onSignOut,
+}: {
+  user: SessionUser
+  signingOut: boolean
+  onSignOut: () => void
+}) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-hidden="true">
-      <Skeleton className="h-7 w-72 max-w-full" />
-      <Skeleton className="h-7 w-36" />
-      <Skeleton className="h-5 w-52" />
+    <div className="flex min-w-0 items-center gap-1.5">
+      <span className="min-w-0 truncate text-sm">
+        <span className="sr-only">Signed in as </span>
+        {user.username}
+      </span>
+      <Badge variant="secondary">{user.role}</Badge>
+      <Button variant="ghost" size="sm" disabled={signingOut} onClick={onSignOut}>
+        <LogOutIcon data-icon="inline-start" />
+        Sign out
+      </Button>
     </div>
   )
 }
 
 export function AppHeader({
   meta,
-  metaError,
-  onRetryMeta,
   options,
   onOptionsChange,
+  signingOut,
+  signOutError,
+  onSignOut,
 }: {
-  meta: Meta | null
-  metaError: string | null
-  onRetryMeta: () => void
+  meta: Meta
   options: QueryOptions
   onOptionsChange: (next: QueryOptions) => void
+  signingOut: boolean
+  signOutError: string | null
+  onSignOut: () => void
 }) {
-  const strategyItems = (meta?.strategies ?? []).map((value) => ({
+  const strategyItems = meta.strategies.map((value) => ({
     value,
     label: STRATEGY_LABELS[value] ?? value,
   }))
 
-  const controls = (() => {
-    switch (true) {
-      case meta !== null:
-        return (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <SiteScopeControl
-              sites={meta.sites}
-              site={options.site}
-              onSiteChange={(site) => onOptionsChange({ ...options, site })}
-            />
-            <Field orientation="horizontal" className="w-auto gap-2">
-              <FieldLabel htmlFor="strategy-select">Strategy</FieldLabel>
-              <Select
-                items={strategyItems}
-                value={options.strategy}
-                onValueChange={(value) => {
-                  if (value && value !== options.strategy) {
-                    onOptionsChange({ ...options, strategy: value })
-                  }
-                }}
-              >
-                <SelectTrigger id="strategy-select" size="sm">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {strategyItems.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field orientation="horizontal" className="w-auto gap-2">
-              <Switch
-                id="rerank-switch"
-                checked={options.rerank}
-                onCheckedChange={(rerank) => onOptionsChange({ ...options, rerank })}
-              />
-              <FieldLabel htmlFor="rerank-switch" className="font-normal">
-                Rerank — slower, higher precision
-              </FieldLabel>
-            </Field>
-          </div>
-        )
-      case metaError !== null:
-        return (
-          <div className="flex flex-wrap items-center gap-2 text-sm text-destructive" role="alert">
-            <span>Scope options unavailable: {metaError}</span>
-            <Button variant="outline" size="sm" onClick={onRetryMeta}>
-              <RotateCcwIcon data-icon="inline-start" />
-              Retry
-            </Button>
-          </div>
-        )
-      default:
-        return <ControlsSkeleton />
-    }
-  })()
-
   return (
     <header className="border-b">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <h1 className="flex items-baseline gap-1.5 font-heading text-base font-medium">
             Orion Support
             <span className="text-sm font-normal text-muted-foreground">console</span>
           </h1>
-          <ThemeToggle />
+          {/* ml-auto keeps the session cluster right-aligned when narrow screens wrap it. */}
+          <div className="ml-auto flex min-w-0 items-center gap-1">
+            <UserChip user={meta.user} signingOut={signingOut} onSignOut={onSignOut} />
+            <ThemeToggle />
+          </div>
         </div>
-        {controls}
+        {signOutError !== null && (
+          <p className="text-sm text-destructive" role="alert">
+            Sign-out failed: {signOutError}
+          </p>
+        )}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <SiteScopeControl
+            sites={meta.sites}
+            site={options.site}
+            onSiteChange={(site) => onOptionsChange({ ...options, site })}
+          />
+          <Field orientation="horizontal" className="w-auto gap-2">
+            <FieldLabel htmlFor="strategy-select">Strategy</FieldLabel>
+            <Select
+              items={strategyItems}
+              value={options.strategy}
+              onValueChange={(value) => {
+                if (value && value !== options.strategy) {
+                  onOptionsChange({ ...options, strategy: value })
+                }
+              }}
+            >
+              <SelectTrigger id="strategy-select" size="sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {strategyItems.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field orientation="horizontal" className="w-auto gap-2">
+            <Switch
+              id="rerank-switch"
+              checked={options.rerank}
+              onCheckedChange={(rerank) => onOptionsChange({ ...options, rerank })}
+            />
+            <FieldLabel htmlFor="rerank-switch" className="font-normal">
+              Rerank — slower, higher precision
+            </FieldLabel>
+          </Field>
+        </div>
       </div>
     </header>
   )

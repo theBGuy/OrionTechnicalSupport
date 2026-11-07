@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"text/tabwriter"
 	"time"
 
 	"orion-support/api/internal/aimodel"
@@ -41,6 +42,8 @@ func main() {
 		err = runSearch(ctx, cfg, os.Args[2:])
 	case "ask":
 		err = runAsk(ctx, cfg, os.Args[2:])
+	case "user":
+		err = runUser(ctx, cfg, os.Args[2:])
 	case "serve":
 		cancel() // the server manages its own lifetime, not the CLI timeout
 		err = runServe(cfg, os.Args[2:])
@@ -57,8 +60,11 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   orion migrate [--dir migrations]
-  orion search <query> [--site SITE] [--strategy section] [--k 10] [--rerank] [--json] [--docs]
-  orion ask <question> [--site SITE] [--strategy section] [--rerank] [--json]
+  orion search <query> [--site SITE] [--strategy section] [--k 10] [--rerank] [--json] [--docs] [--as-user USER]
+  orion ask <question> [--site SITE] [--strategy section] [--rerank] [--json] [--as-user USER]
+  orion user add <username> --role technician|engineer|admin --password <p> [--sites A,B]
+  orion user list
+  orion user disable|enable <username>
   orion serve [--addr :8787]`)
 }
 
@@ -93,6 +99,7 @@ func runSearch(ctx context.Context, cfg config.Config, args []string) error {
 	rerank := fs.Bool("rerank", false, "apply the LLM reranker to the fused candidates")
 	asJSON := fs.Bool("json", false, "machine-readable output (used by the eval harness)")
 	byDocs := fs.Bool("docs", false, "roll results up to unique documents")
+	asUser := fs.String("as-user", "", "run as this user (site grant + role filter); empty = unrestricted")
 
 	// Accept the query either before or after the flags.
 	var query string
@@ -115,8 +122,13 @@ func runSearch(ctx context.Context, cfg config.Config, args []string) error {
 	}
 	defer st.Close()
 
+	scope := strings.ToUpper(*site)
+	viewer, err := viewerFor(ctx, st, *asUser, scope)
+	if err != nil {
+		return err
+	}
 	p := newPipeline(st, cfg, *rerank)
-	resp, err := p.Search(ctx, query, *strategy, strings.ToUpper(*site), *topN)
+	resp, err := p.Search(ctx, viewer, query, *strategy, scope, *topN)
 	if err != nil {
 		return err
 	}
@@ -175,6 +187,7 @@ func runAsk(ctx context.Context, cfg config.Config, args []string) error {
 	strategy := fs.String("strategy", "section", "chunking strategy: fixed|section|semantic")
 	rerank := fs.Bool("rerank", false, "apply the LLM reranker before selecting evidence")
 	asJSON := fs.Bool("json", false, "machine-readable output (used by the eval harness)")
+	asUser := fs.String("as-user", "", "run as this user (site grant + role filter); empty = unrestricted")
 
 	var question string
 	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
@@ -196,6 +209,11 @@ func runAsk(ctx context.Context, cfg config.Config, args []string) error {
 	}
 	defer st.Close()
 
+	scope := strings.ToUpper(*site)
+	viewer, err := viewerFor(ctx, st, *asUser, scope)
+	if err != nil {
+		return err
+	}
 	client := aimodel.NewOpenAIClient(cfg.AIBaseURL, cfg.EmbedModel)
 	a := &answer.Answerer{
 		Store:    st,
@@ -203,7 +221,7 @@ func runAsk(ctx context.Context, cfg config.Config, args []string) error {
 		Gen:      client,
 		GenModel: cfg.GenModel,
 	}
-	ans, err := a.Ask(ctx, question, *strategy, strings.ToUpper(*site))
+	ans, err := a.Ask(ctx, viewer, question, *strategy, scope)
 	if err != nil {
 		return err
 	}
@@ -223,6 +241,120 @@ func runAsk(ctx context.Context, cfg config.Config, args []string) error {
 		fmt.Println("warning:", w)
 	}
 	return nil
+}
+
+// viewerFor resolves --as-user and enforces that user's site grant. An empty
+// username returns the nil (unrestricted) Viewer, so runs without the flag
+// behave exactly as they did before authorization existed.
+func viewerFor(ctx context.Context, st *store.Store, username, site string) (*store.Viewer, error) {
+	if username == "" {
+		return nil, nil
+	}
+	u, err := st.GetUser(ctx, username)
+	if err != nil {
+		return nil, err
+	}
+	if u.Disabled {
+		return nil, fmt.Errorf("user %q is disabled", username)
+	}
+	v := u.Viewer()
+	if err := v.CheckSite(site); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+// runUser is the only user-management surface: there are deliberately no
+// admin HTTP endpoints. The password is a flag because stdin prompting can't
+// be driven by the eval harness.
+func runUser(ctx context.Context, cfg config.Config, args []string) error {
+	if len(args) == 0 {
+		return fmt.Errorf("user: subcommand required (add|list|disable|enable)")
+	}
+	sub, args := args[0], args[1:]
+	switch sub {
+	case "add", "list", "disable", "enable":
+	default:
+		return fmt.Errorf("user: unknown subcommand %q (add|list|disable|enable)", sub)
+	}
+	st, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+
+	switch sub {
+	case "add":
+		return runUserAdd(ctx, st, args)
+	case "list":
+		return runUserList(ctx, st)
+	default:
+		if len(args) != 1 {
+			return fmt.Errorf("user %s: exactly one username is required", sub)
+		}
+		if err := st.SetUserDisabled(ctx, args[0], sub == "disable"); err != nil {
+			return fmt.Errorf("user %s: %w", sub, err)
+		}
+		fmt.Printf("%sd %s\n", sub, args[0])
+		return nil
+	}
+}
+
+func runUserAdd(ctx context.Context, st *store.Store, args []string) error {
+	fs := flag.NewFlagSet("user add", flag.ExitOnError)
+	role := fs.String("role", "", "technician|engineer|admin")
+	sitesFlag := fs.String("sites", "", "comma-separated site grant (ALPHA,BRAVO,CHARLIE); empty = COMMON only")
+	password := fs.String("password", "", "initial password (required)")
+
+	// Accept the username either before or after the flags.
+	var username string
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		username, args = args[0], args[1:]
+	}
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if username == "" && fs.NArg() > 0 {
+		username = fs.Arg(0)
+	}
+	if strings.TrimSpace(username) == "" {
+		return fmt.Errorf("user add: username is required")
+	}
+	if *password == "" {
+		return fmt.Errorf("user add: --password is required")
+	}
+	var sites []string
+	for _, s := range strings.Split(*sitesFlag, ",") {
+		if s = strings.ToUpper(strings.TrimSpace(s)); s != "" {
+			sites = append(sites, s)
+		}
+	}
+	if err := st.AddUser(ctx, username, *role, sites, *password); err != nil {
+		return fmt.Errorf("user add: %w", err)
+	}
+	fmt.Printf("added %s (%s; sites %s)\n", username, *role, siteList(sites))
+	return nil
+}
+
+func runUserList(ctx context.Context, st *store.Store) error {
+	users, err := st.ListUsers(ctx)
+	if err != nil {
+		return err
+	}
+	tw := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(tw, "USERNAME\tROLE\tSITES\tDISABLED\tCREATED")
+	for _, u := range users {
+		fmt.Fprintf(tw, "%s\t%s\t%s\t%t\t%s\n", u.Username, u.Role, siteList(u.AllowedSites),
+			u.Disabled, u.CreatedAt.Local().Format("2006-01-02 15:04"))
+	}
+	return tw.Flush()
+}
+
+func siteList(sites []string) string {
+	if len(sites) == 0 {
+		return "(COMMON only)"
+	}
+	return strings.Join(sites, ",")
 }
 
 // rollupDocs keeps each document's best-ranked chunk, re-ranked.

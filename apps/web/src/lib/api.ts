@@ -2,7 +2,14 @@
 // Types mirror the Go structs' JSON. Go encodes an empty slice as `null`, so
 // every fetcher coalesces nullable arrays once here and the UI never sees null.
 
+export type Role = "technician" | "engineer" | "admin"
+
+// `sites` is the user's grant; the server applies it to every request.
+export type SessionUser = { username: string; role: Role; sites: string[] }
+
 export type Meta = {
+  user: SessionUser
+  // Already grant-filtered by the server.
   sites: string[]
   strategies: string[]
   models: { embedding: string; generation: string; rerank: string }
@@ -94,11 +101,25 @@ export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === "AbortError"
 }
 
+export function isUnauthorized(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401
+}
+
 export function errorMessage(error: unknown): string {
   if (error instanceof Error) {
     return error.message
   }
   return String(error)
+}
+
+const LOGIN_PATH = "/login"
+
+let unauthorizedHandler: (() => void) | null = null
+
+// Session expiry is detected here, once, for every caller: any 401 outside the
+// credential exchange means the session is gone. Callers still get the error.
+export function setUnauthorizedHandler(fn: (() => void) | null): void {
+  unauthorizedHandler = fn
 }
 
 async function request<T>(path: string, init: RequestInit): Promise<T> {
@@ -109,6 +130,9 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
     body = text ? JSON.parse(text) : null
   } catch {
     body = null
+  }
+  if (response.status === 401 && path !== LOGIN_PATH) {
+    unauthorizedHandler?.()
   }
   if (!response.ok) {
     const serverMessage =
@@ -143,6 +167,27 @@ function queryPayload(query: string, options: QueryOptions, k?: number) {
 }
 
 type Nullable<T, K extends keyof T> = Omit<T, K> & { [P in K]: T[P] | null }
+
+export async function login(
+  username: string,
+  password: string,
+  signal?: AbortSignal,
+): Promise<SessionUser> {
+  const raw = await postJSON<{ user: SessionUser }>(LOGIN_PATH, { username, password }, signal)
+  return raw.user
+}
+
+// A 401 means the server had already ended the session, which is the outcome
+// the caller asked for.
+export async function logout(): Promise<void> {
+  try {
+    await request<null>("/logout", { method: "POST" })
+  } catch (error) {
+    if (!isUnauthorized(error)) {
+      throw error
+    }
+  }
+}
 
 export function getMeta(signal?: AbortSignal): Promise<Meta> {
   return request<Meta>("/meta", { signal })

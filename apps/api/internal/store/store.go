@@ -103,7 +103,7 @@ type Hit struct {
 // only when the caller is scoped to that site. An empty site means COMMON only.
 const siteFilter = `(c.site_scope = 'COMMON' OR c.site_scope = $3)`
 
-func (s *Store) LexicalSearch(ctx context.Context, query, strategy, site string, limit int) ([]Hit, error) {
+func (s *Store) LexicalSearch(ctx context.Context, viewer *Viewer, query, strategy, site string, limit int) ([]Hit, error) {
 	rows, err := s.Pool.Query(ctx, `
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
@@ -112,7 +112,7 @@ func (s *Store) LexicalSearch(ctx context.Context, query, strategy, site string,
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id),
 		     websearch_to_tsquery('english', $1) q
-		WHERE c.strategy = $2 AND `+siteFilter+` AND c.tsv @@ q
+		WHERE c.strategy = $2 AND `+siteFilter+classFilter(viewer, "d")+` AND c.tsv @@ q
 		ORDER BY score DESC, c.chunk_id
 		LIMIT $4`, query, strategy, site, limit)
 	if err != nil {
@@ -121,7 +121,7 @@ func (s *Store) LexicalSearch(ctx context.Context, query, strategy, site string,
 	return scanHits(rows)
 }
 
-func (s *Store) VectorSearch(ctx context.Context, embedding []float32, strategy, site string, limit int) ([]Hit, error) {
+func (s *Store) VectorSearch(ctx context.Context, viewer *Viewer, embedding []float32, strategy, site string, limit int) ([]Hit, error) {
 	rows, err := s.Pool.Query(ctx, `
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''), d.title,
 		       c.authority, c.document_status, c.site_scope,
@@ -129,7 +129,7 @@ func (s *Store) VectorSearch(ctx context.Context, embedding []float32, strategy,
 		       left(c.content, 1200)
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
-		WHERE c.strategy = $2 AND `+siteFilter+` AND c.embedding IS NOT NULL
+		WHERE c.strategy = $2 AND `+siteFilter+classFilter(viewer, "d")+` AND c.embedding IS NOT NULL
 		ORDER BY c.embedding <=> $1::vector, c.chunk_id
 		LIMIT $4`, vectorLiteral(embedding), strategy, site, limit)
 	if err != nil {
@@ -141,7 +141,7 @@ func (s *Store) VectorSearch(ctx context.Context, embedding []float32, strategy,
 // IdentifierSearch matches artifact identifiers (TSB/PCN numbers, unit names,
 // error IDs) literally against chunk content and document IDs. Document-ID
 // matches rank first, then higher-authority content mentions.
-func (s *Store) IdentifierSearch(ctx context.Context, idents []string, strategy, site string, limit int) ([]Hit, error) {
+func (s *Store) IdentifierSearch(ctx context.Context, viewer *Viewer, idents []string, strategy, site string, limit int) ([]Hit, error) {
 	if len(idents) == 0 {
 		return nil, nil
 	}
@@ -158,7 +158,7 @@ func (s *Store) IdentifierSearch(ctx context.Context, idents []string, strategy,
 		       left(c.content, 1200)
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
-		WHERE c.strategy = $1 AND (c.site_scope = 'COMMON' OR c.site_scope = $2)
+		WHERE c.strategy = $1 AND (c.site_scope = 'COMMON' OR c.site_scope = $2)`+classFilter(viewer, "d")+`
 		  AND (lower(c.content) LIKE ANY($4) OR lower(c.document_id) = ANY($5))
 		ORDER BY score DESC, c.authority DESC, c.chunk_id
 		LIMIT $3`, strategy, site, limit, patterns, lowered)
@@ -214,15 +214,17 @@ type EvidenceChunk struct {
 }
 
 // GetChunks returns full contents for the evidence set, preserving the order
-// of the given ids.
-func (s *Store) GetChunks(ctx context.Context, strategy string, chunkIDs []string) ([]EvidenceChunk, error) {
+// of the given ids. The class filter applies here too: not every evidence id
+// comes from filtered retrieval (the site baseline is injected), so the fetch
+// enforces the rule itself rather than trusting its caller.
+func (s *Store) GetChunks(ctx context.Context, viewer *Viewer, strategy string, chunkIDs []string) ([]EvidenceChunk, error) {
 	rows, err := s.Pool.Query(ctx, `
 		SELECT c.chunk_id, c.document_id, coalesce(c.section_id,''),
 		       coalesce(sec.heading, d.title), c.document_status, c.authority, c.content
 		FROM corpus_chunks c
 		JOIN corpus_documents d USING (document_id)
 		LEFT JOIN corpus_sections sec ON sec.section_id = c.section_id
-		WHERE c.strategy = $1 AND c.chunk_id = ANY($2)`, strategy, chunkIDs)
+		WHERE c.strategy = $1 AND c.chunk_id = ANY($2)`+classFilter(viewer, "d"), strategy, chunkIDs)
 	if err != nil {
 		return nil, err
 	}
@@ -271,16 +273,17 @@ type DocumentView struct {
 	} `json:"sections"`
 }
 
-func (s *Store) GetDocumentView(ctx context.Context, documentID, site string) (*DocumentView, error) {
+func (s *Store) GetDocumentView(ctx context.Context, viewer *Viewer, documentID, site string) (*DocumentView, error) {
 	var v DocumentView
 	var eff *time.Time
-	// Site scoping applies to document fetches exactly as to retrieval.
+	// Site and class scoping apply to document fetches exactly as to
+	// retrieval; a hidden class reads as pgx.ErrNoRows, same as out of scope.
 	err := s.Pool.QueryRow(ctx, `
 		SELECT document_id, title, document_type, product, applicable_versions,
 		       revision, effective_date, status, supersedes, superseded_by,
 		       authority_level, site_scope
-		FROM corpus_documents
-		WHERE document_id = $1 AND (site_scope = 'COMMON' OR site_scope = $2)`,
+		FROM corpus_documents d
+		WHERE document_id = $1 AND (site_scope = 'COMMON' OR site_scope = $2)`+classFilter(viewer, "d"),
 		documentID, site).Scan(&v.DocumentID, &v.Title, &v.DocumentType, &v.Product,
 		&v.Versions, &v.Revision, &eff, &v.Status, &v.Supersedes, &v.SupersededBy,
 		&v.AuthorityLevel, &v.SiteScope)
@@ -319,6 +322,7 @@ func (s *Store) GetDocumentView(ctx context.Context, documentID, site string) (*
 }
 
 type AuditRecord struct {
+	Username      string // empty for an unrestricted (nil Viewer) query
 	Site          string
 	Question      string
 	Strategy      string
@@ -350,13 +354,13 @@ func (s *Store) InsertAudit(ctx context.Context, a AuditRecord) error {
 	_, err := s.Pool.Exec(ctx, `
 		INSERT INTO audit_queries (site, question, strategy, lexical_ids, vector_ids, identifier_ids,
 		    fused_ids, reranked_ids, rerank_model, evidence_ids, gen_model, prompt_version,
-		    response, embed_model, latency_ms)
+		    response, embed_model, latency_ms, username)
 		VALUES (nullif($1,''), $2, $3, coalesce($4::text[],'{}'), coalesce($5::text[],'{}'),
 		    coalesce($6::text[],'{}'), coalesce($7::text[],'{}'), coalesce($8::text[],'{}'),
 		    nullif($9,''), coalesce($10::text[],'{}'), nullif($11,''),
-		    nullif($12,''), nullif($13,'')::jsonb, $14, $15::jsonb)`,
+		    nullif($12,''), nullif($13,'')::jsonb, $14, $15::jsonb, $16)`,
 		a.Site, a.Question, a.Strategy, a.LexicalIDs, a.VectorIDs, a.IdentifierIDs,
 		a.FusedIDs, a.RerankedIDs, a.RerankModel, a.EvidenceIDs, a.GenModel, a.PromptVersion,
-		a.ResponseJSON, a.EmbedModel, lat)
+		a.ResponseJSON, a.EmbedModel, lat, a.Username)
 	return err
 }

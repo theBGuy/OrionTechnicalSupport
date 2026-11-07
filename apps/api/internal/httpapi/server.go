@@ -1,6 +1,7 @@
 // Package httpapi serves the web console. Thin JSON wrappers over the same
 // pipeline/answerer the CLI uses — no retrieval or policy logic lives here,
-// so the UI and the CLI cannot drift apart.
+// so the UI and the CLI cannot drift apart. This layer only resolves the
+// session to a store.Viewer; the rules that viewer is subject to live in store.
 package httpapi
 
 import (
@@ -28,11 +29,15 @@ type Server struct {
 
 func New(st *store.Store, cfg config.Config) *Server {
 	s := &Server{store: st, cfg: cfg, mux: http.NewServeMux()}
+	// health and login are the only routes reachable without a session.
 	s.mux.HandleFunc("GET /api/health", s.handleHealth)
-	s.mux.HandleFunc("GET /api/meta", s.handleMeta)
-	s.mux.HandleFunc("POST /api/search", s.handleSearch)
-	s.mux.HandleFunc("POST /api/ask", s.handleAsk)
-	s.mux.HandleFunc("GET /api/documents/{id}", s.handleDocument)
+	s.mux.HandleFunc("POST /api/login", s.handleLogin)
+	s.mux.HandleFunc("POST /api/logout", s.authed(s.handleLogout))
+	s.mux.HandleFunc("GET /api/me", s.authed(s.handleMe))
+	s.mux.HandleFunc("GET /api/meta", s.authed(s.handleMeta))
+	s.mux.HandleFunc("POST /api/search", s.authed(s.handleSearch))
+	s.mux.HandleFunc("POST /api/ask", s.authed(s.handleAsk))
+	s.mux.HandleFunc("GET /api/documents/{id}", s.authed(s.handleDocument))
 	return s
 }
 
@@ -87,26 +92,12 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
-// handleMeta gives the UI its option lists from live data, not hardcoding.
-func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
-	rows, err := s.store.Pool.Query(r.Context(),
-		`SELECT DISTINCT site_scope FROM corpus_documents WHERE site_scope <> 'COMMON' ORDER BY 1`)
-	if err != nil {
-		writeErr(w, http.StatusInternalServerError, err.Error())
-		return
-	}
-	defer rows.Close()
-	sites := []string{}
-	for rows.Next() {
-		var s string
-		if err := rows.Scan(&s); err != nil {
-			writeErr(w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		sites = append(sites, s)
-	}
+// handleMeta gives the UI its option lists; the site list is the session
+// user's grant, so the picker never offers a site the server would refuse.
+func (s *Server) handleMeta(w http.ResponseWriter, _ *http.Request, v *store.Viewer) {
 	writeJSON(w, http.StatusOK, map[string]any{
-		"sites":      sites,
+		"user":       userOf(v),
+		"sites":      v.AllowedSites,
 		"strategies": []string{"section", "semantic", "fixed"},
 		"models": map[string]string{
 			"embedding":  s.cfg.EmbedModel,
@@ -135,14 +126,18 @@ func (r *searchRequest) normalize() {
 	r.Site = strings.ToUpper(strings.TrimSpace(r.Site))
 }
 
-func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
+func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request, v *store.Viewer) {
 	var req searchRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || strings.TrimSpace(req.Query) == "" {
 		writeErr(w, http.StatusBadRequest, "body must be JSON with a non-empty query")
 		return
 	}
 	req.normalize()
-	resp, err := s.pipeline(req.Rerank).Search(r.Context(), req.Query, req.Strategy, req.Site, req.K)
+	if err := v.CheckSite(req.Site); err != nil {
+		writeErr(w, http.StatusForbidden, err.Error())
+		return
+	}
+	resp, err := s.pipeline(req.Rerank).Search(r.Context(), v, req.Query, req.Strategy, req.Site, req.K)
 	if err != nil {
 		writeErr(w, http.StatusBadGateway, err.Error())
 		return
@@ -150,20 +145,24 @@ func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, resp)
 }
 
-func (s *Server) handleAsk(w http.ResponseWriter, r *http.Request) {
+func (s *Server) handleAsk(w http.ResponseWriter, r *http.Request, v *store.Viewer) {
 	var req searchRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || strings.TrimSpace(req.Query) == "" {
 		writeErr(w, http.StatusBadRequest, "body must be JSON with a non-empty query")
 		return
 	}
 	req.normalize()
+	if err := v.CheckSite(req.Site); err != nil {
+		writeErr(w, http.StatusForbidden, err.Error())
+		return
+	}
 	a := &answer.Answerer{
 		Store:    s.store,
 		Pipeline: s.pipeline(req.Rerank),
 		Gen:      aimodel.NewOpenAIClient(s.cfg.AIBaseURL, s.cfg.EmbedModel),
 		GenModel: s.cfg.GenModel,
 	}
-	ans, err := a.Ask(r.Context(), req.Query, req.Strategy, req.Site)
+	ans, err := a.Ask(r.Context(), v, req.Query, req.Strategy, req.Site)
 	if err != nil {
 		writeErr(w, http.StatusBadGateway, err.Error())
 		return
@@ -171,9 +170,15 @@ func (s *Server) handleAsk(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, ans)
 }
 
-func (s *Server) handleDocument(w http.ResponseWriter, r *http.Request) {
+func (s *Server) handleDocument(w http.ResponseWriter, r *http.Request, v *store.Viewer) {
 	site := strings.ToUpper(strings.TrimSpace(r.URL.Query().Get("site")))
-	view, err := s.store.GetDocumentView(r.Context(), r.PathValue("id"), site)
+	if err := v.CheckSite(site); err != nil {
+		writeErr(w, http.StatusForbidden, err.Error())
+		return
+	}
+	// A document hidden from the viewer's role shares the out-of-scope 404, so
+	// the response never confirms that a restricted document exists.
+	view, err := s.store.GetDocumentView(r.Context(), v, r.PathValue("id"), site)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeErr(w, http.StatusNotFound, "document not found or not in your site scope")
 		return

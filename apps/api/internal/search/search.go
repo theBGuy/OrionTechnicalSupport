@@ -80,7 +80,9 @@ type Pipeline struct {
 	RerankModel string
 }
 
-func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, topN int) (*Response, error) {
+// Search runs as viewer; a nil viewer is unrestricted (see store.Viewer). The
+// caller has already enforced the viewer's site grant.
+func (p *Pipeline) Search(ctx context.Context, viewer *store.Viewer, query, strategy, site string, topN int) (*Response, error) {
 	lat := map[string]int64{}
 
 	t0 := time.Now()
@@ -91,21 +93,21 @@ func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, top
 	lat["embed"] = time.Since(t0).Milliseconds()
 
 	t0 = time.Now()
-	lex, err := p.Store.LexicalSearch(ctx, query, strategy, site, armLimit)
+	lex, err := p.Store.LexicalSearch(ctx, viewer, query, strategy, site, armLimit)
 	if err != nil {
 		return nil, err
 	}
 	lat["lexical"] = time.Since(t0).Milliseconds()
 
 	t0 = time.Now()
-	vec, err := p.Store.VectorSearch(ctx, vecs[0], strategy, site, armLimit)
+	vec, err := p.Store.VectorSearch(ctx, viewer, vecs[0], strategy, site, armLimit)
 	if err != nil {
 		return nil, err
 	}
 	lat["vector"] = time.Since(t0).Milliseconds()
 
 	t0 = time.Now()
-	idents, err := p.Store.IdentifierSearch(ctx, extractIdentifiers(query), strategy, site, armLimit)
+	idents, err := p.Store.IdentifierSearch(ctx, viewer, extractIdentifiers(query), strategy, site, armLimit)
 	if err != nil {
 		return nil, err
 	}
@@ -135,7 +137,7 @@ func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, top
 	// Audit before truncating to the display size: the audit row records what
 	// the pipeline produced, not what the terminal showed.
 	audit := store.AuditRecord{
-		Site: site, Question: query, Strategy: strategy,
+		Username: viewer.Name(), Site: site, Question: query, Strategy: strategy,
 		LexicalIDs: ids(lex), VectorIDs: ids(vec), IdentifierIDs: ids(idents),
 		FusedIDs: fusedIDs(fused), RerankedIDs: rerankedIDs, RerankModel: p.rerankModelName(),
 		EmbedModel: p.EmbedModel, LatencyMS: lat,

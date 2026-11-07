@@ -1,5 +1,5 @@
 import { CircleAlertIcon, SearchIcon, SearchXIcon } from "lucide-react"
-import { useEffect, useId, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useRef, useState } from "react"
 
 import { ArmRanks, PipelineTrace } from "@/components/pipeline-trace"
 import { useRovingFocus } from "@/components/roving-focus"
@@ -22,6 +22,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
 import {
   errorMessage,
   isAbortError,
@@ -37,13 +38,22 @@ const RESULT_LIMIT = 10
 const EXAMPLE_QUERIES = ["TSB-2026-014", "voice VLAN", "DHCP option 188"]
 const SKELETON_ROWS = ["one", "two", "three", "four", "five"]
 
-type Submitted = { query: string; seq: number }
+type Pending = {
+  id: number
+  query: string
+  rerank: boolean
+  startedAt: number
+  controller: AbortController
+}
 
+// The settled outcome on screen; an in-flight search is tracked separately so
+// a cancel can fall back to it.
 type SearchState =
   | { status: "idle" }
-  | { status: "loading" }
-  | { status: "done"; response: SearchResponse; run: number }
-  | { status: "error"; message: string }
+  | { status: "done"; query: string; response: SearchResponse; run: number }
+  | { status: "error"; query: string; message: string }
+
+const IDLE: SearchState = { status: "idle" }
 
 function scopeLabel(site: string | undefined) {
   return site ? `common documents and site ${site}` : "common documents only"
@@ -135,12 +145,38 @@ function ResultList({
   )
 }
 
+function SearchProgress({
+  rerank,
+  startedAt,
+  onCancel,
+}: {
+  rerank: boolean
+  startedAt: number
+  onCancel: () => void
+}) {
+  const [now, setNow] = useState(() => Date.now())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 250)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const seconds = Math.max(0, Math.floor((now - startedAt) / 1000))
+  return (
+    <div className="flex items-center gap-3 rounded-lg border px-3 py-2">
+      <Spinner className="text-muted-foreground" />
+      <span className="min-w-0 flex-1">{rerank ? "Reranking…" : "Searching…"}</span>
+      <span className="text-muted-foreground tabular-nums">{seconds} s</span>
+      <Button variant="outline" size="sm" onClick={onCancel}>
+        Cancel
+      </Button>
+    </div>
+  )
+}
+
 function LoadingRows() {
   return (
     <div className="flex flex-col gap-1">
-      <span role="status" className="sr-only">
-        Searching…
-      </span>
       {SKELETON_ROWS.map((row) => (
         <div key={row} aria-hidden="true" className="flex flex-col gap-1.5 px-2 py-2.5">
           <div className="flex items-center gap-2">
@@ -165,38 +201,83 @@ export function SearchView({
   onOpenDocument: OpenDocument
 }) {
   const [query, setQuery] = useState("")
-  const [submitted, setSubmitted] = useState<Submitted | null>(null)
-  const [state, setState] = useState<SearchState>({ status: "idle" })
+  const [state, setState] = useState<SearchState>(IDLE)
+  const [pending, setPending] = useState<Pending | null>(null)
+  // The refs let a cancel or a newer search invalidate a response that
+  // resolves after it, without waiting for a render.
+  const pendingRef = useRef<Pending | null>(null)
+  const requestSeq = useRef(0)
   const runs = useRef(0)
+  // The query the screen is about: the one in flight, else the one whose
+  // outcome is shown. A scope change re-runs it.
+  const activeQuery = useRef<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const { site, strategy, rerank } = options
 
-  // Re-runs the submitted query whenever the scope controls change, so the
-  // results on screen always match the header's settings.
-  useEffect(() => {
-    if (!submitted) {
-      return
+  const startSearch = useCallback((text: string, scope: QueryOptions) => {
+    pendingRef.current?.controller.abort()
+    requestSeq.current += 1
+    const next: Pending = {
+      id: requestSeq.current,
+      query: text,
+      rerank: scope.rerank,
+      startedAt: Date.now(),
+      controller: new AbortController(),
     }
-    const controller = new AbortController()
-    setState({ status: "loading" })
-    search(submitted.query, { site, strategy, rerank }, RESULT_LIMIT, controller.signal)
+    pendingRef.current = next
+    activeQuery.current = text
+    setPending(next)
+    // A cancel falls back to the last results, never to an older failure.
+    setState((current) => (current.status === "error" ? IDLE : current))
+    search(text, scope, RESULT_LIMIT, next.controller.signal)
       .then((response) => {
-        runs.current += 1
-        setState({ status: "done", response, run: runs.current })
-      })
-      .catch((error: unknown) => {
-        if (!isAbortError(error)) {
-          setState({ status: "error", message: errorMessage(error) })
+        if (requestSeq.current === next.id) {
+          runs.current += 1
+          setState({ status: "done", query: text, response, run: runs.current })
         }
       })
-    return () => controller.abort()
-  }, [submitted, site, strategy, rerank])
+      .catch((error: unknown) => {
+        if (requestSeq.current === next.id && !isAbortError(error)) {
+          setState({ status: "error", query: text, message: errorMessage(error) })
+        }
+      })
+      .finally(() => {
+        if (requestSeq.current === next.id) {
+          pendingRef.current = null
+          setPending(null)
+        }
+      })
+  }, [])
+
+  // Re-runs the active query whenever the scope controls change, so the
+  // results on screen always match the header's settings.
+  useEffect(() => {
+    if (activeQuery.current !== null) {
+      startSearch(activeQuery.current, { site, strategy, rerank })
+    }
+  }, [startSearch, site, strategy, rerank])
+
+  useEffect(() => () => pendingRef.current?.controller.abort(), [])
 
   const submit = (text: string) => {
     const trimmed = text.trim()
     if (!trimmed) {
       return
     }
-    setSubmitted((previous) => ({ query: trimmed, seq: (previous?.seq ?? 0) + 1 }))
+    startSearch(trimmed, options)
+  }
+
+  const cancel = () => {
+    const current = pendingRef.current
+    if (!current) {
+      return
+    }
+    requestSeq.current += 1
+    current.controller.abort()
+    pendingRef.current = null
+    activeQuery.current = state.status === "done" ? state.query : null
+    setPending(null)
+    inputRef.current?.focus()
   }
 
   const searchExample = (example: string) => {
@@ -205,29 +286,32 @@ export function SearchView({
   }
 
   const body = (() => {
-    switch (state.status) {
-      case "loading":
-        return <LoadingRows />
-      case "error":
+    switch (true) {
+      case pending !== null:
+        return (
+          <div className="flex flex-col gap-3">
+            <SearchProgress
+              rerank={pending.rerank}
+              startedAt={pending.startedAt}
+              onCancel={cancel}
+            />
+            <LoadingRows />
+          </div>
+        )
+      case state.status === "error":
         return (
           <Alert variant="destructive">
             <CircleAlertIcon />
             <AlertTitle>Search failed</AlertTitle>
             <AlertDescription>{state.message}</AlertDescription>
             <AlertAction>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  setSubmitted((previous) => previous && { ...previous, seq: previous.seq + 1 })
-                }
-              >
+              <Button variant="outline" size="sm" onClick={() => startSearch(state.query, options)}>
                 Retry
               </Button>
             </AlertAction>
           </Alert>
         )
-      case "done": {
+      case state.status === "done": {
         const { response } = state
         return (
           <div className="flex flex-col gap-3">
@@ -308,6 +392,7 @@ export function SearchView({
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupInput
+            ref={inputRef}
             data-query-input
             type="search"
             enterKeyHint="search"
@@ -315,6 +400,13 @@ export function SearchView({
             placeholder="Search documents, IDs, error codes…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              // Only while a search runs; otherwise Escape keeps its native clear.
+              if (event.key === "Escape" && pendingRef.current) {
+                event.preventDefault()
+                cancel()
+              }
+            }}
           />
           <InputGroupAddon align="inline-end">
             <InputGroupButton type="submit" variant="secondary" disabled={query.trim() === ""}>
