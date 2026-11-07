@@ -64,6 +64,9 @@ type Answer struct {
 	Models           map[string]string `json:"models"`
 	PromptVersion    string            `json:"prompt_version"`
 	LatencyMS        map[string]int64  `json:"latency_ms"`
+	// Retrieval exposes the fused ranking (with per-arm ranks) so the console
+	// can show WHY this evidence was selected — the audit row's UI face.
+	Retrieval []search.Result `json:"retrieval,omitempty"`
 }
 
 type Answerer struct {
@@ -89,6 +92,11 @@ func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*A
 		return nil, err
 	}
 	ans.LatencyMS = resp.LatencyMS
+	if len(resp.Results) > 12 {
+		ans.Retrieval = resp.Results[:12]
+	} else {
+		ans.Retrieval = resp.Results
+	}
 
 	chunkIDs := a.selectEvidence(question, site, resp)
 
@@ -104,7 +112,13 @@ func (a *Answerer) Ask(ctx context.Context, question, strategy, site string) (*A
 	if err != nil {
 		return nil, err
 	}
-	ans.EvidenceIDs = chunkIDs
+	// Report the chunks actually supplied, not the requested list: GetChunks
+	// drops ids that don't exist under this strategy (e.g. the #fixed# baseline
+	// id injected for the section strategy).
+	ans.EvidenceIDs = make([]string, len(evidence))
+	for i, e := range evidence {
+		ans.EvidenceIDs[i] = e.ChunkID
+	}
 
 	t0 := time.Now()
 	gen, err := a.Gen.Generate(ctx, aimodel.GenerationRequest{
@@ -267,7 +281,11 @@ func validateCitations(cits []Citation, evidence []store.EvidenceChunk) (valid, 
 }
 
 func (a *Answerer) audit(ctx context.Context, ans *Answer, resp *search.Response) error {
-	respJSON, err := json.Marshal(ans)
+	// The audit table already stores the retrieval IDs in their own columns;
+	// don't duplicate snippet-heavy rows inside the response JSON.
+	auditAns := *ans
+	auditAns.Retrieval = nil
+	respJSON, err := json.Marshal(&auditAns)
 	if err != nil {
 		return err
 	}

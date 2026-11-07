@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -245,6 +246,76 @@ func (s *Store) GetChunks(ctx context.Context, strategy string, chunkIDs []strin
 		}
 	}
 	return out, nil
+}
+
+// DocumentView is a full document for the UI's citation click-through:
+// metadata plus sections rebuilt from the section-strategy chunks.
+type DocumentView struct {
+	DocumentID     string   `json:"document_id"`
+	Title          string   `json:"title"`
+	DocumentType   string   `json:"document_type"`
+	Product        *string  `json:"product"`
+	Versions       []string `json:"applicable_versions"`
+	Revision       *string  `json:"revision"`
+	EffectiveDate  *string  `json:"effective_date"`
+	Status         string   `json:"status"`
+	Supersedes     []string `json:"supersedes"`
+	SupersededBy   *string  `json:"superseded_by"`
+	AuthorityLevel int      `json:"authority_level"`
+	SiteScope      string   `json:"site_scope"`
+	Sections       []struct {
+		SectionID string `json:"section_id"`
+		Heading   string `json:"heading"`
+		Level     int    `json:"level"`
+		Content   string `json:"content"`
+	} `json:"sections"`
+}
+
+func (s *Store) GetDocumentView(ctx context.Context, documentID, site string) (*DocumentView, error) {
+	var v DocumentView
+	var eff *time.Time
+	// Site scoping applies to document fetches exactly as to retrieval.
+	err := s.Pool.QueryRow(ctx, `
+		SELECT document_id, title, document_type, product, applicable_versions,
+		       revision, effective_date, status, supersedes, superseded_by,
+		       authority_level, site_scope
+		FROM corpus_documents
+		WHERE document_id = $1 AND (site_scope = 'COMMON' OR site_scope = $2)`,
+		documentID, site).Scan(&v.DocumentID, &v.Title, &v.DocumentType, &v.Product,
+		&v.Versions, &v.Revision, &eff, &v.Status, &v.Supersedes, &v.SupersededBy,
+		&v.AuthorityLevel, &v.SiteScope)
+	if err != nil {
+		return nil, err
+	}
+	if eff != nil {
+		d := eff.Format("2006-01-02")
+		v.EffectiveDate = &d
+	}
+	rows, err := s.Pool.Query(ctx, `
+		SELECT sec.section_id, sec.heading, sec.level,
+		       string_agg(c.content, E'\n\n' ORDER BY c.chunk_id)
+		FROM corpus_sections sec
+		JOIN corpus_chunks c ON c.section_id = sec.section_id AND c.strategy = 'section'
+		WHERE sec.document_id = $1
+		GROUP BY sec.section_id, sec.heading, sec.level, sec.position
+		ORDER BY sec.position`, documentID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var sct struct {
+			SectionID string `json:"section_id"`
+			Heading   string `json:"heading"`
+			Level     int    `json:"level"`
+			Content   string `json:"content"`
+		}
+		if err := rows.Scan(&sct.SectionID, &sct.Heading, &sct.Level, &sct.Content); err != nil {
+			return nil, err
+		}
+		v.Sections = append(v.Sections, sct)
+	}
+	return &v, rows.Err()
 }
 
 type AuditRecord struct {

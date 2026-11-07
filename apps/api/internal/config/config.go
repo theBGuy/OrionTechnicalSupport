@@ -29,7 +29,7 @@ func FromEnv() Config {
 		EmbedQueryPrefix: getenv("ORION_EMBED_QUERY_PREFIX", "search_query: "),
 		EmbedDocPrefix:   getenv("ORION_EMBED_DOC_PREFIX", "search_document: "),
 		RerankModel:      getenv("ORION_RERANK_MODEL", "gpt-oss:latest"),
-		GenModel:         getenv("ORION_GEN_MODEL", "mistral-small3.2:latest"),
+		GenModel:         getenv("ORION_GEN_MODEL", "gpt-oss:latest"), // the baselined model (eval/baselines)
 	}
 }
 

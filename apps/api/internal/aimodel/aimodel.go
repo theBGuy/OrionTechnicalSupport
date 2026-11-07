@@ -19,6 +19,9 @@ type GenerationRequest struct {
 	Prompt      string
 	MaxTokens   int
 	Temperature float64
+	// ReasoningEffort caps a reasoning model's thinking budget ("low"/"medium"/
+	// "high"); empty omits the field for models without one.
+	ReasoningEffort string
 }
 
 type GenerationResponse struct {
@@ -60,10 +63,11 @@ func NewOpenAIClient(baseURL, embedModel string) *OpenAIClient {
 }
 
 type chatRequest struct {
-	Model       string        `json:"model"`
-	Messages    []chatMessage `json:"messages"`
-	Temperature float64       `json:"temperature"`
-	MaxTokens   int           `json:"max_tokens,omitempty"`
+	Model           string        `json:"model"`
+	Messages        []chatMessage `json:"messages"`
+	Temperature     float64       `json:"temperature"`
+	MaxTokens       int           `json:"max_tokens,omitempty"`
+	ReasoningEffort string        `json:"reasoning_effort,omitempty"`
 }
 
 type chatMessage struct {
@@ -90,6 +94,7 @@ func (c *OpenAIClient) Generate(ctx context.Context, req GenerationRequest) (*Ge
 	body, err := json.Marshal(chatRequest{
 		Model: req.Model, Messages: msgs,
 		Temperature: req.Temperature, MaxTokens: req.MaxTokens,
+		ReasoningEffort: req.ReasoningEffort,
 	})
 	if err != nil {
 		return nil, err

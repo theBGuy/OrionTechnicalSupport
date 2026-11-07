@@ -42,9 +42,13 @@ func (r *LLMReranker) Rerank(ctx context.Context, query string, chunkIDs []strin
 		}
 		fmt.Fprintf(&b, "[%s]\n%s\n\n", id, c)
 	}
+	// Low reasoning effort is load-bearing: at gpt-oss's default effort the
+	// 40-candidate prompt burns the whole MaxTokens budget on thinking and
+	// returns empty content (finish_reason "length", ~38s); "low" returns the
+	// full array in ~17s (probed 2026-11-06).
 	resp, err := r.Gen.Generate(ctx, GenerationRequest{
 		Model: r.Model, System: rerankSystem, Prompt: b.String(),
-		Temperature: 0, MaxTokens: 2000,
+		Temperature: 0, MaxTokens: 2000, ReasoningEffort: "low",
 	})
 	if err != nil {
 		return nil, err

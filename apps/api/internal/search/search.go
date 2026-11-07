@@ -6,6 +6,7 @@ package search
 
 import (
 	"context"
+	"log"
 	"regexp"
 	"sort"
 	"strings"
@@ -124,6 +125,7 @@ func (p *Pipeline) Search(ctx context.Context, query, strategy, site string, top
 			// A failed rerank degrades to fused order rather than failing the
 			// query; the audit row's empty reranked_ids records the skip.
 			lat["rerank_failed"] = 1
+			log.Printf("rerank failed, using fused order: %v", err)
 		} else {
 			fused = reranked
 			rerankedIDs = fusedIDs(fused)

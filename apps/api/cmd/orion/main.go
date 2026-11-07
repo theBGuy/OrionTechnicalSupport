@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"net/http"
 	"os"
 	"strings"
 	"time"
@@ -18,6 +19,7 @@ import (
 	"orion-support/api/internal/aimodel"
 	"orion-support/api/internal/answer"
 	"orion-support/api/internal/config"
+	"orion-support/api/internal/httpapi"
 	"orion-support/api/internal/search"
 	"orion-support/api/internal/store"
 )
@@ -39,6 +41,9 @@ func main() {
 		err = runSearch(ctx, cfg, os.Args[2:])
 	case "ask":
 		err = runAsk(ctx, cfg, os.Args[2:])
+	case "serve":
+		cancel() // the server manages its own lifetime, not the CLI timeout
+		err = runServe(cfg, os.Args[2:])
 	default:
 		usage()
 		os.Exit(2)
@@ -53,7 +58,8 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   orion migrate [--dir migrations]
   orion search <query> [--site SITE] [--strategy section] [--k 10] [--rerank] [--json] [--docs]
-  orion ask <question> [--site SITE] [--strategy section] [--rerank] [--json]`)
+  orion ask <question> [--site SITE] [--strategy section] [--rerank] [--json]
+  orion serve [--addr :8787]`)
 }
 
 func runMigrate(ctx context.Context, cfg config.Config, args []string) error {
@@ -125,6 +131,27 @@ func runSearch(ctx context.Context, cfg config.Config, args []string) error {
 	}
 	printHuman(resp)
 	return nil
+}
+
+func runServe(cfg config.Config, args []string) error {
+	fs := flag.NewFlagSet("serve", flag.ExitOnError)
+	addr := fs.String("addr", ":8787", "listen address for the web console API")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	ctx := context.Background()
+	st, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+	fmt.Printf("orion API listening on %s (db ok, ai %s)\n", *addr, cfg.AIBaseURL)
+	srv := &http.Server{
+		Addr:              *addr,
+		Handler:           httpapi.New(st, cfg),
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	return srv.ListenAndServe()
 }
 
 func newPipeline(st *store.Store, cfg config.Config, rerank bool) *search.Pipeline {

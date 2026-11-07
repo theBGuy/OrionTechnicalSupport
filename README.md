@@ -21,7 +21,7 @@ offline deployment, and auditability. See [docs/architecture.md](docs/architectu
 | `ground_truth/` | The evaluator's answer key (products, versions, issues, TSBs, PCNs, sites, authority model, document manifest). **The RAG system must never read this directory.** |
 | `eval/` | `questions.jsonl` — 100 questions across 10 categories; schema in [eval/README.md](eval/README.md). |
 | `docs/` | Architecture, authoring contract, roadmap, update scenario. |
-| `apps/` | (Phase 2+) Go API, Python ai-worker, optional web UI. |
+| `apps/` | Go API (`orion` CLI + HTTP server), Python ai-worker, React web console (`apps/web`). |
 
 ## The deliberate traps in the corpus
 
@@ -79,7 +79,21 @@ apps/ai-worker/.venv/Scripts/python apps/ai-worker/orion_worker/ingest.py
 
 # 5. Retrieval baseline
 apps/ai-worker/.venv/Scripts/python eval/retrieval/run_retrieval_eval.py
+
+# 6. Ask (grounded generation with validated citations)
+./apps/api/orion.exe ask "What should I do when REG-104 occurs?" --site ALPHA
+
+# 7. Web console (Go API on :8787, Vite dev server proxies /api to it)
+./apps/api/orion.exe serve &
+cd apps/web && npm install && npm run dev   # open http://localhost:5173
 ```
+
+The console has Ask and Search tabs with a shared header for site scope,
+chunking strategy, and the opt-in reranker. Every answer shows its status
+(answered/abstained), validated citations that open the cited document at the
+cited section, and a pipeline trace (per-arm latencies, fused ranking, the
+evidence supplied to the model). Documents opened from an answer stay pinned
+to the site the answer was produced under.
 
 AI endpoint, embed model, and DB URL come from `ORION_AI_BASE_URL`,
 `ORION_EMBED_MODEL`, `ORION_DB_URL` (defaults: the LAN Ollama at
