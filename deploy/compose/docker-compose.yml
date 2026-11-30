@@ -9,7 +9,8 @@ services:
       POSTGRES_PASSWORD: orion
       POSTGRES_DB: orion
     ports:
-      - "5433:5432"
+      # Loopback only: the dev credentials above must not be reachable from the network.
+      - "127.0.0.1:5433:5432"
     volumes:
       # postgres:18 images keep PGDATA under /var/lib/postgresql/<ver>/docker;
       # mounting the parent keeps data across recreates on any 18.x.
