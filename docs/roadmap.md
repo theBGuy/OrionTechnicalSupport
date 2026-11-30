@@ -18,7 +18,7 @@ documents / 651 sections / 1,469 chunks), Go CLI (`apps/api`, `orion migrate`
 / `orion search`) running FTS + vector + identifier arms fused with RRF k=60,
 site scoping enforced in SQL, every query audited. Embeddings:
 nomic-embed-text (768-dim) via the OpenAI-compatible endpoint
-(`ORION_AI_BASE_URL`, default `http://192.168.1.168:11434/v1`) — the same API
+(`ORION_AI_BASE_URL`, default `http://localhost:11434/v1`) — the same API
 surface vLLM exposes, so the vendor swap is a URL change.
 
 ## Phase 3 — Retrieval evaluation ✅ (2026-11-06)

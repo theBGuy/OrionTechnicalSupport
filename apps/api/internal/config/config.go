@@ -30,7 +30,7 @@ type Config struct {
 func FromEnv() Config {
 	return Config{
 		DatabaseURL:      getenv("ORION_DB_URL", "postgres://orion:orion@localhost:5433/orion"),
-		AIBaseURL:        getenv("ORION_AI_BASE_URL", "http://192.168.1.168:11434/v1"),
+		AIBaseURL:        getenv("ORION_AI_BASE_URL", "http://localhost:11434/v1"),
 		EmbedModel:       getenv("ORION_EMBED_MODEL", "nomic-embed-text"),
 		EmbedQueryPrefix: getenv("ORION_EMBED_QUERY_PREFIX", "search_query: "),
 		EmbedDocPrefix:   getenv("ORION_EMBED_DOC_PREFIX", "search_document: "),

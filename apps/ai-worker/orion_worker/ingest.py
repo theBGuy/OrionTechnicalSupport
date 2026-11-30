@@ -148,7 +148,7 @@ def main() -> None:
     ap.add_argument("--db", default=os.environ.get(
         "ORION_DB_URL", "postgres://orion:orion@localhost:5433/orion"))
     ap.add_argument("--ai-base", default=os.environ.get(
-        "ORION_AI_BASE_URL", "http://192.168.1.168:11434/v1"))
+        "ORION_AI_BASE_URL", "http://localhost:11434/v1"))
     ap.add_argument("--model", default=os.environ.get("ORION_EMBED_MODEL", "nomic-embed-text"))
     ap.add_argument("--doc-prefix", default=os.environ.get(
         "ORION_EMBED_DOC_PREFIX", "search_document: "))

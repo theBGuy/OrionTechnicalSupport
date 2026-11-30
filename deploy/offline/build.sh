@@ -17,7 +17,8 @@ rm -rf "$DIST"
 mkdir -p "$DIST/bin" "$DIST/wheels" "$DIST/sbom" "$DIST/images"
 
 echo "== application binary =="
-(cd "$ROOT/apps/api" && go build -o "$DIST/bin/orion.exe" ./cmd/orion)
+# -trimpath keeps the build host's source paths out of the binary.
+(cd "$ROOT/apps/api" && go build -trimpath -o "$DIST/bin/orion.exe" ./cmd/orion)
 
 echo "== web console (built fresh; served by orion serve at /) =="
 # Lands at apps/web/dist inside the artifact so ORION_WEB_DIR's default
@@ -31,6 +32,8 @@ cp -r "$ROOT/apps/web/dist" "$DIST/apps/web/dist"
 echo "== application sources, migrations, corpus, compose =="
 mkdir -p "$DIST/ai-worker"
 cp -r "$ROOT/apps/ai-worker/orion_worker" "$DIST/ai-worker/orion_worker"
+# Bytecode caches embed the build host's absolute source paths.
+find "$DIST/ai-worker" -name __pycache__ -type d -prune -exec rm -rf {} +
 cp "$ROOT/apps/ai-worker/requirements.txt" "$DIST/ai-worker-requirements.txt"
 cp -r "$ROOT/migrations" "$DIST/migrations"
 # The rendered corpus and its manifest.yaml are the only ingest input and what
@@ -55,11 +58,13 @@ python -m pip download -q --only-binary=:all: --platform win_amd64 \
   -r "$ROOT/apps/ai-worker/requirements.txt" -d "$DIST/wheels"
 
 echo "== SBOM =="
-(cd "$ROOT/apps/api" && go version -m "$DIST/bin/orion.exe" > "$DIST/sbom/go-modules.txt")
+# Both tools print absolute local paths: run go from bin/ with a relative name,
+# and keep only the package id from npm ls's "<name>@<ver> <path>" header line.
+(cd "$DIST/bin" && go version -m orion.exe > "$DIST/sbom/go-modules.txt")
 ls "$DIST/wheels" > "$DIST/sbom/python-wheels.txt"
 echo "$PGIMAGE" > "$DIST/sbom/container-images.txt"
 # Runtime npm deps only; dev tooling (vite, biome, playwright) never ships.
-(cd "$ROOT/apps/web" && npm ls --omit=dev --depth=0 > "$DIST/sbom/web-packages.txt" 2>/dev/null) || true
+(cd "$ROOT/apps/web" && npm ls --omit=dev --depth=0 2>/dev/null | sed '1s/ .*//' > "$DIST/sbom/web-packages.txt") || true
 
 echo "== model manifest =="
 cat > "$DIST/model-manifest.json" <<EOF

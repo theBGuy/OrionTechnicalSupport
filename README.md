@@ -7,6 +7,11 @@ model cannot know any Orion fact from pretraining — every correct answer must
 come from retrieval, which makes retrieval quality, citation grounding,
 abstention, and injection resistance directly measurable.
 
+![Demo of the Orion web console: a grounded answer with validated citations and a pipeline trace, a withdrawn-fix trap, a prompt-injection attempt, search into a superseded scanned bulletin, and a second technician blocked from another site's data](docs/media/orion-demo.gif)
+
+The demo above runs against the live stack (local `gpt-oss` via Ollama); model
+wait times are shown at 4×. [Full-quality MP4, 1:39](docs/media/orion-demo.mp4).
+
 The engineering goals this project practices: document ingestion, structured
 parsing, versioned knowledge, hybrid retrieval (FTS + pgvector + RRF),
 reranking, site-scoped authorization, citation validation, abstention,
@@ -118,7 +123,9 @@ notes — the filter lives in the same SQL `WHERE` as site scoping, never in the
 client or the prompt. Manage accounts with `orion user add|list|disable|enable`
 (CLI only; sessions are cookies backed by Postgres, argon2id password hashes —
 note each login attempt costs 64 MiB of argon2 work, fine locally, a
-rate-limiting TODO for anything shared).
+rate-limiting TODO for anything shared). The demo passwords are public: before
+exposing the console beyond your machine, `orion user disable` the demo accounts
+and create your own with `orion user add`.
 
 The console has Ask and Search tabs with a shared header for site scope,
 chunking strategy, and the opt-in reranker. Every answer shows its status
@@ -128,5 +135,19 @@ evidence supplied to the model). Documents opened from an answer stay pinned
 to the site the answer was produced under.
 
 AI endpoint, embed model, and DB URL come from `ORION_AI_BASE_URL`,
-`ORION_EMBED_MODEL`, `ORION_DB_URL` (defaults: the LAN Ollama at
-`http://192.168.1.168:11434/v1`, `nomic-embed-text`, the compose Postgres).
+`ORION_EMBED_MODEL`, `ORION_DB_URL` (defaults: a local Ollama at
+`http://localhost:11434/v1`, `nomic-embed-text`, the compose Postgres).
+Generation and reranking use `gpt-oss:latest` (`ORION_GEN_MODEL`,
+`ORION_RERANK_MODEL`); fetch both models first with `ollama pull nomic-embed-text`
+and `ollama pull gpt-oss`. Any OpenAI-compatible endpoint works in place of Ollama.
+
+## License
+
+Copyright (C) 2026 theBGuy
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It is distributed WITHOUT ANY WARRANTY; see [LICENSE](LICENSE)
+for the full text. Third-party dependencies keep their own licenses (PyMuPDF,
+used for PDF extraction, is itself AGPL-3.0).
